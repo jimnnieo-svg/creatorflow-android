@@ -66,3 +66,142 @@ Wrapper JAR와 docs/evidence 로그는 ignore 대상이 아니다.
 공개 프롬프트 사본은 제출자 학번·이름을 비식별 처리했다.
 로컬 원문과 첨부 원본의 SHA-256은 동일하다.
 초기 커밋·main 생성·Push·PR·Merge는 실행하지 않았다.
+
+# 2단계 실제 검증 결과
+
+최종 증빙 수집 2026-12-15T00:38:52+09:00. 1단계 기록과 로그는 위/기존 evidence/step01에 보존한다.
+아래 결과는 feature/step02-ui의 이번 UI 변경 파일에 대한 실제 실행 결과다.
+
+| 명령 | 종료 코드 | 결과 |
+|---|---|---|
+| ./gradlew assembleDebug | 0 | PASS, Debug APK 생성 |
+| ./gradlew testDebugUnitTest | 0 | PASS, 35개 실행·실패0·오류0·skipped0 |
+| ./gradlew lintDebug | 0 | PASS, 0 errors / 0 warnings |
+| ./gradlew assembleDebugAndroidTest | 0 | PASS, 계측 APK 생성 |
+| ./gradlew connectedDebugAndroidTest | — | NOT RUN / BLOCKED, 기기·AVD·KVM 없음 |
+
+## 테스트 범위
+- NavigationDestinationsTest 6개 / NavigationContractTest 3개 — 기존 9개 회귀 검사 유지.
+  확장된 그래프의 보관함 경로에 맞춰 계약 검사 기대값을 확장했다.
+- PreviewRulesTest 12개 — 복합 검색·원고/태그·유형 조합·제목/날짜/조회수·진행률·긴 글50개.
+- PreviewSourceTest 8개 — 잘못된 입력 차단, 미리보기 초기화 보호·ID·체크 상태·삭제·비영속성.
+- ScreenStructureTest 4개 — 단일 Recycler 구조·레이블/날짜 접근성·6개 경로·Navigation 인자.
+- DesignContrastTest 2개 — 실제 색상 토큰의 작은 글씨 4.5:1/아이콘3:1 대비.
+총 35개를 실행했고 모두 통과했다. 색 대비·XML 검사는 렌더링이나 기기 접근성 테스트가 아니다.
+
+NavigationSmokeTest 계측 3개는 5개 화면·뒤로 가기·Activity 재생성,
+빈 제목 오류, 오류 상태 재시도를 검사하도록 작성했다.
+컴파일만 검증했으며 실제 실행 수는 0개다. 기기 화면이 정상이라고 단정하지 않는다.
+실제 DB 및 콘텐츠 영속성/CRUD 테스트는 NOT RUN이며 3단계 범위다.
+
+## 산출물
+Debug APK app/build/outputs/apk/debug/app-debug.apk.
+8,197,519 bytes (7.82 MiB), SHA-256 d23cbfef88a14d71082436c47bc304950f7462e3ce4f98f64dee82f57b5b537c.
+com.jimin.creatorflow / version0.1.0 / minSdk26 / targetSdk35 / compileSdk35.
+apksigner verify PASS, v2 서명 검증. 실제 설치는 NOT RUN.
+계측 APK app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk.
+INTERNET·민감 권한이 없음을 aapt 권한 출력으로 재확인했다.
+
+## 실제 UI 검증 구분
+정적 XML/AAPT/Lint, Navigation 계약, 토큰 대비 검사는 PASS.
+360dp·일반·태블릿 실제 렌더링, 큰 시스템 글자, 긴 글 스크롤,
+키보드·제스처/3버튼·회전·TalkBack·런처 마스크는 모두 NOT RUN.
+sw600dp 여백 리소스와 가변 높이/스크롤을 구성했지만 해당 화면에서 실행한 증빙은 없다.
+Android Studio Layout Preview도 실행하지 않았다. 실제 실행 캡처·영상은 없다.
+Windows Android Studio 직접 빌드는 여전히 NOT RUN이며 동일 Wrapper/BAT와 README를 유지했다.
+
+## 증빙
+evidence/step02의 네 명령 .log, JUnit TEST-*.xml, lint-results-debug.xml/txt,
+apk-metadata.log 및 environment.log를 보존했다. 실패·경고 로그도 함께 보존했다.
+계측 코드 최종 수정 후 lintDebug와 assembleDebugAndroidTest를 다시 실행했다.
+이번 변경은 APK와 기존 개발·테스트 자료를 보존하며 원격 Push·PR은 하지 않았다.
+
+# STEP 02-R 최종 검증 — 2026-12-15T01:57:58+09:00
+
+작업은 feature/step02-ui의1950ce7 기반이다. 원격 Push/PR 갱신/기기 실행은 하지 않았다.
+
+| 명령 | 종료 코드 | 실제 결과 |
+|---|---|---|
+| ./gradlew assembleDebug | 0 | PASS, 새 Debug APK |
+| ./gradlew testDebugUnitTest | 0 | PASS,68개 실행·실패0·오류0·skipped0 |
+| ./gradlew lintDebug | 0 | PASS,0 errors/0 warnings |
+| ./gradlew assembleDebugAndroidTest | 0 | PASS, 계측 APK 컴파일/생성 |
+| ./gradlew connectedDebugAndroidTest | — | NOT RUN/BLOCKED, 기기·AVD·KVM 없음 |
+
+| 클래스 | 실행 | 실패 | 오류 | skipped |
+|---|---|---|---|---|
+| PreviewRulesTest | 12 | 0 | 0 | 0 |
+| PublishingRulesTest | 22 | 0 | 0 | 0 |
+| ScreenStructureTest | 4 | 0 | 0 | 0 |
+| NavigationDestinationsTest | 7 | 0 | 0 | 0 |
+| DesignContrastTest | 2 | 0 | 0 | 0 |
+| NavigationContractTest | 3 | 0 | 0 | 0 |
+| PreviewSourceTest | 8 | 0 | 0 | 0 |
+| GrowthCalculatorTest | 10 | 0 | 0 | 0 |
+
+## 기존35개 회귀 기준 변경 이유
+기존 검증은 삭제하지 않았고33개 검사를 추가해68개를 실행했다.
+Navigation 목적지5→6, 하단 메뉴3→4, source/destination 경로6→9로 기대 집합을 확대했다.
+입력 필드는6→8로 확장해 날짜와 시간·설명란을 검사했다.
+확장 fixture에 블로그 발행 완료가 생겨 '결과 없는 조합' 검사는 블로그+발행 준비로 바꿨다.
+필터 결합 자체의 검증 조건을 완화한 것이 아니다.
+사용자 지정 배경 #F1F5F9 위 작은 글씨는 #475569를 사용하므로
+색 대비 검사는 실제 역할의 토큰을 검증하며4.5:1/아이콘3:1 기준을 낮추지 않았다.
+계측의 중복 헤더 검증은 Toolbar 검증으로 옮기고 성장 탭과 설정의 개발용 도구 경로를 반영했다.
+계측3개는 컴파일만 확인했으며 실제 실행 수는0개다.
+
+## 새 검사 범위
+4개 제작 상태와 별도 지연, 시간대별 시각 비교, 일정 미지정/확인 발행 달력,
+유형별 준비 조건과 선택 항목, 체크100%의 비자동 발행,
+복수 알림/비활성 유지/시간 계산, Editor 초기화 보호, 미디어 순서/예시 상태,
+발행 확인/URL, 같은 소스 지표 합계, 허용 지표,7/30일, 누락/중복/0기준/빈 기록을 검사했다.
+실제 파일 접근·예약·SNS 게시·OCR·Room 동작을 검사한 것이 아니다.
+
+## APK
+- 로컬 배포 준비 파일 /workspace/creatorflow-artifacts/step02r/CreatorFlow-step02r-debug.apk
+- 프로젝트 산출물 app/build/outputs/apk/debug/app-debug.apk
+- 용량 8,265,410 bytes (7.88 MiB)
+- SHA-256 420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871
+- 패키지 com.jimin.creatorflow, versionCode1, versionName0.1.0, min26/target35/compile35
+- apksigner 검증 PASS, v2 서명, 기존STEP02 APK와 동일 인증서 확인
+- INTERNET/미디어 읽기/POST_NOTIFICATIONS 등 새 민감 권한 없음
+- 실제 기기 설치·업데이트 실행은 NOT RUN
+
+## 실제 UI 검증
+XML/Vector/AAPT, 리소스·Navigation·대비·표시 계산은 검증했다.
+이번 UI의 Android Studio Layout Preview, 실제360dp/일반/태블릿,
+큰 글씨·회전·키보드·Cutout·TalkBack·이미지 비율·미디어 플레이어·알림 수신은 NOT RUN이다.
+사용자가 보고한 이전 APK의 실기기 검토와 이번 변경의 직접 실행 증거를 구분한다.
+제공된 이미지는 디자인 시안이고 실제 실행 캡처는 생성하지 않았다.
+Windows 직접 빌드는 여전히 NOT RUN. 기존 Wrapper/BAT와 로컬 SDK 안내를 유지한다.
+
+## 증거
+evidence/step02r의4개 최종 성공 로그,68개 JUnit 결과 XML, Lint 결과 XML/txt,
+APK 메타데이터·권한·서명 비교 및 환경 로그를 보존한다.
+실패 로그는 ERROR_LOG에 연결했다. NO-SOURCE/SKIPPED 태스크는 테스트 성공으로 세지 않는다.
+소스코드 단계는 로컬 커밋으로 보존하고 새 APK는 원격 배포 승인 전 로컬에만 둔다.
+
+# STEP 02-R 배포 전 및 ADB 확인 — 2026-12-15
+
+ADB 1.0.41 / Platform Tools 37.0.3 정상 실행. devices와 mDNS 목록 모두 비어 있고
+USB 장치 버스가 없다. Galaxy S25+ 모델/Android 버전 확인, 설치, 실행, 캡처,
+UIAutomator, Logcat, connectedDebugAndroidTest는 NOT RUN/BLOCKED다.
+[항목별 결과와 Windows 연결 안내](DEVICE_QA_STEP02R.md)를 추가했다.
+실제 기기 결함·수정 전후 캡처·ANR 부재를 주장하지 않는다.
+
+이전 단계의 단위 68개 실행 결과 XML과 Lint 0/0 및 네 빌드 로그를 재확인했다.
+이번 후속 작업은 승인/QA/배포 문서만 변경하므로 앱 코드는 재빌드하지 않았다.
+원본 앱 소스 커밋은 1e8fb0cba2afd5cfdcb90cda66c61074dc87e4a7이다.
+기존/새/로컬 빌드 APK에 apksigner verify를 다시 실행해 모두 성공했고
+인증서 SHA-256이 모두 일치한다. 새 파일 SHA-256도 로컬 빌드와 같다.
+증거는 evidence/step02r-publication/signature-recheck.json 및 adb-availability.log다.
+
+공개 전 인덱스205개 파일에서 비밀 키/토큰/인증 URL/이메일/기존 개인정보와
+비공개·생성물 경로를 검사했으며 실제 민감정보 검출0건이었다.
+example.com의 의도적인 잘못된 URL 테스트 입력1개를 검토했고 인증정보가 아님을 확인했다.
+Wrapper JAR 공식 SHA, 비공개 원문/캐시 제외7개와 APK 개인 미디어/자산 부재도 재확인했다.
+자체 패턴 검사는 모든 종류의 비밀 탐지를 보장하지 않으며 공개 프롬프트와 변경 파일을 함께 검토했다.
+
+공개 STEP02-R APK 다운로드의 SHA-256과 전체 바이트가 로컬 빌드와 일치했다.
+공개 APK의 apksigner verify도 성공했다. 이전 STEP02 공개 파일도 원래 SHA/용량을 유지했다.
+증거 evidence/step02r-publication/public-download-verification.json 및 STEP02R_PUBLICATION_REPORT.md.

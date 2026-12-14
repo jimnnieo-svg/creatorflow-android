@@ -1,0 +1,22 @@
+{
+  "step02": {
+    "bytes": 8197519,
+    "sha256": "d23cbfef88a14d71082436c47bc304950f7462e3ce4f98f64dee82f57b5b537c",
+    "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+    "signature_valid": true
+  },
+  "step02r": {
+    "bytes": 8265410,
+    "sha256": "420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871",
+    "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+    "signature_valid": true
+  },
+  "local_build": {
+    "bytes": 8265410,
+    "sha256": "420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871",
+    "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+    "signature_valid": true
+  },
+  "same_certificate": true,
+  "new_copy_matches_build": true
+}

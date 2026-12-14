@@ -4,13 +4,17 @@
 docs/PROMPT_HISTORY.md 및 docs/prompts/COMMON_GUIDELINES.md를 먼저 읽는다.
 
 ## 현재 승인 범위
-2026-12-15 사용자가 최초 main 생성·초기 커밋·origin main Push와 이후 로컬 feature/step02-ui 생성을 승인했다.
-승인 커밋 메시지는 chore: initialize CreatorFlow Android project이다. 2단계 구현과 feature 브랜치 Push는 아직 승인되지 않았다.
-1단계 초기 개발만 승인됨. 2단계 화면 상세 구현, 3단계 CRUD·Room 기능 구현,
-5단계 추가 개선은 별도 사용자 프롬프트 승인 전 진행하지 않는다.
-현재 5개 Fragment는 명시적인 개발용 화면이며 실제 저장·목록·통계가 없다.
-서버나 상시 프로세스 없이 빌드할 수 있다. 기존 체크아웃을 사용한다.
-각 클라우드 작업은 격리되어 있으므로 사용자 요청 없이 Git worktree를 만들지 않는다.
+STEP 02-R 리디자인 및 UI 모델 확장이 승인됨. feature/step02-ui와 기존 PR #1을 보존한다.
+6개 Fragment·4개 탭, 미디어/발행/알림/성장 UI와 미리보기 모델, 6개 테이블 설계를 구현한다.
+실제 Room, 파일 가져오기/저장, 재생, Clipboard/SNS 공유, 예약 알림, OCR은 후속 단계다.
+로컬 커밋, STEP02-R feature/step02-ui Push, 기존 PR #1 갱신, 별도 APK 배포가 승인됨.
+새 PR 생성·main Merge·STEP03 착수는 금지한다. 이전 STEP02 APK를 보존한다.
+Galaxy S25+의 CreatorFlow 앱에 한정한 ADB 설치/업데이트·실행·화면/로그·계측 QA와
+현재 단계 오류 수정은 승인됨. 개인 미디어/다른 앱 데이터 접근, 초기화·데이터 삭제·
+다른 앱 설치/제거·보안 설정 임의 변경은 금지한다. 민감한 QA 증빙은 공개하지 않는다.
+실제 데이터·파일·계정 연결처럼 표시하지 않고 작고 명확한 미리보기/예시 안내를 유지한다.
+기존 체크리스트·입력 보호·검색·필터·샘플 보호·테스트를 보존한다.
+각 작업은 격리된 기존 체크아웃을 사용하고 사용자 요청 없이 Git worktree를 생성하지 않는다.
 
 ## 고정 기술
 com.jimin.creatorflow / Kotlin / JDK 17 / Gradle 8.11.1 / minSdk 26 / compileSdk·targetSdk 35.
@@ -28,7 +32,7 @@ Edge-to-Edge와 systemBars·displayCutout·IME Insets를 적용하고 각 기기
 색상만으로 상태를 표현하지 않는다. 로딩·빈 상태·오류·성공을 명확하게 구분한다.
 
 ## 데이터 원칙 (구현은 3단계)
-channels, contents, checklists 3개 연관 테이블을 유지한다.
+channels, contents, checklists를 유지하며 content_media, content_reminders, channel_metrics로 6개 연관 테이블을 설계한다. 실제 구현은 STEP03이다.
 FK·인덱스, 콘텐츠+체크리스트 단일 트랜잭션, Room Singleton과 Repository를 적용한다.
 Fragment는 DB에 접근하지 않는다. ViewModel StateFlow와 repeatOnLifecycle을 사용한다.
 ViewBinding은 onDestroyView에서 해제한다. allowMainThreadQueries를 사용하지 않는다.

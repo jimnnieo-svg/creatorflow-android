@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.9.2">
+
+    <issue
+        id="UnusedAttribute"
+        severity="Error"
+        message="Attribute `clipToOutline` is only used in API level 31 and higher (current min is 26)"
+        category="Correctness"
+        priority="6"
+        summary="Attribute unused on older versions"
+        explanation="This check finds attributes set in XML files that were introduced in a version newer than the oldest version targeted by your application (with the `minSdkVersion` attribute).&#xA;&#xA;This is not an error; the application will simply ignore the attribute. However, if the attribute is important to the appearance or functionality of your application, you should consider finding an alternative way to achieve the same result with only available attributes, and then you can optionally create a copy of the layout in a layout-vNN folder which will be used on API NN or higher where you can take advantage of the newer attribute.&#xA;&#xA;Note: This check does not only apply to attributes. For example, some tags can be unused too, such as the new `&lt;tag>` element in layouts introduced in API 21."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;horizontal&quot; android:id=&quot;@+id/content_row&quot; android:background=&quot;@drawable/bg_surface&quot; android:layout_marginStart=&quot;@dimen/screen_margin&quot; android:layout_marginEnd=&quot;@dimen/screen_margin&quot; android:layout_marginBottom=&quot;@dimen/space_8&quot; android:clickable=&quot;true&quot; android:focusable=&quot;true&quot; android:foreground=&quot;?attr/selectableItemBackground&quot; android:clipToOutline=&quot;true&quot;>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_content.xml"
+            line="1"
+            column="549"/>
+    </issue>
+
+    <issue
+        id="UnusedAttribute"
+        severity="Error"
+        message="Attribute `clipToOutline` is only used in API level 31 and higher (current min is 26)"
+        category="Correctness"
+        priority="6"
+        summary="Attribute unused on older versions"
+        explanation="This check finds attributes set in XML files that were introduced in a version newer than the oldest version targeted by your application (with the `minSdkVersion` attribute).&#xA;&#xA;This is not an error; the application will simply ignore the attribute. However, if the attribute is important to the appearance or functionality of your application, you should consider finding an alternative way to achieve the same result with only available attributes, and then you can optionally create a copy of the layout in a layout-vNN folder which will be used on API NN or higher where you can take advantage of the newer attribute.&#xA;&#xA;Note: This check does not only apply to attributes. For example, some tags can be unused too, such as the new `&lt;tag>` element in layouts introduced in API 21."
+        errorLine1="  &lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:background=&quot;@drawable/bg_surface&quot; android:clipToOutline=&quot;true&quot;>"
+        errorLine2="                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_settings_footer.xml"
+            line="7"
+            column="163"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="    &lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;horizontal&quot; android:baselineAligned=&quot;false&quot;>"
+        errorLine2="     ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_content.xml"
+            line="4"
+            column="6"/>
+    </issue>
+
+</issues>

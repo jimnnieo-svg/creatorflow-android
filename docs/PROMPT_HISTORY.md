@@ -17,7 +17,12 @@
 추가 수정 요청은 아직 없음. 작업 중 발생한 수정은 ERROR_LOG에 실제 증거로 기록한다.
 
 ## 2. 화면 구현
-NOT STARTED. 실제 프롬프트 미수신.
+실제 원문 docs/prompts/STEP02.md. 첨부 파일을 그대로 복사했다.
+별도 원본 docs/private/STEP02_original.txt 및 체크아웃 외부 비공개 사본도 보존했다.
+목적 5개 화면의 XML UI/UX, RecyclerView, 입력·상태 UI와 Navigation 구현.
+결과 실제 화면/어댑터/미리보기 계층/문서 구현, 단위 35개 PASS, Lint 0건, 두 APK 빌드 성공.
+추가 사용자 수정 요청은 아직 없다. 내부 오류 수정은 ERROR_LOG와 실제 실패 로그에 기록했다.
+Room/실제 CRUD와 원격 Push·PR은 이 프롬프트의 승인 범위에서 제외됐다.
 
 ## 3. 기능 구현
 NOT STARTED. 실제 프롬프트 미수신.
@@ -40,3 +45,23 @@ NOT STARTED. 실제 프롬프트 미수신.
 결과 사전 파일·민감정보·ignore·프롬프트 보존·테스트 증거를 검증했다.
 이번 커밋에 승인 원문과 사전 확인 기록을 포함하며 Push 결과는 실행 뒤 원격 refs로 검증한다.
 2단계 개발 프롬프트는 아직 수신하지 않았고 제품 소스는 변경하지 않는다.
+
+## 2단계 추가 — STEP 02-R
+사용자가 실제 스마트폰 설치 검토 후 UI 시안과 추가 발행 워크스페이스 요구를 제공했다.
+실제 원문 docs/prompts/STEP02R.md. 원본은 docs/private/STEP02R_original.txt와
+체크아웃 외부 비공개 사본에 바이트 그대로 보존한다.
+목적 기존 안정 구조를 유지하면서 브랜드·밀도·미디어 중심 UI와 성장/발행/알림 설계를 개선한다.
+결과6개 화면·4개 탭·확장 미리보기 모델·Canvas 성장 화면 및6개 테이블/미디어/예약 설계 문서를 작성했다.
+실제 빌드·테스트·추가 수정 결과는 TEST_REPORT, ERROR_LOG 및 STEP02_REDESIGN_REPORT에 연결한다.
+후속 요청 없이 내부 리뷰·테스트로 수정한 사항을 실제 로그와 구분해 기록한다.
+원격 Push/PR 갱신·Merge·실제 Room/STEP03은 이번 프롬프트에서 승인하지 않았다.
+
+## STEP 02-R 배포 및 ADB QA 추가 승인 — 2026-12-15
+사용자 최신 요청의 문구/목록을 [공개 가능 원문](prompts/STEP02R_PUBLICATION_QA_APPROVAL.md)에 보존했다.
+개인정보가 포함된 이전 프롬프트 원문은 여전히 docs/private와 별도 비공개 백업에 보존하며 Git에서 제외한다.
+승인 범위는 feature Push·기존 PR #1 갱신·별도 APK·CreatorFlow 한정 ADB QA다.
+main Merge·STEP03·새 PR 생성은 금지다.
+
+추가 사용자 메시지 원문 `디버깅 연결 완료`. 연결 방식 확인 질문에 대한 실제 답변은
+`내 PC에 USB로 연결함`이었다. 클라우드 ADB를 다시 조회했으나 기기/mDNS 목록은 비어 있었다.
+로컬 PC USB와 클라우드 실행 환경의 차이를 안내하고 미실행 상태를 유지했다.

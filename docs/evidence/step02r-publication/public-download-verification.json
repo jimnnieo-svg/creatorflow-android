@@ -1,0 +1,14 @@
+{
+  "source_commit": "1e8fb0cba2afd5cfdcb90cda66c61074dc87e4a7",
+  "artifact_commit": "1f31064ad73e035af1ec98633d4d1d93e9b61652",
+  "download_url": "https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/1f31064ad73e035af1ec98633d4d1d93e9b61652/CreatorFlow-step02r-debug.apk",
+  "bytes": 8265410,
+  "sha256": "420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871",
+  "public_download_sha256": "420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871",
+  "public_download_bytes": 8265410,
+  "public_matches_local": true,
+  "public_signature_valid": true,
+  "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+  "old_public_apk_preserved": true,
+  "old_public_sha256": "d23cbfef88a14d71082436c47bc304950f7462e3ce4f98f64dee82f57b5b537c"
+}

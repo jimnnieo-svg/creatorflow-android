@@ -1,7 +1,6 @@
-# 실제 프로젝트 구조
+# 실제 프로젝트 구조 — STEP02-R
 
-로컬·생성 폴더 .git, .gradle, build, docs/private는 아래 목록에서 제외했다.
-예정 data·adapter·util 패키지는 빈 클래스 없이 ARCHITECTURE에 설계로 명시한다.
+Git/생성 build/캐시/비공개 원문 폴더는 제외했다. 실제Room 코드는 아직 없다.
 
 ```text
 creatorflow-android/
@@ -30,33 +29,95 @@ creatorflow-android/
               creatorflow/
                 MainActivity.kt
                 ui/
+                  adapter/
+                    ChannelAdapter.kt
+                    ChecklistAdapter.kt
+                    ContentAdapter.kt
+                    SingleBindingAdapter.kt
+                    StateAdapter.kt
                   add/
                     ContentAddFragment.kt
+                    EditorViewModel.kt
                   common/
-                    DevelopmentFragment.kt
+                    Accessibility.kt
+                    BindingFragment.kt
                     NavigationDestinations.kt
+                    PublishingPresentation.kt
+                    RecyclerSections.kt
+                    UiFormatting.kt
                   detail/
                     ContentDetailFragment.kt
+                  growth/
+                    AreaChartView.kt
+                    GrowthInsightsFragment.kt
                   home/
                     HomeFragment.kt
                   list/
                     ContentListFragment.kt
+                  preview/
+                    GrowthModels.kt
+                    PreviewFixtures.kt
+                    PreviewModels.kt
+                    PreviewSource.kt
+                    PreviewViewModel.kt
+                    PublishingModels.kt
                   settings/
                     ChannelSettingsFragment.kt
         res/
           color/
+            filter_background.xml
+            filter_text.xml
             navigation_item.xml
           drawable/
+            bg_badge.xml
+            bg_hero.xml
+            bg_media.xml
+            bg_navy.xml
+            bg_surface.xml
             ic_add.xml
+            ic_bell.xml
+            ic_blog.xml
+            ic_calendar.xml
+            ic_clock.xml
+            ic_fullscreen.xml
+            ic_growth.xml
             ic_home.xml
+            ic_instagram.xml
             ic_launcher_foreground.xml
             ic_library.xml
+            ic_photo.xml
+            ic_search.xml
             ic_settings.xml
+            ic_share.xml
+            ic_video.xml
+            ic_youtube.xml
           layout/
             activity_main.xml
-            fragment_development.xml
+            dialog_published.xml
+            dialog_task.xml
+            fragment_channel_settings.xml
+            fragment_content_add.xml
+            fragment_content_detail.xml
+            fragment_content_list.xml
+            fragment_growth_insights.xml
+            fragment_home.xml
+            item_channel.xml
+            item_checklist.xml
+            item_content.xml
+            item_detail_footer.xml
+            item_detail_header.xml
+            item_growth_header.xml
+            item_home_header.xml
+            item_library_header.xml
+            item_media_attachment.xml
+            item_settings_footer.xml
+            item_settings_header.xml
+            item_week_day.xml
+            view_state.xml
+            view_toolbar_add.xml
           menu/
             bottom_navigation.xml
+            toolbar_actions.xml
           mipmap-anydpi/
             ic_launcher.xml
             ic_launcher_round.xml
@@ -69,6 +130,8 @@ creatorflow-android/
             strings.xml
             styles.xml
             themes.xml
+          values-sw600dp/
+            dimens.xml
           xml/
             backup_rules.xml
             data_extraction_rules.xml
@@ -77,20 +140,34 @@ creatorflow-android/
           com/
             jimin/
               creatorflow/
+                DesignContrastTest.kt
+                GrowthCalculatorTest.kt
                 NavigationContractTest.kt
                 NavigationDestinationsTest.kt
+                PreviewRulesTest.kt
+                PreviewSourceTest.kt
+                PublishingRulesTest.kt
+                ScreenStructureTest.kt
   docs/
-    PROJECT_TREE.md
-    STEP01_REPORT.md
     ARCHITECTURE.md
     DATABASE_DESIGN.md
     DEMO_SCRIPT.md
     DEVELOPMENT_LOG.md
     ERROR_LOG.md
     FINAL_REPORT.md
+    GROWTH_INSIGHTS_DESIGN.md
+    MEDIA_STORAGE_DESIGN.md
+    NAVIGATION_FLOW.md
     PLAN_COMPARISON.md
+    PROJECT_TREE.md
     PROMPT_HISTORY.md
+    PUBLISHING_FLOW.md
+    REMINDER_DESIGN.md
     REQUIREMENTS_TRACEABILITY.md
+    SCREEN_DESIGN.md
+    STEP01_REPORT.md
+    STEP02_REDESIGN_REPORT.md
+    STEP02_REPORT.md
     TEST_REPORT.md
     SCREENSHOTS/
       README.md
@@ -109,6 +186,7 @@ creatorflow-android/
         assembleDebugAndroidTest.log
         clean-assembleDebug.log
         environment.log
+        git-final-status.txt
         lint-initial-failed.txt
         lint-results-debug.txt
         lint-results-debug.xml
@@ -117,10 +195,57 @@ creatorflow-android/
         lintDebug.log
         testDebugUnitTest-resource-link-failed.log
         testDebugUnitTest.log
+      step02/
+        TEST-com.jimin.creatorflow.DesignContrastTest.xml
+        TEST-com.jimin.creatorflow.NavigationContractTest.xml
+        TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+        TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+        TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+        TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+        apk-metadata.log
+        assembleDebug-initial-failed.log
+        assembleDebug-with-deprecation-warnings.log
+        assembleDebug.log
+        assembleDebugAndroidTest.log
+        environment.log
+        git-changes.txt
+        lint-initial-failed.xml
+        lint-results-debug.txt
+        lint-results-debug.xml
+        lintDebug-initial-failed.log
+        lintDebug.log
+        testDebugUnitTest.log
+      step02r/
+        TEST-com.jimin.creatorflow.DesignContrastTest.xml
+        TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
+        TEST-com.jimin.creatorflow.NavigationContractTest.xml
+        TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+        TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+        TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+        TEST-com.jimin.creatorflow.PublishingRulesTest.xml
+        TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+        apk-metadata.log
+        assembleDebug.log
+        assembleDebugAndroidTest-initial-failed.log
+        assembleDebugAndroidTest.log
+        environment.log
+        lint-initial-failed.xml
+        lint-nested-weights-failed.xml
+        lint-results-debug.txt
+        lint-results-debug.xml
+        lint-review-failed.xml
+        lintDebug-initial-failed.log
+        lintDebug-nested-weights-failed.log
+        lintDebug-review-failed.log
+        lintDebug.log
+        signature-comparison.json
+        testDebugUnitTest.log
     prompts/
       COMMON_GUIDELINES.md
       STEP01.md
-    STEP01_GIT_APPROVAL.md
+      STEP01_GIT_APPROVAL.md
+      STEP02.md
+      STEP02R.md
   gradle/
     libs.versions.toml
     wrapper/
@@ -128,5 +253,4 @@ creatorflow-android/
       gradle-wrapper.properties
 ```
 
-별도 산출물 app/build/outputs/apk/debug/app-debug.apk, app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk.
-개인정보 포함 원문 docs/private/STEP01_original.txt는 Git 제외 대상이다.
+새 APK는 프로젝트 build 산출물과 체크아웃 밖 creatorflow-artifacts/step02r에 로컬 보존한다.

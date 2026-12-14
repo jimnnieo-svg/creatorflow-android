@@ -11,4 +11,5 @@ class NavigationDestinationsTest {
     @Test fun addHidesBottomNavigation() = assertFalse(NavigationDestinations.isTopLevel(R.id.contentAddFragment))
     @Test fun detailHidesBottomNavigation() = assertFalse(NavigationDestinations.isTopLevel(R.id.contentDetailFragment))
     @Test fun unknownDestinationHidesBottomNavigation() = assertFalse(NavigationDestinations.isTopLevel(-1))
+    @Test fun growthShowsBottomNavigation() = assertTrue(NavigationDestinations.isTopLevel(R.id.growthInsightsFragment))
 }

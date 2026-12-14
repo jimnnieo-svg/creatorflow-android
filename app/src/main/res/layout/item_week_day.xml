@@ -1,0 +1,3 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+  <com.google.android.material.button.MaterialButton android:id="@+id/day_button" style="@style/Widget.CreatorFlow.DayButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/day_initial" />
+</LinearLayout>

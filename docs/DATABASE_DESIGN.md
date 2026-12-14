@@ -1,63 +1,152 @@
-# Room DB 사전 설계
+# Room DB 확장 설계 — STEP 02-R
 
-상태는 DESIGN ONLY. 실제 Entity·DAO·AppDatabase·Repository 및 DB 파일 생성은 3단계에서 진행한다.
-DB 이름은 creatorflow_database. Room schema export를 설정해 두었으며 실제 Entity가 생기면 JSON을 관리한다.
-SQLite INTEGER Boolean은 0/1, 날짜는 ISO-8601 YYYY-MM-DD TEXT, createdAt은 epoch milliseconds로 저장한다.
+상태 DESIGN ONLY. DB 이름 creatorflow_database. 실제 Entity/DAO/AppDatabase/Repository/DB 파일은 아직 없다.
+기존3개 테이블 설계를 유지·확장하고 content_media, content_reminders, channel_metrics를 추가해6개로 설계한다.
+아래 명세는 실행된 schema가 아니며 Room schema export는 실제 구현 뒤 검증한다.
+Boolean은 SQLite INTEGER0/1, enum은 TEXT Converter, 시각은 UTC epoch milliseconds로 매핑한다.
 
-| 테이블 | 컬럼 | SQLite 형식 | 제약·기본값 |
-|---|---|---|---|
-| channels | id | INTEGER | PK AUTOINCREMENT, NOT NULL |
-| channels | name | TEXT | NOT NULL |
-| channels | type | TEXT | NOT NULL, UNIQUE |
-| channels | colorHex | TEXT | NOT NULL, #RRGGBB |
-| contents | id | INTEGER | PK AUTOINCREMENT, NOT NULL |
-| contents | channelId | INTEGER | NOT NULL, FK channels.id |
-| contents | contentType | TEXT | NOT NULL |
-| contents | title | TEXT | NOT NULL, trim 후 공백 금지 |
-| contents | targetDate | TEXT | NOT NULL, YYYY-MM-DD |
-| contents | status | TEXT | NOT NULL, 기본 PLANNING |
-| contents | caption | TEXT | NOT NULL, 기본 빈 문자열 |
-| contents | hashtags | TEXT | NOT NULL, 기본 빈 문자열 |
-| contents | views | INTEGER | NOT NULL, 기본 0, 음수 금지 |
-| contents | createdAt | INTEGER | NOT NULL |
-| contents | isSample | INTEGER | NOT NULL, 기본 0 |
-| checklists | id | INTEGER | PK AUTOINCREMENT, NOT NULL |
-| checklists | contentId | INTEGER | NOT NULL, FK contents.id |
-| checklists | taskName | TEXT | NOT NULL |
-| checklists | isCompleted | INTEGER | NOT NULL, 기본 0 |
-| checklists | sortOrder | INTEGER | NOT NULL, 0 이상 |
+## channels
 
-## 관계·무결성
-channels 1:N contents, contents 1:N checklists.
-channels.type에는 UNIQUE index, contents.channelId와 checklists.contentId에는 FK 조회 인덱스.
-contents의 status/targetDate 및 channelId+status 복합 조회는 실제 쿼리와 EXPLAIN을 보고 필요한 인덱스를 추가한다.
-channels 삭제는 RESTRICT로 콘텐츠의 우발적 삭제를 막는다.
-contents 삭제는 checklists에 ON DELETE CASCADE, 키 업데이트는 NO ACTION으로 설계한다.
-Kotlin id/channelId/contentId/views/createdAt은 Long, sortOrder는 Int, Boolean은 Boolean으로 매핑한다.
-type/contentType/status는 enum ↔ String TypeConverter를 사용한다.
+| 컬럼 | 형식 | 제약·기본값 |
+|---|---|---|
+| id | INTEGER / Long | PK AUTOGENERATE, NOT NULL |
+| name | TEXT / String | NOT NULL |
+| type | TEXT / enum | NOT NULL, UNIQUE, INSTAGRAM/YOUTUBE/BLOG |
+| colorHex | TEXT / String | NOT NULL, #RRGGBB |
+| accountName | TEXT / String? | NULL 허용, 기본NULL, 사용자 입력만 |
+| profileUrl | TEXT / String? | NULL 허용, 기본NULL |
 
-## 열거값과 입력 규칙
-채널 INSTAGRAM / YOUTUBE / BLOG.
-유형 REELS / SHORTS / LONG_FORM / BLOG_POST.
-상태 PLANNING / PRODUCING / PUBLISHED.
-INSTAGRAM은 REELS, YOUTUBE는 SHORTS·LONG_FORM, BLOG는 BLOG_POST만 허용한다.
-제목·날짜·enum·조회수의 형식과 범위를 저장 전에 검증한다.
-Room nullable/UNIQUE/FK로 가능한 제약을 강제하며 DAO를 우회하는 저장 경로를 만들지 않는다.
+## contents
 
-## 트랜잭션과 데이터 보호
-콘텐츠 INSERT와 채널별 기본 체크리스트 INSERT를 DB.withTransaction으로 묶는다.
-샘플 생성·삭제도 트랜잭션으로 묶어 중간 상태가 보이지 않게 한다.
-channels는 3개 기준 채널을 type UNIQUE로 일관되게 초기화하며 사용 중인 채널을 삭제하지 않는다.
-샘플 콘텐츠만 isSample=1로 표시하고 샘플 삭제는 WHERE isSample=1에 한정한다.
-사용자 생성 콘텐츠는 반드시 isSample=0. 샘플을 편집·저장하면 사용자 콘텐츠로 전환하는 정책을 적용한다.
-샘플 체크리스트는 부모 콘텐츠의 FK로 식별한다. 체크리스트 수정도 편집으로 간주해 부모를 사용자 데이터로 전환한다.
-샘플 재생성 시 사용자 콘텐츠와 채널을 덮어쓰지 않으며 중복 생성 여부를 트랜잭션 안에서 확인한다.
-전체 초기화는 샘플 삭제와 구분하고 사용자에게 영향 범위와 재확인을 제공한다.
-버튼 중복 입력은 ViewModel 저장 상태와 트랜잭션으로 차단한다.
-Room Singleton은 applicationContext를 사용한다. 메인 스레드 DB 접근, destructive migration은 금지한다.
-조회수는 직접 입력한 값이며 SNS API 자동 수집이 아니다.
-제작 진행률은 완료 체크리스트 수 / 전체 수로 계산하고 분모 0 처리 정책을 테스트한다.
+| 컬럼 | 형식 | 제약·기본값 |
+|---|---|---|
+| id | INTEGER / Long | PK AUTOGENERATE, NOT NULL |
+| channelId | INTEGER / Long | NOT NULL, FK channels.id |
+| contentType | TEXT / enum | NOT NULL, 채널과 유효 조합 |
+| title | TEXT / String | NOT NULL, 공백만 금지 |
+| caption | TEXT / String | NOT NULL, 기본 빈 문자열 |
+| description | TEXT / String | NOT NULL, 기본 빈 문자열, 본문 보존을 위한 설계 추가 |
+| hashtags | TEXT / String | NOT NULL, 기본 빈 문자열 |
+| targetDate | TEXT / ISO date | NOT NULL, YYYY-MM-DD |
+| scheduledAt | INTEGER / Long? | NULL 허용, UTC epoch millis |
+| timeZoneId | TEXT / String? | NULL 허용, IANA ZoneId, 예약 시 필수 |
+| publishedAt | INTEGER / Long? | NULL 허용, 사용자 확인 시 UTC epoch millis |
+| publishedUrl | TEXT / String? | NULL 허용, http/https만 |
+| status | TEXT / enum | NOT NULL, 기본 PLANNING |
+| views | INTEGER / Long | NOT NULL, 기본0, 음수 금지 |
+| createdAt | INTEGER / Long | NOT NULL, UTC epoch millis |
+| updatedAt | INTEGER / Long | NOT NULL, UTC epoch millis |
+| isSample | INTEGER / Boolean | NOT NULL, 기본0 |
 
-## 3단계 검증 계획
-FK 실패, CASCADE, UNIQUE, 롤백, 재시작 영속성, 샘플 보호, 중복 저장 방지, 복합 필터를 테스트한다.
-현 단계는 설계 문서이며 어떤 DB 동작도 PASS로 표시하지 않는다.
+## checklists
+
+| 컬럼 | 형식 | 제약·기본값 |
+|---|---|---|
+| id | INTEGER / Long | PK AUTOGENERATE, NOT NULL |
+| contentId | INTEGER / Long | NOT NULL, FK contents.id |
+| taskName | TEXT / String | NOT NULL |
+| isCompleted | INTEGER / Boolean | NOT NULL, 기본0 |
+| sortOrder | INTEGER / Int | NOT NULL, 기본0, 0이상 |
+
+## content_media
+
+| 컬럼 | 형식 | 제약·기본값 |
+|---|---|---|
+| id | INTEGER / Long | PK AUTOGENERATE, NOT NULL |
+| contentId | INTEGER / Long | NOT NULL, FK contents.id |
+| mediaType | TEXT / enum | NOT NULL, VIDEO/PHOTO |
+| localPath | TEXT / String | NOT NULL, 앱 전용 상대 경로, UNIQUE |
+| mimeType | TEXT / String | NOT NULL, 허용 형식 검증 |
+| fileName | TEXT / String | NOT NULL, 표시용, 경로와 분리 |
+| fileSize | INTEGER / Long | NOT NULL, 0이상 |
+| durationMs | INTEGER / Long? | NULL 허용, 사진은NULL |
+| sortOrder | INTEGER / Int | NOT NULL, 기본0, 0이상 |
+| isThumbnail | INTEGER / Boolean | NOT NULL, 기본0 |
+| createdAt | INTEGER / Long | NOT NULL, UTC epoch millis |
+
+## content_reminders
+
+| 컬럼 | 형식 | 제약·기본값 |
+|---|---|---|
+| id | INTEGER / Long | PK AUTOGENERATE, NOT NULL |
+| contentId | INTEGER / Long | NOT NULL, FK contents.id |
+| offsetMinutes | INTEGER / Int | NOT NULL, 허용1440/180/60/30/10/0 |
+| scheduledAt | INTEGER / Long | NOT NULL, UTC epoch millis, 파생 알림시각 |
+| isEnabled | INTEGER / Boolean | NOT NULL, 기본1 |
+| deliveredAt | INTEGER / Long? | NULL 허용, 미전달NULL |
+
+## channel_metrics
+
+| 컬럼 | 형식 | 제약·기본값 |
+|---|---|---|
+| id | INTEGER / Long | PK AUTOGENERATE, NOT NULL |
+| channelId | INTEGER / Long | NOT NULL, FK channels.id |
+| recordedDate | TEXT / ISO date | NOT NULL, YYYY-MM-DD |
+| metricType | TEXT / enum | NOT NULL, VIEWS/SUBSCRIBERS/FOLLOWERS/NEIGHBORS |
+| metricValue | INTEGER / Long | NOT NULL, 0이상, 누적/시점 수치 |
+| source | TEXT / enum | NOT NULL, MANUAL/OCR |
+| createdAt | INTEGER / Long | NOT NULL, UTC epoch millis |
+| updatedAt | INTEGER / Long | NOT NULL, UTC epoch millis |
+
+
+## 본문 필드 매핑 결정
+현재 UI는 caption과description을 별도 편집한다. 요청의 기본 contents 필드 목록에는 description이 없어 아래 추가 설계로 보완했다.
+STEP03 최초 스키마에 description TEXT NOT NULL DEFAULT ''를 추가하도록 설계했다.
+별도 두 필드의 의미를 합치거나 잃지 않기 위한 설계 결정이며 실제 Entity와 schema export에서 검증해야 한다.
+현재 테이블 수는6개를 유지한다. 이 추가 컬럼은 설계이며 구현된 schema가 아니다.
+
+## FK·인덱스·UNIQUE·삭제
+- channels.type UNIQUE.
+- contents.channelId → channels.id, ON DELETE RESTRICT, ON UPDATE NO ACTION, FK 인덱스.
+- checklists.contentId → contents.id, ON DELETE CASCADE, FK 인덱스, UNIQUE(contentId,sortOrder).
+- content_media.contentId → contents.id, ON DELETE CASCADE, FK 인덱스, UNIQUE(contentId,sortOrder), localPath UNIQUE.
+- content_reminders.contentId → contents.id, ON DELETE CASCADE, FK 인덱스, UNIQUE(contentId,offsetMinutes).
+- channel_metrics.channelId → channels.id, ON DELETE RESTRICT, FK 인덱스, UNIQUE(channelId,recordedDate,metricType).
+- contents.status+scheduledAt 및 channelId+status, channel_metrics.recordedDate+metricType의 조회 인덱스를 실제 쿼리에서 검증한다.
+- 기본 채널3개는 참조 중 삭제하지 않는다. 실제 채널 삭제는 콘텐츠/성과 보존과 사용자 확인 정책이 필요하다.
+- 썸네일은 콘텐츠당 최대1개로 Repository 트랜잭션에서 검증한다. 단순 Boolean 복합 UNIQUE로 일반 파일까지 제한하지 않는다.
+- NULL과 기본값은 위 표를 따르며 Room의 nullability/defaultValue와 실제 schema를 일치시킨다.
+
+## ERD
+```mermaid
+erDiagram
+    channels ||--o{ contents : groups
+    channels ||--o{ channel_metrics : records
+    contents ||--o{ checklists : has
+    contents ||--o{ content_media : holds
+    contents ||--o{ content_reminders : schedules
+```
+
+## 날짜·시간의 일관성
+예약이 있으면 scheduledAt의 Instant와 timeZoneId가 기준이다.
+targetDate는 이 Instant를 기록 시간대로 표시한 날짜이며 Repository가 세 값을 단일 트랜잭션으로 함께 갱신한다.
+날짜만 기획한 콘텐츠는 targetDate를 유지하고 scheduledAt/timeZoneId는NULL로 둘 수 있다. 알림은 예약하지 않는다.
+사용자 확인 후 일정은 절대 시각으로 고정하고 기기 시간대 변경만으로 DB 시각을 임의 변경하지 않는다.
+다른 지역의 표시와 기록 기준 시간대는 구분해서 안내한다.
+일정 수정 시 DST gap/overlap을 ZoneRules로 검증하고 없는 시각은 다시 선택, 중복 시각은 오프셋 확인을 받도록 설계한다.
+publishedAt는 직접 게시 확인으로만 기록한다. 체크리스트 완료/공유 앱 복귀와 연결하지 않는다.
+발행 지연은 미발행+scheduledAt<now의 파생 표시이며 status에 별도 OVERDUE 값을 넣지 않는다.
+
+## 트랜잭션과 정리
+콘텐츠와 기본 체크리스트 생성은 단일 DB 트랜잭션이다.
+미디어/알림 설정까지 같은 저장 작업으로 조정하되 실제 파일 복사와 OS 예약은 별도 보상 정리 절차가 필요하다.
+콘텐츠 삭제 시 자식 DB 행은 CASCADE하지만 실제 파일 삭제와 AlarmManager 취소는 자동으로 되지 않는다.
+Repository가 삭제 전 식별자를 확보하고 DB 성공 후 파일 정리·예약 취소를 수행하며 실패 작업은 복구 대상으로 둔다.
+순서 재정렬은 임시 비충돌 순번을 거쳐 트랜잭션으로 처리한다.
+
+## 성과와 중복 기록
+VIEWS는 날짜별 누적 스냅샷, 구독자·팔로워·이웃도 시점 수치다. 기간 조회수와 혼용하지 않는다.
+같은 채널/날짜/지표는 수정(upsert)하고 updatedAt를 갱신하며 createdAt는 유지한다.
+서로 다른 채널의 구독자·팔로워·이웃을 합산하지 않는다. OCR은 향후 사용자 확인 후 기록한다.
+contents.views는 개별 게시물 수동 조회수이며 실제 채널 전체 성과와 별개다.
+실제 데이터가 없으면 이력을 자동 생성하지 않는다. 현재 GrowthFixtures만 명시적 예시 이력을 만든다.
+
+## 사용자·샘플 보호
+사용자 입력은 isSample=0. 샘플 수정/미디어 교체/체크/알림 편집도 부모 콘텐츠를 사용자 데이터로 전환한다.
+샘플 초기화는 isSample=1의 콘텐츠와 그 자식만 제거하며 사용자 입력 및 기본 채널을 덮어쓰지 않는다.
+channel_metrics에는 isSample 컬럼이 없어 샘플 성과 삭제를 추정하지 않는다.
+STEP03의 기본 정책은 샘플 channel_metrics를 영속 저장하지 않는 것이다. 실제 성과는 사용자 기록만 저장한다.
+샘플 성과까지 영속화하려면 향후 명시적 식별 컬럼과 migration 정책을 추가 검토한다.
+현재 예시 성과는 메모리에만 존재하므로 실제 성과 삭제 문제가 없다.
+메인 스레드 쿼리와 무분별한 destructive migration은 금지한다.
+현재 실제 앱 DB가 없으므로 최초6테이블 schema를 계획하며 기존 DB가 발견되면 명시적 migration부터 조사한다.

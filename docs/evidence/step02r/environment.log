@@ -1,0 +1,129 @@
+openjdk version "17.0.20.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Microsoft-14940695 (build 17.0.20.1+1-LTS)
+OpenJDK 64-Bit Server VM Microsoft-14940695 (build 17.0.20.1+1-LTS, mixed mode, sharing)
+
+------------------------------------------------------------
+Gradle 8.11.1
+------------------------------------------------------------
+
+Build time:    2024-11-20 16:56:46 UTC
+Revision:      481cb05a490e0ef9f8620f7873b83bd8a72e7c39
+
+Kotlin:        2.0.20
+Groovy:        3.0.22
+Ant:           Apache Ant(TM) version 1.10.14 compiled on August 16 2023
+Launcher JVM:  17.0.20.1 (Microsoft 17.0.20.1+1-LTS)
+Daemon JVM:    /workspace/.creatorflow/jdk/usr/lib/jvm/msopenjdk-17-amd64 (no JDK specified, using current Java home)
+OS:            Linux 6.18.64 amd64
+
+List of devices attached
+
+Available Android Virtual Devices:
+KVM unavailable
+## feature/step02-ui
+ M AGENTS.md
+ M README.md
+ M app/src/androidTest/java/com/jimin/creatorflow/NavigationSmokeTest.kt
+ M app/src/main/java/com/jimin/creatorflow/MainActivity.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/adapter/ChannelAdapter.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/adapter/ContentAdapter.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/add/ContentAddFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/add/EditorViewModel.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/common/NavigationDestinations.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/detail/ContentDetailFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/home/HomeFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/list/ContentListFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewFixtures.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewModels.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewSource.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewViewModel.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/settings/ChannelSettingsFragment.kt
+ M app/src/main/res/color/navigation_item.xml
+ M app/src/main/res/drawable/bg_badge.xml
+ D app/src/main/res/drawable/bg_primary_soft.xml
+ M app/src/main/res/drawable/bg_surface.xml
+ M app/src/main/res/drawable/ic_add.xml
+ M app/src/main/res/drawable/ic_blog.xml
+ M app/src/main/res/drawable/ic_calendar.xml
+ M app/src/main/res/drawable/ic_home.xml
+ M app/src/main/res/drawable/ic_instagram.xml
+ M app/src/main/res/drawable/ic_launcher_foreground.xml
+ M app/src/main/res/drawable/ic_library.xml
+ M app/src/main/res/drawable/ic_search.xml
+ M app/src/main/res/drawable/ic_settings.xml
+ M app/src/main/res/drawable/ic_youtube.xml
+ M app/src/main/res/layout/activity_main.xml
+ M app/src/main/res/layout/fragment_channel_settings.xml
+ M app/src/main/res/layout/fragment_content_add.xml
+ M app/src/main/res/layout/fragment_content_detail.xml
+ M app/src/main/res/layout/fragment_content_list.xml
+ M app/src/main/res/layout/fragment_home.xml
+ M app/src/main/res/layout/item_channel.xml
+ M app/src/main/res/layout/item_content.xml
+ M app/src/main/res/layout/item_detail_footer.xml
+ M app/src/main/res/layout/item_detail_header.xml
+ M app/src/main/res/layout/item_home_header.xml
+ M app/src/main/res/layout/item_library_header.xml
+ M app/src/main/res/layout/item_settings_footer.xml
+ M app/src/main/res/layout/item_settings_header.xml
+ M app/src/main/res/menu/bottom_navigation.xml
+ M app/src/main/res/mipmap-anydpi/ic_launcher.xml
+ M app/src/main/res/mipmap-anydpi/ic_launcher_round.xml
+ M app/src/main/res/navigation/main_navigation.xml
+ M app/src/main/res/values-sw600dp/dimens.xml
+ M app/src/main/res/values/attrs.xml
+ M app/src/main/res/values/colors.xml
+ M app/src/main/res/values/dimens.xml
+ M app/src/main/res/values/strings.xml
+ M app/src/main/res/values/styles.xml
+ M app/src/main/res/values/themes.xml
+ M app/src/main/res/xml/backup_rules.xml
+ M app/src/main/res/xml/data_extraction_rules.xml
+ M app/src/test/java/com/jimin/creatorflow/DesignContrastTest.kt
+ M app/src/test/java/com/jimin/creatorflow/NavigationContractTest.kt
+ M app/src/test/java/com/jimin/creatorflow/NavigationDestinationsTest.kt
+ M app/src/test/java/com/jimin/creatorflow/PreviewRulesTest.kt
+ M app/src/test/java/com/jimin/creatorflow/ScreenStructureTest.kt
+ M docs/ARCHITECTURE.md
+ M docs/DATABASE_DESIGN.md
+ M docs/DEVELOPMENT_LOG.md
+ M docs/NAVIGATION_FLOW.md
+ M docs/PLAN_COMPARISON.md
+ M docs/PROMPT_HISTORY.md
+ M docs/SCREENSHOTS/README.md
+ M docs/SCREEN_DESIGN.md
+ M docs/STEP02_REPORT.md
+?? app/src/main/java/com/jimin/creatorflow/ui/common/PublishingPresentation.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/growth/
+?? app/src/main/java/com/jimin/creatorflow/ui/preview/GrowthModels.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/preview/PublishingModels.kt
+?? app/src/main/res/color/filter_background.xml
+?? app/src/main/res/color/filter_text.xml
+?? app/src/main/res/drawable/bg_hero.xml
+?? app/src/main/res/drawable/bg_media.xml
+?? app/src/main/res/drawable/bg_navy.xml
+?? app/src/main/res/drawable/ic_bell.xml
+?? app/src/main/res/drawable/ic_clock.xml
+?? app/src/main/res/drawable/ic_fullscreen.xml
+?? app/src/main/res/drawable/ic_growth.xml
+?? app/src/main/res/drawable/ic_photo.xml
+?? app/src/main/res/drawable/ic_share.xml
+?? app/src/main/res/drawable/ic_video.xml
+?? app/src/main/res/layout/dialog_published.xml
+?? app/src/main/res/layout/fragment_growth_insights.xml
+?? app/src/main/res/layout/item_growth_header.xml
+?? app/src/main/res/layout/item_media_attachment.xml
+?? app/src/main/res/layout/item_week_day.xml
+?? app/src/main/res/layout/view_toolbar_add.xml
+?? app/src/main/res/menu/toolbar_actions.xml
+?? app/src/test/java/com/jimin/creatorflow/GrowthCalculatorTest.kt
+?? app/src/test/java/com/jimin/creatorflow/PublishingRulesTest.kt
+?? docs/GROWTH_INSIGHTS_DESIGN.md
+?? docs/MEDIA_STORAGE_DESIGN.md
+?? docs/PUBLISHING_FLOW.md
+?? docs/REMINDER_DESIGN.md
+?? docs/evidence/step02r/
+?? docs/prompts/STEP02R.md
+1950ce72e543d0de47b71e85e3e084c73888eca6
+1950ce72e543d0de47b71e85e3e084c73888eca6	refs/heads/feature/step02-ui
+d5835bec67fdb6aa2cc815e07211d4163ffd5bc2	refs/heads/main
