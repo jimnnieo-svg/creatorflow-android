@@ -5,10 +5,10 @@ docs/PROMPT_HISTORY.md 및 docs/prompts/COMMON_GUIDELINES.md를 먼저 읽는다
 
 ## 현재 승인 범위
 2026-12-15 사용자가 최초 main 생성·초기 커밋·origin main Push와 이후 로컬 feature/step02-ui 생성을 승인했다.
-승인 커밋 메시지는 chore: initialize CreatorFlow Android project이다. 2단계 구현과 feature 브랜치 Push는 아직 승인되지 않았다.
-1단계 초기 개발만 승인됨. 2단계 화면 상세 구현, 3단계 CRUD·Room 기능 구현,
+승인 커밋 메시지는 chore: initialize CreatorFlow Android project이다. 2단계 구현은 후속 STEP02 프롬프트로 승인되었다. feature 브랜치 Push·PR·Merge는 아직 승인되지 않았다.
+1단계 초기 개발과 2단계 화면 구현이 승인됨. 3단계 CRUD·Room 기능 구현,
 5단계 추가 개선은 별도 사용자 프롬프트 승인 전 진행하지 않는다.
-현재 5개 Fragment는 명시적인 개발용 화면이며 실제 저장·목록·통계가 없다.
+2단계는 UI 미리보기 모델과 메모리 내 상호작용만 사용한다. 영속 저장·실제 Room 데이터 기능은 3단계에 구현한다.
 서버나 상시 프로세스 없이 빌드할 수 있다. 기존 체크아웃을 사용한다.
 각 클라우드 작업은 격리되어 있으므로 사용자 요청 없이 Git worktree를 만들지 않는다.
 

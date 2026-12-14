@@ -56,3 +56,42 @@ E01 수정 후 assembleDebug, testDebugUnitTest, lintDebug, assembleDebugAndroid
 
 현재 해결되지 않은 빌드·테스트·Lint 실패는 없다.
 실제 기기·Windows 실행 및 Room 기능 검증은 아직 수행하지 않았다.
+
+# 2단계 실제 오류와 수정
+
+## E03 — UI 생성 보조 스크립트 문법 오류
+실제 메시지 layouts.py line 60: SyntaxError: invalid syntax.
+원인은 작업용 Python 스크립트에서 줄 끝 덧셈 표현식을 괄호 없이 끊은 것이다.
+프로젝트 XML 생성 실행 전에 발생했다. 사용하지 않는 중복 표현식을 제거하고 재실행했다.
+모든 생성 XML을 ElementTree로 파싱한 뒤 AAPT 리소스 컴파일과 Lint를 통과했다.
+보조 스크립트는 /tmp 작업 도구이며 프로젝트 런타임 파일로 포함하지 않았다.
+
+## E04 — 긴 원고 미리보기 문자열의 개행 이스케이프 누락
+실제 assembleDebug FAIL, compileDebugKotlin.
+메시지 PreviewFixtures.kt:43:65 Syntax error: Expecting '"', Incorrect template entry.
+원인은 긴 원고 fixture의 Kotlin 문자열 안에 실제 개행이 들어간 것이다.
+문자열 내부 개행을 명시적 \n\n로 수정했다.
+수정 파일 ui/preview/PreviewFixtures.kt. 재검증 assembleDebug PASS.
+증거 evidence/step02/assembleDebug-initial-failed.log.
+
+## E05 — 2단계 첫 Lint 오류
+실제 lintDebug FAIL, 16 errors/0 warnings (warningsAsErrors=true).
+UseCompoundDrawables, DisableBaselineAlignment, UnusedResources, UselessParent,
+SetTextI18n을 확인했다.
+단일 채널 아이콘/제목을 compound drawable로 바꾸고 중복 LinearLayout을 제거했다.
+통합 통계의 baseline 계산을 끄고 이전 개발 안내 화면 전용 미사용 토큰을 제거했다.
+숫자 입력 값은 Locale.ROOT String.format으로 일관된 정수 문자열을 만들었다.
+수정 파일 레이아웃, styles/dimens, ChannelAdapter, ContentDetailFragment.
+경고 숨김이나 baseline 없이 최종 Lint 0 errors/0 warnings.
+증거 evidence/step02/lintDebug-initial-failed.log 및 lint-initial-failed.xml, 최종 lintDebug.log.
+
+## W02 — WindowInsets API deprecation 경고
+빌드는 성공했으나 ViewCompat.getWindowInsetsController 사용 위치 두 곳에서 deprecated 경고를 확인했다.
+MainActivity와 ContentListFragment를 WindowCompat.getInsetsController로 교체했다.
+최종 컴파일 로그에는 해당 경고가 없다.
+증거 evidence/step02/assembleDebug-with-deprecation-warnings.log 및 assembleDebug.log.
+
+## 코드 검토에서 예방한 문제
+문자열 Navigation 인자 기본값에 리소스 참조를 사용하는 구성을 피하고,
+등록/수정 툴바 제목은 contentId에 따라 설정했다. 실제 기기 예외가 발생했다고 기록하지 않는다.
+원격 저장소 변경이나 사용자 데이터 손실은 없으며 실제 DB 기능은 구현하지 않았다.

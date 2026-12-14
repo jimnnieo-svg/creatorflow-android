@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
+  <TextView android:id="@+id/channel_badge" style="@style/Widget.CreatorFlow.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+  <TextView android:id="@+id/content_type" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" />
+  <TextView android:id="@+id/heading" style="@style/TextAppearance.CreatorFlow.Headline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" />
+  <TextView android:id="@+id/target_date" style="@style/TextAppearance.CreatorFlow.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" />
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/status_layout" style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" android:hint="@string/status_label">
+    <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="none" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <TextView android:id="@+id/progress_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/progress_heading" android:layout_marginTop="@dimen/space_24" />
+  <TextView android:id="@+id/progress_value" style="@style/TextAppearance.CreatorFlow.Statistic" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" />
+  <TextView android:id="@+id/progress_detail" style="@style/TextAppearance.CreatorFlow.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" app:trackColor="@color/cf_border" app:indicatorColor="@color/cf_primary" />
+  <TextView android:id="@+id/checklist_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/checklist_heading" android:layout_marginTop="@dimen/space_24" />
+  <com.google.android.material.button.MaterialButton android:id="@+id/add_task" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/add_task" app:icon="@drawable/ic_add" />
+</LinearLayout>

@@ -66,3 +66,52 @@ Wrapper JAR와 docs/evidence 로그는 ignore 대상이 아니다.
 공개 프롬프트 사본은 제출자 학번·이름을 비식별 처리했다.
 로컬 원문과 첨부 원본의 SHA-256은 동일하다.
 초기 커밋·main 생성·Push·PR·Merge는 실행하지 않았다.
+
+# 2단계 실제 검증 결과
+
+최종 증빙 수집 2026-12-15T00:38:52+09:00. 1단계 기록과 로그는 위/기존 evidence/step01에 보존한다.
+아래 결과는 feature/step02-ui의 이번 UI 변경 파일에 대한 실제 실행 결과다.
+
+| 명령 | 종료 코드 | 결과 |
+|---|---|---|
+| ./gradlew assembleDebug | 0 | PASS, Debug APK 생성 |
+| ./gradlew testDebugUnitTest | 0 | PASS, 35개 실행·실패0·오류0·skipped0 |
+| ./gradlew lintDebug | 0 | PASS, 0 errors / 0 warnings |
+| ./gradlew assembleDebugAndroidTest | 0 | PASS, 계측 APK 생성 |
+| ./gradlew connectedDebugAndroidTest | — | NOT RUN / BLOCKED, 기기·AVD·KVM 없음 |
+
+## 테스트 범위
+- NavigationDestinationsTest 6개 / NavigationContractTest 3개 — 기존 9개 회귀 검사 유지.
+  확장된 그래프의 보관함 경로에 맞춰 계약 검사 기대값을 확장했다.
+- PreviewRulesTest 12개 — 복합 검색·원고/태그·유형 조합·제목/날짜/조회수·진행률·긴 글50개.
+- PreviewSourceTest 8개 — 잘못된 입력 차단, 미리보기 초기화 보호·ID·체크 상태·삭제·비영속성.
+- ScreenStructureTest 4개 — 단일 Recycler 구조·레이블/날짜 접근성·6개 경로·Navigation 인자.
+- DesignContrastTest 2개 — 실제 색상 토큰의 작은 글씨 4.5:1/아이콘3:1 대비.
+총 35개를 실행했고 모두 통과했다. 색 대비·XML 검사는 렌더링이나 기기 접근성 테스트가 아니다.
+
+NavigationSmokeTest 계측 3개는 5개 화면·뒤로 가기·Activity 재생성,
+빈 제목 오류, 오류 상태 재시도를 검사하도록 작성했다.
+컴파일만 검증했으며 실제 실행 수는 0개다. 기기 화면이 정상이라고 단정하지 않는다.
+실제 DB 및 콘텐츠 영속성/CRUD 테스트는 NOT RUN이며 3단계 범위다.
+
+## 산출물
+Debug APK app/build/outputs/apk/debug/app-debug.apk.
+8,197,519 bytes (7.82 MiB), SHA-256 d23cbfef88a14d71082436c47bc304950f7462e3ce4f98f64dee82f57b5b537c.
+com.jimin.creatorflow / version0.1.0 / minSdk26 / targetSdk35 / compileSdk35.
+apksigner verify PASS, v2 서명 검증. 실제 설치는 NOT RUN.
+계측 APK app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk.
+INTERNET·민감 권한이 없음을 aapt 권한 출력으로 재확인했다.
+
+## 실제 UI 검증 구분
+정적 XML/AAPT/Lint, Navigation 계약, 토큰 대비 검사는 PASS.
+360dp·일반·태블릿 실제 렌더링, 큰 시스템 글자, 긴 글 스크롤,
+키보드·제스처/3버튼·회전·TalkBack·런처 마스크는 모두 NOT RUN.
+sw600dp 여백 리소스와 가변 높이/스크롤을 구성했지만 해당 화면에서 실행한 증빙은 없다.
+Android Studio Layout Preview도 실행하지 않았다. 실제 실행 캡처·영상은 없다.
+Windows Android Studio 직접 빌드는 여전히 NOT RUN이며 동일 Wrapper/BAT와 README를 유지했다.
+
+## 증빙
+evidence/step02의 네 명령 .log, JUnit TEST-*.xml, lint-results-debug.xml/txt,
+apk-metadata.log 및 environment.log를 보존했다. 실패·경고 로그도 함께 보존했다.
+계측 코드 최종 수정 후 lintDebug와 assembleDebugAndroidTest를 다시 실행했다.
+이번 변경은 APK와 기존 개발·테스트 자료를 보존하며 원격 Push·PR은 하지 않았다.

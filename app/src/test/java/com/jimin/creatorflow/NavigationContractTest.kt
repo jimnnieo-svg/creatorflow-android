@@ -42,7 +42,7 @@ class NavigationContractTest {
     @Test fun addAndDetailHaveRealIncomingNavigationActions() {
         val actions = elements("navigation/main_navigation.xml", "action")
         assertEquals(
-            setOf("@id/contentAddFragment", "@id/contentDetailFragment"),
+            setOf("@id/contentAddFragment", "@id/contentDetailFragment", "@id/contentListFragment"),
             actions.map { it.getAttribute("app:destination") }.toSet(),
         )
         val graphIds = elements("navigation/main_navigation.xml", "fragment")

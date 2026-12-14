@@ -73,3 +73,25 @@ minSdk 26이므로 별도 구형 런처 폴더를 중복 생성하지 않는다.
 네트워크 권한과 외부 API가 없다. DB는 로컬 저장이며 백업은 현재 비활성화했다.
 자동 백업으로 DB가 외부에 복사되지 않도록 선택했으며 내보내기/백업 기능은 범위에 없다.
 향후 DB 버전 변경은 명시적 migration과 데이터 보존 검증을 동반한다.
+
+## 2단계 현재 구조 — 2026-12-15
+앞부분의 '1단계 현재 구현'은 초기 기록이다. 현재는 개발 안내 공통 화면을 제거하고
+5개의 실제 XML UI와 ViewBinding으로 교체했다. 각 화면 설명은 SCREEN_DESIGN.md를 참조한다.
+
+Fragment ↔ PreviewViewModel/EditorViewModel StateFlow ↔ PreviewSource(메모리 전용) 흐름이다.
+PreviewSource는 ViewModel 내부의 private 필드다. Fragment는 ViewModel의 상태와 명령만 사용한다.
+이름에 Preview를 명시해 실제 Room Repository와 구분했다. 화면의 데이터 예시는 PreviewFixtures에서 공급한다.
+3단계에서 ViewModel의 데이터 공급을 실제 Repository + Room 모델 매핑으로 교체한다.
+이때 UI 미리보기 표시·도구·메모리 저장 코드를 제거하거나 개발 전용으로 분리할 예정이다.
+실제 Entity/DAO/AppDatabase/Repository 및 DB 생성은 아직 없다. Kotlin·AGP·의존성 버전은 변경하지 않았다.
+
+모든 Fragment는 BindingFragment에서 onDestroyView에 바인딩을 해제하며,
+viewLifecycleOwner의 repeatOnLifecycle(STARTED) 안에서 StateFlow를 수집한다.
+등록 입력은 Fragment 범위 EditorViewModel에 보관하고 화면 간 미리보기는 Activity 범위 ViewModel에 둔다.
+프로세스가 종료되면 예시 데이터로 재시작한다. 실제 데이터 영속성으로 해석하면 안 된다.
+
+ListAdapter/DiffUtil + 항목 ID, 체크박스 리스너 해제 후 바인딩,
+PREVENT_WHEN_EMPTY 복원 정책과 ConcatAdapter의 분리된 안정 ID 공간을 사용한다.
+뷰 파괴 시 RecyclerView adapter를 해제하고 다이얼로그를 닫는다.
+테스트는 필터·입력·진행률·미리보기 보호·XML 구조·색 대비를 검사하며
+기기 UI 실행은 아직 NOT RUN이다.

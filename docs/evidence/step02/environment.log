@@ -1,0 +1,80 @@
+openjdk version "17.0.20.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Microsoft-14940695 (build 17.0.20.1+1-LTS)
+OpenJDK 64-Bit Server VM Microsoft-14940695 (build 17.0.20.1+1-LTS, mixed mode, sharing)
+
+------------------------------------------------------------
+Gradle 8.11.1
+------------------------------------------------------------
+
+Build time:    2024-11-20 16:56:46 UTC
+Revision:      481cb05a490e0ef9f8620f7873b83bd8a72e7c39
+
+Kotlin:        2.0.20
+Groovy:        3.0.22
+Ant:           Apache Ant(TM) version 1.10.14 compiled on August 16 2023
+Launcher JVM:  17.0.20.1 (Microsoft 17.0.20.1+1-LTS)
+Daemon JVM:    /workspace/.creatorflow/jdk/usr/lib/jvm/msopenjdk-17-amd64 (no JDK specified, using current Java home)
+OS:            Linux 6.18.64 amd64
+
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+
+Available Android Virtual Devices:
+KVM present exit=1
+## feature/step02-ui
+ M AGENTS.md
+ M app/src/androidTest/java/com/jimin/creatorflow/NavigationSmokeTest.kt
+ M app/src/main/java/com/jimin/creatorflow/MainActivity.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/add/ContentAddFragment.kt
+ D app/src/main/java/com/jimin/creatorflow/ui/common/DevelopmentFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/detail/ContentDetailFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/home/HomeFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/list/ContentListFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/settings/ChannelSettingsFragment.kt
+ M app/src/main/res/layout/activity_main.xml
+ D app/src/main/res/layout/fragment_development.xml
+ M app/src/main/res/navigation/main_navigation.xml
+ M app/src/main/res/values/dimens.xml
+ M app/src/main/res/values/strings.xml
+ M app/src/main/res/values/styles.xml
+ M app/src/test/java/com/jimin/creatorflow/NavigationContractTest.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/adapter/
+?? app/src/main/java/com/jimin/creatorflow/ui/add/EditorViewModel.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/common/Accessibility.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/common/BindingFragment.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/common/RecyclerSections.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/common/UiFormatting.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/preview/
+?? app/src/main/res/drawable/bg_badge.xml
+?? app/src/main/res/drawable/bg_primary_soft.xml
+?? app/src/main/res/drawable/bg_surface.xml
+?? app/src/main/res/drawable/ic_blog.xml
+?? app/src/main/res/drawable/ic_calendar.xml
+?? app/src/main/res/drawable/ic_instagram.xml
+?? app/src/main/res/drawable/ic_search.xml
+?? app/src/main/res/drawable/ic_youtube.xml
+?? app/src/main/res/layout/dialog_task.xml
+?? app/src/main/res/layout/fragment_channel_settings.xml
+?? app/src/main/res/layout/fragment_content_add.xml
+?? app/src/main/res/layout/fragment_content_detail.xml
+?? app/src/main/res/layout/fragment_content_list.xml
+?? app/src/main/res/layout/fragment_home.xml
+?? app/src/main/res/layout/item_channel.xml
+?? app/src/main/res/layout/item_checklist.xml
+?? app/src/main/res/layout/item_content.xml
+?? app/src/main/res/layout/item_detail_footer.xml
+?? app/src/main/res/layout/item_detail_header.xml
+?? app/src/main/res/layout/item_home_header.xml
+?? app/src/main/res/layout/item_library_header.xml
+?? app/src/main/res/layout/item_settings_footer.xml
+?? app/src/main/res/layout/item_settings_header.xml
+?? app/src/main/res/layout/view_state.xml
+?? app/src/main/res/values-sw600dp/
+?? app/src/test/java/com/jimin/creatorflow/DesignContrastTest.kt
+?? app/src/test/java/com/jimin/creatorflow/PreviewRulesTest.kt
+?? app/src/test/java/com/jimin/creatorflow/PreviewSourceTest.kt
+?? app/src/test/java/com/jimin/creatorflow/ScreenStructureTest.kt
+?? docs/evidence/step02/
+?? docs/prompts/STEP02.md
+d5835bec67fdb6aa2cc815e07211d4163ffd5bc2

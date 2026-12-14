@@ -1,35 +1,9 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="?attr/actionBarSize"
-        android:background="@color/cf_background"
-        app:navigationContentDescription="@string/navigate_back"
-        app:titleTextAppearance="@style/TextAppearance.CreatorFlow.Toolbar" />
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/nav_host"
-        android:name="androidx.navigation.fragment.NavHostFragment"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        app:defaultNavHost="true"
-        app:navGraph="@navigation/main_navigation" />
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/cf_surface"
-        app:itemIconTint="@color/navigation_item"
-        app:itemTextColor="@color/navigation_item"
-        app:itemActiveIndicatorStyle="@style/Widget.CreatorFlow.NavigationIndicator"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/bottom_navigation"
-        app:itemPaddingTop="@dimen/space_8"
-        app:itemPaddingBottom="@dimen/space_8" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+  <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?attr/actionBarSize" android:background="@color/cf_background" app:navigationContentDescription="@string/navigate_back" app:titleTextAppearance="@style/TextAppearance.CreatorFlow.Toolbar" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/screen_margin" android:paddingEnd="@dimen/space_8" android:background="@color/cf_primary_soft">
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/preview_notice" android:textAppearance="@style/TextAppearance.CreatorFlow.Caption" android:textColor="@color/cf_primary" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/preview_states" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preview_states" />
+  </LinearLayout>
+  <androidx.fragment.app.FragmentContainerView android:id="@+id/nav_host" android:name="androidx.navigation.fragment.NavHostFragment" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:defaultNavHost="true" app:navGraph="@navigation/main_navigation" />
+  <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottom_navigation" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/cf_surface" app:itemIconTint="@color/navigation_item" app:itemTextColor="@color/navigation_item" app:itemActiveIndicatorStyle="@style/Widget.CreatorFlow.NavigationIndicator" app:labelVisibilityMode="labeled" app:menu="@menu/bottom_navigation" app:itemPaddingTop="@dimen/space_8" app:itemPaddingBottom="@dimen/space_8" />
 </LinearLayout>

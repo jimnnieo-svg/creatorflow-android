@@ -17,7 +17,12 @@
 추가 수정 요청은 아직 없음. 작업 중 발생한 수정은 ERROR_LOG에 실제 증거로 기록한다.
 
 ## 2. 화면 구현
-NOT STARTED. 실제 프롬프트 미수신.
+실제 원문 docs/prompts/STEP02.md. 첨부 파일을 그대로 복사했다.
+별도 원본 docs/private/STEP02_original.txt 및 체크아웃 외부 비공개 사본도 보존했다.
+목적 5개 화면의 XML UI/UX, RecyclerView, 입력·상태 UI와 Navigation 구현.
+결과 실제 화면/어댑터/미리보기 계층/문서 구현, 단위 35개 PASS, Lint 0건, 두 APK 빌드 성공.
+추가 사용자 수정 요청은 아직 없다. 내부 오류 수정은 ERROR_LOG와 실제 실패 로그에 기록했다.
+Room/실제 CRUD와 원격 Push·PR은 이 프롬프트의 승인 범위에서 제외됐다.
 
 ## 3. 기능 구현
 NOT STARTED. 실제 프롬프트 미수신.

@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/content_row" android:minHeight="@dimen/touch_min" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/card_padding">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+      <ImageView android:id="@+id/channel_icon" android:layout_width="@dimen/icon_size" android:layout_height="@dimen/icon_size" android:importantForAccessibility="no" android:contentDescription="@null" />
+      <TextView android:id="@+id/type_label" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="@dimen/space_8" />
+      <TextView android:id="@+id/status_badge" style="@style/Widget.CreatorFlow.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView android:id="@+id/content_title" style="@style/TextAppearance.CreatorFlow.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" android:maxLines="3" android:ellipsize="end" />
+    <TextView android:id="@+id/target_date" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" />
+    <TextView android:id="@+id/progress_label" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" />
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/content_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_4" android:importantForAccessibility="no" app:trackColor="@color/cf_border" app:indicatorColor="@color/cf_primary" />
+  </LinearLayout>
+  <View android:layout_width="match_parent" android:layout_height="@dimen/border_width" android:background="@color/cf_border" />
+</LinearLayout>

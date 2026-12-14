@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.9.2">
+
+    <issue
+        id="UseCompoundDrawables"
+        severity="Error"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        category="Performance"
+        priority="6"
+        summary="Node can be replaced by a `TextView` with compound drawables"
+        explanation="A `LinearLayout` which contains an `ImageView` and a `TextView` can be more efficiently handled as a compound drawable (a single TextView, using the `drawableTop`, `drawableLeft`, `drawableRight` and/or `drawableBottom` attributes to draw one or more images adjacent to the text).&#xA;&#xA;If the two widgets are offset from each other with margins, this can be replaced with a `drawablePadding` attribute.&#xA;&#xA;There&apos;s a lint quickfix to perform this conversion in the Eclipse plugin."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/card_padding&quot;>&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;horizontal&quot; android:gravity=&quot;center_vertical&quot;>&lt;ImageView android:id=&quot;@+id/channel_icon&quot; android:layout_width=&quot;@dimen/icon_size&quot; android:layout_height=&quot;@dimen/icon_size&quot; android:importantForAccessibility=&quot;no&quot; android:contentDescription=&quot;@null&quot;/>&lt;TextView android:id=&quot;@+id/channel_name&quot; style=&quot;@style/TextAppearance.CreatorFlow.Card&quot; android:layout_width=&quot;0dp&quot; android:layout_weight=&quot;1&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginStart=&quot;@dimen/space_12&quot;/>&lt;/LinearLayout>&lt;TextView android:id=&quot;@+id/channel_stats&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_12&quot;/>&lt;View android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;@dimen/border_width&quot; android:layout_marginTop=&quot;@dimen/space_16&quot; android:background=&quot;@color/cf_border&quot;/>&lt;/LinearLayout>&lt;/LinearLayout>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_channel.xml"
+            line="1"
+            column="387"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        severity="Error"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        category="Performance"
+        priority="3"
+        summary="Missing `baselineAligned` attribute"
+        explanation="When a `LinearLayout` is used to distribute the space proportionally between nested layouts, the baseline alignment property should be turned off to make the layout computation faster."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot;>&lt;TextView android:id=&quot;@+id/today&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Headline&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/home_heading&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;TextView android:id=&quot;@+id/home_intro&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/home_intro&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/card_padding&quot; android:background=&quot;@drawable/bg_surface&quot; android:layout_marginTop=&quot;@dimen/space_16&quot;>&lt;TextView android:id=&quot;@+id/total_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Statistic&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/summary_caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/summary_caption&quot; />&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;horizontal&quot; android:layout_marginTop=&quot;@dimen/space_16&quot;>&lt;LinearLayout android:layout_width=&quot;0dp&quot; android:layout_weight=&quot;1&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot;>&lt;TextView android:id=&quot;@+id/planning_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/planning_caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/status_planning&quot; />&lt;/LinearLayout>&lt;LinearLayout android:layout_width=&quot;0dp&quot; android:layout_weight=&quot;1&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot;>&lt;TextView android:id=&quot;@+id/producing_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/producing_caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/status_producing&quot; />&lt;/LinearLayout>&lt;LinearLayout android:layout_width=&quot;0dp&quot; android:layout_weight=&quot;1&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot;>&lt;TextView android:id=&quot;@+id/published_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/published_caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/status_published&quot; />&lt;/LinearLayout>&lt;/LinearLayout>&lt;/LinearLayout>&lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/navigation_action&quot; style=&quot;@style/Widget.CreatorFlow.Button&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/new_content&quot; android:layout_marginTop=&quot;@dimen/space_16&quot; app:icon=&quot;@drawable/ic_add&quot;/>&lt;TextView android:id=&quot;@+id/upcoming_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/upcoming_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:id=&quot;@+id/next_content&quot; android:padding=&quot;@dimen/card_padding&quot; android:background=&quot;@drawable/bg_primary_soft&quot; android:layout_marginTop=&quot;@dimen/space_12&quot; android:minHeight=&quot;@dimen/touch_min&quot; android:focusable=&quot;true&quot; android:clickable=&quot;true&quot; android:foreground=&quot;?attr/selectableItemBackground&quot;>&lt;TextView android:id=&quot;@+id/next_channel&quot; style=&quot;@style/Widget.CreatorFlow.Badge&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot;/>&lt;TextView android:id=&quot;@+id/next_title&quot; style=&quot;@style/TextAppearance.CreatorFlow.Card&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;TextView android:id=&quot;@+id/next_date&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;/LinearLayout>&lt;TextView android:id=&quot;@+id/no_schedule&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_12&quot;/>&lt;TextView android:id=&quot;@+id/in_progress_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/in_progress_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/open_library&quot; style=&quot;@style/Widget.CreatorFlow.TextButton&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/open_library&quot; />&lt;/LinearLayout>&lt;/LinearLayout>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_home_header.xml"
+            line="1"
+            column="1639"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        severity="Error"
+        message="The resource `R.dimen.space_32` appears to be unused"
+        category="Performance"
+        priority="3"
+        summary="Unused resources"
+        explanation="Unused resources make applications larger and slow down builds.&#xA;&#xA;&#xA;The unused resource check can ignore tests. If you want to include resources that are only referenced from tests, consider packaging them in a test source set instead.&#xA;&#xA;You can include test sources in the unused resource check by setting the system property lint.unused-resources.include-tests =true, and to exclude them (usually for performance reasons), use lint.unused-resources.exclude-tests =true.&#xA;,"
+        errorLine1="    &lt;dimen name=&quot;space_32&quot;>32dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/values/dimens.xml"
+            line="7"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        severity="Error"
+        message="The resource `R.dimen.brand_rule_width` appears to be unused"
+        category="Performance"
+        priority="3"
+        summary="Unused resources"
+        explanation="Unused resources make applications larger and slow down builds.&#xA;&#xA;&#xA;The unused resource check can ignore tests. If you want to include resources that are only referenced from tests, consider packaging them in a test source set instead.&#xA;&#xA;You can include test sources in the unused resource check by setting the system property lint.unused-resources.include-tests =true, and to exclude them (usually for performance reasons), use lint.unused-resources.exclude-tests =true.&#xA;,"
+        errorLine1="    &lt;dimen name=&quot;brand_rule_width&quot;>40dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/values/dimens.xml"
+            line="13"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        severity="Error"
+        message="The resource `R.dimen.brand_rule_height` appears to be unused"
+        category="Performance"
+        priority="3"
+        summary="Unused resources"
+        explanation="Unused resources make applications larger and slow down builds.&#xA;&#xA;&#xA;The unused resource check can ignore tests. If you want to include resources that are only referenced from tests, consider packaging them in a test source set instead.&#xA;&#xA;You can include test sources in the unused resource check by setting the system property lint.unused-resources.include-tests =true, and to exclude them (usually for performance reasons), use lint.unused-resources.exclude-tests =true.&#xA;,"
+        errorLine1="    &lt;dimen name=&quot;brand_rule_height&quot;>@dimen/space_4&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/values/dimens.xml"
+            line="14"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        severity="Error"
+        message="The resource `R.style.TextAppearance_CreatorFlow_Eyebrow` appears to be unused"
+        category="Performance"
+        priority="3"
+        summary="Unused resources"
+        explanation="Unused resources make applications larger and slow down builds.&#xA;&#xA;&#xA;The unused resource check can ignore tests. If you want to include resources that are only referenced from tests, consider packaging them in a test source set instead.&#xA;&#xA;You can include test sources in the unused resource check by setting the system property lint.unused-resources.include-tests =true, and to exclude them (usually for performance reasons), use lint.unused-resources.exclude-tests =true.&#xA;,"
+        errorLine1="    &lt;style name=&quot;TextAppearance.CreatorFlow.Eyebrow&quot; parent=&quot;TextAppearance.Material3.LabelMedium&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/values/styles.xml"
+            line="18"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot;>&lt;com.google.android.material.textfield.TextInputLayout android:id=&quot;@+id/task_name_layout&quot;"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/dialog_task.xml"
+            line="1"
+            column="232"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/card_padding&quot;>&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;horizontal&quot; android:gravity=&quot;center_vertical&quot;>&lt;ImageView android:id=&quot;@+id/channel_icon&quot; android:layout_width=&quot;@dimen/icon_size&quot; android:layout_height=&quot;@dimen/icon_size&quot; android:importantForAccessibility=&quot;no&quot; android:contentDescription=&quot;@null&quot;/>&lt;TextView android:id=&quot;@+id/channel_name&quot; style=&quot;@style/TextAppearance.CreatorFlow.Card&quot; android:layout_width=&quot;0dp&quot; android:layout_weight=&quot;1&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginStart=&quot;@dimen/space_12&quot;/>&lt;/LinearLayout>&lt;TextView android:id=&quot;@+id/channel_stats&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_12&quot;/>&lt;View android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;@dimen/border_width&quot; android:layout_marginTop=&quot;@dimen/space_16&quot; android:background=&quot;@color/cf_border&quot;/>&lt;/LinearLayout>&lt;/LinearLayout>"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_channel.xml"
+            line="1"
+            column="232"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot;>&lt;TextView android:id=&quot;@+id/manuscript_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/manuscript_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;TextView android:id=&quot;@+id/caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_12&quot; android:textIsSelectable=&quot;true&quot;/>&lt;TextView android:id=&quot;@+id/hashtags&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_16&quot; android:textIsSelectable=&quot;true&quot;/>&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:id=&quot;@+id/performance_section&quot;>&lt;TextView android:id=&quot;@+id/performance_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/performance_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;TextView android:id=&quot;@+id/views_note&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/views_note&quot; />&lt;com.google.android.material.textfield.TextInputLayout android:id=&quot;@+id/views_input_layout&quot;"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_detail_footer.xml"
+            line="1"
+            column="232"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot;>&lt;TextView android:id=&quot;@+id/channel_badge&quot; style=&quot;@style/Widget.CreatorFlow.Badge&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot;/>&lt;TextView android:id=&quot;@+id/content_type&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;TextView android:id=&quot;@+id/heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Headline&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_12&quot;/>&lt;TextView android:id=&quot;@+id/target_date&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_12&quot;/>&lt;com.google.android.material.textfield.TextInputLayout android:id=&quot;@+id/status_layout&quot;"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_detail_header.xml"
+            line="1"
+            column="232"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot;>&lt;TextView android:id=&quot;@+id/today&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Headline&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/home_heading&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;TextView android:id=&quot;@+id/home_intro&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/home_intro&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/card_padding&quot; android:background=&quot;@drawable/bg_surface&quot; android:layout_marginTop=&quot;@dimen/space_16&quot;>&lt;TextView android:id=&quot;@+id/total_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Statistic&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/summary_caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/summary_caption&quot; />&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;horizontal&quot; android:layout_marginTop=&quot;@dimen/space_16&quot;>&lt;LinearLayout android:layout_width=&quot;0dp&quot; android:layout_weight=&quot;1&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot;>&lt;TextView android:id=&quot;@+id/planning_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/planning_caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/status_planning&quot; />&lt;/LinearLayout>&lt;LinearLayout android:layout_width=&quot;0dp&quot; android:layout_weight=&quot;1&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot;>&lt;TextView android:id=&quot;@+id/producing_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/producing_caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/status_producing&quot; />&lt;/LinearLayout>&lt;LinearLayout android:layout_width=&quot;0dp&quot; android:layout_weight=&quot;1&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot;>&lt;TextView android:id=&quot;@+id/published_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/published_caption&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/status_published&quot; />&lt;/LinearLayout>&lt;/LinearLayout>&lt;/LinearLayout>&lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/navigation_action&quot; style=&quot;@style/Widget.CreatorFlow.Button&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/new_content&quot; android:layout_marginTop=&quot;@dimen/space_16&quot; app:icon=&quot;@drawable/ic_add&quot;/>&lt;TextView android:id=&quot;@+id/upcoming_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/upcoming_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:id=&quot;@+id/next_content&quot; android:padding=&quot;@dimen/card_padding&quot; android:background=&quot;@drawable/bg_primary_soft&quot; android:layout_marginTop=&quot;@dimen/space_12&quot; android:minHeight=&quot;@dimen/touch_min&quot; android:focusable=&quot;true&quot; android:clickable=&quot;true&quot; android:foreground=&quot;?attr/selectableItemBackground&quot;>&lt;TextView android:id=&quot;@+id/next_channel&quot; style=&quot;@style/Widget.CreatorFlow.Badge&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot;/>&lt;TextView android:id=&quot;@+id/next_title&quot; style=&quot;@style/TextAppearance.CreatorFlow.Card&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;TextView android:id=&quot;@+id/next_date&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;/LinearLayout>&lt;TextView android:id=&quot;@+id/no_schedule&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_12&quot;/>&lt;TextView android:id=&quot;@+id/in_progress_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/in_progress_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/open_library&quot; style=&quot;@style/Widget.CreatorFlow.TextButton&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/open_library&quot; />&lt;/LinearLayout>&lt;/LinearLayout>"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_home_header.xml"
+            line="1"
+            column="232"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot;>&lt;TextView android:id=&quot;@+id/heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Headline&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/list_heading&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;TextView android:id=&quot;@+id/content_count&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_4&quot;/>&lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/new_content&quot; style=&quot;@style/Widget.CreatorFlow.TextButton&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/new_content&quot; app:icon=&quot;@drawable/ic_add&quot;/>&lt;com.google.android.material.textfield.TextInputLayout android:id=&quot;@+id/search_layout&quot;"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_library_header.xml"
+            line="1"
+            column="232"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot;>&lt;TextView android:id=&quot;@+id/data_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/data_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;TextView android:id=&quot;@+id/storage_title&quot; style=&quot;@style/TextAppearance.CreatorFlow.Card&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/storage_title&quot; android:layout_marginTop=&quot;@dimen/space_16&quot;/>&lt;TextView android:id=&quot;@+id/storage_note&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/storage_note&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/reset_samples&quot; style=&quot;@style/Widget.CreatorFlow.TextButton&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/reset_samples&quot; android:layout_marginTop=&quot;@dimen/space_16&quot;/>&lt;TextView android:id=&quot;@+id/sample_policy&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/sample_policy&quot; />&lt;TextView android:id=&quot;@+id/about_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/about_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;TextView android:id=&quot;@+id/app_wordmark&quot; style=&quot;@style/TextAppearance.CreatorFlow.Card&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/app_name&quot; android:layout_marginTop=&quot;@dimen/space_12&quot;/>&lt;TextView android:id=&quot;@+id/app_version&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />&lt;TextView android:id=&quot;@+id/app_description&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/app_description&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;/LinearLayout>&lt;/LinearLayout>"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_settings_footer.xml"
+            line="1"
+            column="232"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; >&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot;>&lt;TextView android:id=&quot;@+id/heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Headline&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/settings_heading&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;TextView android:id=&quot;@+id/settings_intro&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/settings_intro&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;TextView android:id=&quot;@+id/channel_heading&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/channel_heading&quot; android:layout_marginTop=&quot;@dimen/space_24&quot; />&lt;TextView android:id=&quot;@+id/channel_note&quot; style=&quot;@style/TextAppearance.CreatorFlow.Caption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/channel_note&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;/LinearLayout>&lt;/LinearLayout>"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/item_settings_header.xml"
+            line="1"
+            column="232"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        severity="Error"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary"
+        category="Performance"
+        priority="2"
+        summary="Unnecessary parent layout"
+        explanation="A layout with children that has no siblings, is not a scrollview or a root layout, and does not have a background, can be removed and have its children moved directly into the parent for a flatter and more efficient layout hierarchy."
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:gravity=&quot;center&quot;>&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot; android:padding=&quot;@dimen/screen_margin&quot; android:gravity=&quot;center&quot;>&lt;com.google.android.material.progressindicator.CircularProgressIndicator android:id=&quot;@+id/progress&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:indeterminate=&quot;true&quot; android:visibility=&quot;gone&quot;/>&lt;TextView android:id=&quot;@+id/state_title&quot; style=&quot;@style/TextAppearance.CreatorFlow.Section&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_16&quot;/>&lt;TextView android:id=&quot;@+id/state_body&quot; style=&quot;@style/TextAppearance.CreatorFlow.Body&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;@dimen/space_8&quot;/>&lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/state_action&quot; style=&quot;@style/Widget.CreatorFlow.Button&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;@string/retry&quot; android:layout_marginTop=&quot;@dimen/space_16&quot;/>&lt;/LinearLayout>&lt;/LinearLayout>"
+        errorLine2="                                                                                                                                                                                                                                                               ~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/res/layout/view_state.xml"
+            line="1"
+            column="256"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Error"
+        message="Number formatting does not take into account locale settings. Consider using `String.format` instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="                        if (!f.viewsInput.hasFocus()) f.viewsInput.setText(item.views.toString())"
+        errorLine2="                                                                           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="/workspace/creatorflow-android/app/src/main/java/com/jimin/creatorflow/ui/detail/ContentDetailFragment.kt"
+            line="59"
+            column="76"/>
+    </issue>
+
+</issues>

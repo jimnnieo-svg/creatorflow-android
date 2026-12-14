@@ -1,43 +1,55 @@
 <resources>
-    <style name="TextAppearance.CreatorFlow.Headline" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:textSize">@dimen/type_headline</item>
-        <item name="android:textColor">@color/cf_text_primary</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:lineSpacingExtra">@dimen/line_extra</item>
-    </style>
-    <style name="TextAppearance.CreatorFlow.Body" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:textSize">@dimen/type_body</item>
-        <item name="android:textColor">@color/cf_text_secondary</item>
-        <item name="android:lineSpacingExtra">@dimen/line_extra</item>
-    </style>
-    <style name="TextAppearance.CreatorFlow.Caption" parent="TextAppearance.Material3.BodySmall">
-        <item name="android:textSize">@dimen/type_caption</item>
-        <item name="android:textColor">@color/cf_text_secondary</item>
-        <item name="android:lineSpacingExtra">@dimen/line_extra</item>
-    </style>
-    <style name="TextAppearance.CreatorFlow.Eyebrow" parent="TextAppearance.Material3.LabelMedium">
-        <item name="android:textColor">@color/cf_primary</item>
-        <item name="android:letterSpacing">0.08</item>
-    </style>
-    <style name="TextAppearance.CreatorFlow.Toolbar" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textColor">@color/cf_text_primary</item>
-    </style>
-    <style name="Widget.CreatorFlow.Button" parent="Widget.Material3.Button">
-        <item name="android:minHeight">@dimen/touch_min</item>
-        <item name="cornerRadius">@dimen/card_corner</item>
-        <item name="android:paddingLeft">@dimen/card_padding</item>
-        <item name="android:paddingRight">@dimen/card_padding</item>
-    </style>
-    <style name="Widget.CreatorFlow.NavigationIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/cf_primary_soft</item>
-    </style>
-    <style name="TextAppearance.CreatorFlow.Section" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textSize">@dimen/type_section</item>
-    </style>
-    <style name="TextAppearance.CreatorFlow.Card" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textSize">@dimen/type_card</item>
-    </style>
-    <style name="TextAppearance.CreatorFlow.Statistic" parent="TextAppearance.Material3.DisplaySmall">
-        <item name="android:textSize">@dimen/type_stat</item>
-    </style>
+  <style name="TextAppearance.CreatorFlow.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+    <item name="android:textSize">@dimen/type_headline</item>
+    <item name="android:textColor">@color/cf_text_primary</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:lineSpacingExtra">@dimen/line_extra</item>
+    <item name="android:tag">heading</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Body" parent="TextAppearance.Material3.BodyMedium">
+    <item name="android:textSize">@dimen/type_body</item>
+    <item name="android:textColor">@color/cf_text_secondary</item>
+    <item name="android:lineSpacingExtra">@dimen/line_extra</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Caption" parent="TextAppearance.Material3.BodySmall">
+    <item name="android:textSize">@dimen/type_caption</item>
+    <item name="android:textColor">@color/cf_text_secondary</item>
+    <item name="android:lineSpacingExtra">@dimen/line_extra</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Toolbar" parent="TextAppearance.Material3.TitleMedium">
+    <item name="android:textColor">@color/cf_text_primary</item>
+  </style>
+  <style name="Widget.CreatorFlow.Button" parent="Widget.Material3.Button">
+    <item name="android:minHeight">@dimen/touch_min</item>
+    <item name="cornerRadius">@dimen/card_corner</item>
+    <item name="android:paddingLeft">@dimen/card_padding</item>
+    <item name="android:paddingRight">@dimen/card_padding</item>
+  </style>
+  <style name="Widget.CreatorFlow.NavigationIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+    <item name="android:color">@color/cf_primary_soft</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Section" parent="TextAppearance.Material3.TitleLarge">
+    <item name="android:textSize">@dimen/type_section</item>
+    <item name="android:tag">heading</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Card" parent="TextAppearance.Material3.TitleMedium">
+    <item name="android:textSize">@dimen/type_card</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Statistic" parent="TextAppearance.Material3.DisplaySmall">
+    <item name="android:textSize">@dimen/type_stat</item>
+  </style>
+  <style name="Widget.CreatorFlow.TextButton" parent="Widget.Material3.Button.TextButton">
+    <item name="android:minHeight">@dimen/touch_min</item>
+    <item name="cornerRadius">@dimen/card_corner</item>
+  </style>
+  <style name="Widget.CreatorFlow.DangerButton" parent="Widget.CreatorFlow.TextButton">
+    <item name="android:textColor">@color/cf_youtube</item>
+  </style>
+  <style name="Widget.CreatorFlow.Badge" parent="TextAppearance.Material3.LabelMedium">
+    <item name="android:paddingStart">@dimen/space_8</item>
+    <item name="android:paddingEnd">@dimen/space_8</item>
+    <item name="android:paddingTop">@dimen/space_4</item>
+    <item name="android:paddingBottom">@dimen/space_4</item>
+    <item name="android:background">@drawable/bg_badge</item>
+  </style>
 </resources>
