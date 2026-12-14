@@ -205,3 +205,59 @@ Wrapper JAR 공식 SHA, 비공개 원문/캐시 제외7개와 APK 개인 미디�
 공개 STEP02-R APK 다운로드의 SHA-256과 전체 바이트가 로컬 빌드와 일치했다.
 공개 APK의 apksigner verify도 성공했다. 이전 STEP02 공개 파일도 원래 SHA/용량을 유지했다.
 증거 evidence/step02r-publication/public-download-verification.json 및 STEP02R_PUBLICATION_REPORT.md.
+
+# STEP03 최종 실제 검증 — 2026-12-15T08:04:20+09:00
+
+| 검증 | 실제 결과 | 근거 |
+|---|---|---|
+| ./gradlew assembleDebug | PASS | 앱 APK 생성 |
+| ./gradlew testDebugUnitTest | PASS | 114개 실행·실패0·오류0·skipped0 |
+| ./gradlew lintDebug | PASS | 0 errors / 0 warnings |
+| ./gradlew assembleDebugAndroidTest | PASS | 34개 계측 테스트 컴파일/테스트 APK 생성 |
+| ./gradlew connectedDebugAndroidTest | NOT RUN | 실제 계측 실행0개, 사용자 결정으로 STEP06 연기 |
+| python3 scripts/verify_room_schema.py | PASS | 호스트 SQLite에서 export DDL 10개 검사, Android 검증 아님 |
+
+각 명령을 개별 실행한 로그와 후속 최종 소스의 네 태스크 결합 실행 로그를 모두 보존한다.
+최종 소스 검증 명령은 `./gradlew assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest`,
+종료0이며 evidence/step03/final-reviewed.log에 있다. JUnit XML·최종 Lint XML/txt·명령/메타데이터 JSON도 보존했다.
+UP-TO-DATE/NO-SOURCE/계측 APK 생성은 실제 기기 테스트 실행으로 집계하지 않았다.
+
+## 실행 수와 회귀 이전
+기존68개는 모두 유지했다. PreviewSource/Fixtures는 src/test로 옮겼고 미디어의 유효 상태 계약은
+EXAMPLE→AVAILABLE로 바꿨다. 기존 readiness/미디어 상태 검사의 기준을 삭제하지 않았으며
+EXAMPLE을 실제 준비 자료로 인정하지 않는 신규 검사를 추가했다.
+기존35→68의 이전 단계 원본 XML도 보존한다.
+
+추가46개: CoreRules19, SafeFiles11, GrowthActualData8, ReminderPolicy8.
+시간대/DST·6offset·과거/삭제/발행/변경/중복 알림·Long 식별, 파일 복사/실패/취소/공간/원본/고아,
+지표/숫자 범위·음수 변화·누락/실제 날짜 간격·단일/빈 차트를 검사했다.
+JUnit 총114/실패0/오류0/skipped0. evidence/step03/TEST-*.xml 및 verification-summary.json.
+
+호스트 Python SQLite3.53.1에 export DDL을 실행한10개는 FK·6개 UNIQUE·CASCADE/RESTRICT·기본/NULL·rollback을 검사했다.
+이것은 Android Room/SQLite 드라이버·스레드·디스크 런타임 검증이 아니다.
+RoomRepository26/Navigation3/MediaAndroid2/CoreUiWorkflow3 계측34개는 작성/컴파일만 했다.
+실제 Room 재개방·CRUD/미디어 provider/기기 UI/알림·파일 공유 실행은 NOT RUN이다.
+
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+
+## 최종 APK
+- applicationId com.jimin.creatorflow / versionCode2 / versionName0.3.0
+- minSdk26 / compileSdk35 / targetSdk35 / JDK17
+- 용량 12,129,196 bytes (11.57 MiB)
+- SHA-256 `2d567e2dbdd022d2815eee91eda4f0542bc95116ee21773820a5326c8dae725e`
+- 앱 빌드 `app/build/outputs/apk/debug/app-debug.apk`
+- 별도 보존 `/workspace/creatorflow-artifacts/step03/CreatorFlow-step03-debug.apk`
+- apksigner verify PASS, v2 서명, 기존STEP02/02R 인증서와 동일
+- 인증서 SHA-256 `ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d`
+- 실제 권한 POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED / SCHEDULE_EXACT_ALARM / AndroidX 자체 signature 권한
+- INTERNET·ACCESS_NETWORK_STATE·전체 갤러리/파일 접근 권한 없음
+- 동일 서명·동일 패키지·versionCode1→2로 업데이트 조건 충족, 실제 업데이트 설치 NOT RUN
+- STEP03 원격 APK 배포는 하지 않았다. 기존STEP02/02R 공개 APK는 보존한다.
+
+앱 소스 커밋 `b1d067eb135a755fc46ac796d1c4dd63fcd72b08`와 최종 APK/해시를 연결한다. 이후 변경은 개발/증빙 문서다.
+최종 dex에서 PreviewSource/PreviewFixtures/GrowthFixtures/MediaExamples 부재를 확인했다.
+실패/리뷰/개별 명령 로그·최종 final-reviewed.log·export schema·서명/권한 로그를 모두 보존한다.
+개인 미디어/기기 로그/가짜 캡처를 포함하지 않는다.
+
+원본 Gradle 실패 로그의 공백도 그대로 보존한다. 소스/문서 whitespace 검사는 원본 증빙 .log만 제외해 통과했다.
+공개 전 최종280개 인덱스 파일에서 민감정보 검출0건. 기존 main에 공개 승인된 프롬프트 사본3개는 변경 없음으로 확인했다. 새 원문·키·개인 미디어는 제외했다.

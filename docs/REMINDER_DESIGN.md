@@ -1,3 +1,13 @@
+# STEP03 현재 구현 상태
+
+로컬 알림 예약/취소/복구·권한·상세 진입이 실제 코드로 구현됐다. OS 전달 실측은 NOT RUN이다.
+현재 근거는 [REMINDER_IMPLEMENTATION.md](REMINDER_IMPLEMENTATION.md) 및 TEST_REPORT.md를 따른다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+
+---
+
+아래는 STEP02-R 당시 설계 기록이다. DESIGN ONLY/후속 구현 문구는 당시 상태다.
+
 # 스마트 리마인더 설계 — STEP 02-R
 
 상태 DESIGN ONLY. 현재 Switch/복수 Chips/기본값/일정 요약은 메모리 미리보기다.

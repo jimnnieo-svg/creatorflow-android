@@ -1,0 +1,9 @@
+{
+  "indexed_files_scanned": 280,
+  "sensitive_findings": [],
+  "reviewed_reserved_domain_fixture": 1,
+  "ignore_checks": 6,
+  "protected_private_originals_not_indexed": true,
+  "wrapper_jar_verified": true,
+  "previously_approved_unchanged_public_prompt_copies": 3
+}

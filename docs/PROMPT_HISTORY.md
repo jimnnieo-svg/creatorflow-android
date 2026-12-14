@@ -65,3 +65,14 @@ main Merge·STEP03·새 PR 생성은 금지다.
 추가 사용자 메시지 원문 `디버깅 연결 완료`. 연결 방식 확인 질문에 대한 실제 답변은
 `내 PC에 USB로 연결함`이었다. 클라우드 ADB를 다시 조회했으나 기기/mDNS 목록은 비어 있었다.
 로컬 PC USB와 클라우드 실행 환경의 차이를 안내하고 미실행 상태를 유지했다.
+
+## STEP03 실제 사용자 요청 — 2026-12-15
+목적: 미리보기 UI를 실제 오프라인 콘텐츠 발행 워크스페이스에 연결.
+실제 원문41080 bytes를 docs/private/STEP03_original.txt와 비공개 외부 백업에 보존했다.
+SHA-256 4b44ce58e2baf3247141014c42732aed0f82a268deec29383dc63da64026ab50.
+공개 파일 prompts/STEP03.md는 원문이 아닌 명시적인 요청 요약이다. 비공개 원문을 Git에 넣지 않는다.
+승인: 지정 PR #1 병합·main 동기화·feature/step03-core·A~G 구현/수정/검증·로컬 커밋.
+금지: STEP03 Push/새 PR/main Merge·후속 단계·개인정보 공개.
+실기기 UI/ADB 종합 검수는 사용자 결정으로 STEP06에 연기했고 디자인 최종 승인으로 기록하지 않는다.
+결과/결정/실제 오류/테스트/추가 검수는 STEP03_REPORT, ARCHITECTURE, ERROR_LOG, TEST_REPORT, DEVICE_QA_STEP03에 대응한다.
+앱 소스 로컬 커밋 `b1d067eb135a755fc46ac796d1c4dd63fcd72b08`. STEP04 작업 자체는 시작하지 않았다.

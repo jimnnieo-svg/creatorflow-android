@@ -1,3 +1,13 @@
+# STEP03 현재 구현 상태
+
+실제 Clipboard/FileProvider/ShareSheet와 수동 게시 확인/URL/조회수를 연결했다. 공유 결과로 게시 성공을 자동 판정하지 않는다.
+현재 근거는 [STEP03_REPORT.md](STEP03_REPORT.md) 및 TEST_REPORT.md를 따른다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+
+---
+
+아래는 STEP02-R 당시 설계 기록이다. DESIGN ONLY/후속 구현 문구는 당시 상태다.
+
 # 콘텐츠 발행 흐름
 
 서비스 정의는 크리에이터를 위한 올인원 콘텐츠 발행 워크스페이스다.

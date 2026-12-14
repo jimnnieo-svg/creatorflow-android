@@ -98,3 +98,18 @@ APK·SHA·README만 게시했다. 공개 새 APK와 로컬 빌드의 SHA 및 전
 공개 APK 서명 검증도 성공했다. 기존 공개STEP02 APK를 다시 받아 원래 해시 유지도 확인했다.
 상세 URL/해시는 STEP02R_PUBLICATION_REPORT.md와 공개 다운로드 검증 JSON에 보존한다.
 후속 문서 커밋을 같은 feature 브랜치에 반영하고 기존 PR #1 본문을 갱신한다.
+
+## STEP03 A~G 실제 구현 — 2026-12-15T08:04:20+09:00
+PR #1 base main/head faffb9f1fd7b0d69eef48822eda36290b7884274를 확인하고 merge 방식으로 병합했다.
+원격 merge `10adb36d1891211d7b9e9791074edf046b9c979c`, 로컬 main fast-forward, feature/step03-core 생성. 기존 커밋은 보존했다.
+A:6 Entity/DAO/DB/Repository, KSP 최초schema1·기본 채널·트랜잭션·제약·샘플 보호.
+B:Room CRUD·복합 검색·상태·체크·준비/지연·날짜/시각·수정 충돌 방어를 기존 UI에 연결.
+C:SAF/내부 스트리밍/실측 메타데이터/썸네일·Media3/사진/교체/순서·실패/중단 보상.
+D:Clipboard·FileProvider/단복수 공유·미설치 대안·직접 게시 확인/URL/조회수.
+E:DB 복수 알림·권한·정확/일반 예약·취소/복구·수신 claim·냉시작/상세.
+F:MANUAL 성과 CRUD·중복 수정 확인·날짜별 지표·실제 차트/홈·누락 구간.
+G:기존68+신규46 JVM114 PASS, 호스트 DDL10 PASS, Lint0/0, 앱/계측 APK 생성.
+계측34개는 작성·컴파일만 했고 Android 실제 실행0/NOT RUN이다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+원문은 비공개 보존했다. 앱 소스 로컬 커밋 `b1d067eb135a755fc46ac796d1c4dd63fcd72b08`.
+이번 단계 원격 Push·새 PR·새 APK 공개 배포·STEP04/05/06 착수는 하지 않았다.

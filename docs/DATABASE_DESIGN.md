@@ -1,3 +1,13 @@
+# STEP03 현재 구현 상태
+
+Room6개 테이블/스키마v1·제약·Repository가 구현됐다. caption/description을 분리하고 미디어width/height/sha256을 추가했다.
+현재 근거는 [ROOM_IMPLEMENTATION.md](ROOM_IMPLEMENTATION.md) 및 TEST_REPORT.md를 따른다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+
+---
+
+아래는 STEP02-R 당시 설계 기록이다. DESIGN ONLY/후속 구현 문구는 당시 상태다.
+
 # Room DB 확장 설계 — STEP 02-R
 
 상태 DESIGN ONLY. DB 이름 creatorflow_database. 실제 Entity/DAO/AppDatabase/Repository/DB 파일은 아직 없다.

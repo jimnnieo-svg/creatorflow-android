@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.SafeFilesTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-14T23:03:26" hostname="b658174da2b0" time="0.096">
+  <properties/>
+  <testcase name="cancellationDeletesPartial" classname="com.jimin.creatorflow.SafeFilesTest" time="0.043"/>
+  <testcase name="deletingOwnedCopyDoesNotDeleteOriginal" classname="com.jimin.creatorflow.SafeFilesTest" time="0.007"/>
+  <testcase name="copiesInChunksAndCountsActualBytes" classname="com.jimin.creatorflow.SafeFilesTest" time="0.019"/>
+  <testcase name="sameBytesHaveSameFingerprintButSeparateOwnedPaths" classname="com.jimin.creatorflow.SafeFilesTest" time="0.006"/>
+  <testcase name="lowSpaceDoesNotCommitOrLeavePartialFile" classname="com.jimin.creatorflow.SafeFilesTest" time="0.002"/>
+  <testcase name="emptyFileIsNotCommitted" classname="com.jimin.creatorflow.SafeFilesTest" time="0.002"/>
+  <testcase name="unsupportedExtensionCannotEscapeWhitelist" classname="com.jimin.creatorflow.SafeFilesTest" time="0.001"/>
+  <testcase name="staleOrphanCleanupPreservesReferencesAndRecentDrafts" classname="com.jimin.creatorflow.SafeFilesTest" time="0.006"/>
+  <testcase name="failureDeletesPartialAndKeepsOldGoodFile" classname="com.jimin.creatorflow.SafeFilesTest" time="0.003"/>
+  <testcase name="differentNamesDoNotOverwriteExistingMedia" classname="com.jimin.creatorflow.SafeFilesTest" time="0.004"/>
+  <testcase name="traversalAbsoluteAndProviderNamesAreRejected" classname="com.jimin.creatorflow.SafeFilesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

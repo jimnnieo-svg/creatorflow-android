@@ -1,3 +1,13 @@
+# STEP03 현재 구현 상태
+
+SAF→내부 영속 스트리밍→검증→DB 연결·커밋 후 정리·24시간 고아 복구를 실제 연결했다.
+현재 근거는 [MEDIA_IMPLEMENTATION.md](MEDIA_IMPLEMENTATION.md) 및 TEST_REPORT.md를 따른다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+
+---
+
+아래는 STEP02-R 당시 설계 기록이다. DESIGN ONLY/후속 구현 문구는 당시 상태다.
+
 # 미디어 저장 설계 — STEP 02-R
 
 상태 DESIGN ONLY. 현재 파일 선택·복사·저장·재생·공유는 구현하지 않았다.
