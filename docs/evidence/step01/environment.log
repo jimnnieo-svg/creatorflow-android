@@ -1,0 +1,46 @@
+openjdk version "17.0.20.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Microsoft-14940695 (build 17.0.20.1+1-LTS)
+OpenJDK 64-Bit Server VM Microsoft-14940695 (build 17.0.20.1+1-LTS, mixed mode, sharing)
+javac 17.0.20.1
+git version 2.56.1
+
+------------------------------------------------------------
+Gradle 8.11.1
+------------------------------------------------------------
+
+Build time:    2024-11-20 16:56:46 UTC
+Revision:      481cb05a490e0ef9f8620f7873b83bd8a72e7c39
+
+Kotlin:        2.0.20
+Groovy:        3.0.22
+Ant:           Apache Ant(TM) version 1.10.14 compiled on August 16 2023
+Launcher JVM:  17.0.20.1 (Microsoft 17.0.20.1+1-LTS)
+Daemon JVM:    /workspace/.creatorflow/jdk/usr/lib/jvm/msopenjdk-17-amd64 (no JDK specified, using current Java home)
+OS:            Linux 6.18.64 amd64
+
+Installed packages:
+  Path                 | Version | Description                    | Location            
+  -------              | ------- | -------                        | -------             
+  build-tools;35.0.0   | 35.0.0  | Android SDK Build-Tools 35     | build-tools/35.0.0  
+  cmdline-tools;19.0   | 19.0    | Android SDK Command-line Tools | cmdline-tools/19.0  
+  platform-tools       | 37.0.3  | Android SDK Platform-Tools     | platform-tools      
+  platforms;android-35 | 2       | Android SDK Platform 35        | platforms/android-35
+
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+
+Available Android Virtual Devices:
+KVM device present exit=1
+## No commits yet on work
+?? .gitignore
+?? AGENTS.md
+?? README.md
+?? app/
+?? build.gradle.kts
+?? docs/
+?? gradle.properties
+?? gradle/
+?? gradlew
+?? gradlew.bat
+?? settings.gradle.kts

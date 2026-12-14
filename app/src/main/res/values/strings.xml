@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">CreatorFlow</string>
+    <string name="home_title">홈</string>
+    <string name="library_title">보관함</string>
+    <string name="settings_title">설정</string>
+    <string name="add_title">콘텐츠 등록</string>
+    <string name="detail_title">콘텐츠 상세</string>
+    <string name="navigate_back">뒤로 가기</string>
+    <string name="workspace_label">CREATOR WORKSPACE</string>
+    <string name="home_heading">아이디어에서
+발행까지.</string>
+    <string name="home_description">콘텐츠 제작의 흐름을 한곳에서.
+이곳에 제작 현황과 발행 일정을 담을 예정입니다.</string>
+    <string name="list_heading">콘텐츠 보관함</string>
+    <string name="list_description">제작할 콘텐츠를 찾고 정리하는 공간입니다.
+목록과 검색·필터는 다음 단계에서 구현합니다.</string>
+    <string name="add_heading">새로운 콘텐츠</string>
+    <string name="add_description">아이디어를 제작 계획으로 연결하는 공간입니다.
+입력 양식과 저장 기능은 아직 구현하지 않았습니다.</string>
+    <string name="detail_heading">제작의 다음 단계</string>
+    <string name="detail_description">콘텐츠 정보와 제작 체크리스트를 확인할 공간입니다.
+실제 콘텐츠를 조회하는 화면은 아직 구현하지 않았습니다.</string>
+    <string name="settings_heading">나의 워크스페이스</string>
+    <string name="settings_description">채널별 성과와 로컬 데이터를 관리할 공간입니다.
+통계와 데이터 관리 기능은 아직 구현하지 않았습니다.</string>
+    <string name="open_add">등록 화면 구조 확인</string>
+    <string name="open_detail">상세 화면 구조 확인</string>
+    <string name="development_notice">개발용 화면 · 1단계
+현재는 기본 화면 이동만 확인할 수 있습니다. 콘텐츠 기능과 데이터 저장은 이후 단계에서 구현합니다.</string>
+</resources>

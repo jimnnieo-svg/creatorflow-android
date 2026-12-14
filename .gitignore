@@ -1,0 +1,24 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*
+*.log
+*.tmp
+captures/
+docs/private/
+submission/
+*.zip
+# Keep Gradle Wrapper JAR and scripts.
+
+# Preserve actual build evidence in documentation.
+!docs/evidence/**/*.log

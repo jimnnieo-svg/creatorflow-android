@@ -1,0 +1,14 @@
+<resources>
+    <attr name="colorInstagram" format="color" />
+    <attr name="colorInstagramBackground" format="color" />
+    <attr name="colorYoutube" format="color" />
+    <attr name="colorYoutubeBackground" format="color" />
+    <attr name="colorBlog" format="color" />
+    <attr name="colorBlogBackground" format="color" />
+    <attr name="colorPlanning" format="color" />
+    <attr name="colorPlanningBackground" format="color" />
+    <attr name="colorProducing" format="color" />
+    <attr name="colorProducingBackground" format="color" />
+    <attr name="colorPublished" format="color" />
+    <attr name="colorPublishedBackground" format="color" />
+</resources>

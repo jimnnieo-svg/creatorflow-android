@@ -1,0 +1,30 @@
+<resources>
+    <style name="Theme.CreatorFlow" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/cf_primary</item>
+        <item name="colorOnPrimary">@color/cf_surface</item>
+        <item name="colorPrimaryContainer">@color/cf_primary_soft</item>
+        <item name="colorOnPrimaryContainer">@color/cf_primary</item>
+        <item name="colorSurface">@color/cf_surface</item>
+        <item name="colorOnSurface">@color/cf_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/cf_text_secondary</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/cf_background</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="colorInstagram">@color/cf_instagram</item>
+        <item name="colorInstagramBackground">@color/cf_instagram_background</item>
+        <item name="colorYoutube">@color/cf_youtube</item>
+        <item name="colorYoutubeBackground">@color/cf_youtube_background</item>
+        <item name="colorBlog">@color/cf_blog</item>
+        <item name="colorBlogBackground">@color/cf_blog_background</item>
+        <item name="colorPlanning">@color/cf_planning</item>
+        <item name="colorPlanningBackground">@color/cf_planning_background</item>
+        <item name="colorProducing">@color/cf_producing</item>
+        <item name="colorProducingBackground">@color/cf_producing_background</item>
+        <item name="colorPublished">@color/cf_published</item>
+        <item name="colorPublishedBackground">@color/cf_published_background</item>
+
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.CreatorFlow.Section</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.CreatorFlow.Card</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.CreatorFlow.Statistic</item>
+    </style>
+</resources>
