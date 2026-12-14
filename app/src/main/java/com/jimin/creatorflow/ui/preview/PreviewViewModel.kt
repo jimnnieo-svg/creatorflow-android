@@ -1,5 +1,7 @@
 package com.jimin.creatorflow.ui.preview
 
+import java.time.LocalDate
+import java.time.LocalDateTime
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,8 +14,10 @@ data class PreviewUiState(
     val items: List<PreviewContent> = emptyList(),
     val filter: PreviewFilter = PreviewFilter(),
     val mode: PreviewMode = PreviewMode.READY,
+    val growthRecordsEnabled: Boolean = true,
 ) {
     val shownItems get() = if (mode == PreviewMode.EMPTY) emptyList() else items
+    val metrics get() = if (growthRecordsEnabled) GrowthFixtures.records(shownItems, LocalDate.now()) else emptyList()
     val filteredItems get() = PreviewRules.filter(shownItems, filter)
 }
 class PreviewViewModel : ViewModel() {
@@ -21,9 +25,22 @@ class PreviewViewModel : ViewModel() {
     val items = source.items
     private val filter = MutableStateFlow(PreviewFilter())
     private val mode = MutableStateFlow(PreviewMode.READY)
-    val state = combine(source.items, filter, mode, ::PreviewUiState)
+    val homeDate = MutableStateFlow(LocalDate.now())
+    private val growthRecordsEnabled = MutableStateFlow(true)
+    private val growthFilter = MutableStateFlow(GrowthFilter())
+    val reminderDefaults = MutableStateFlow(ReminderSettings())
+    val state = combine(source.items, filter, mode, growthRecordsEnabled, ::PreviewUiState)
         .stateIn(viewModelScope, SharingStarted.Eagerly, PreviewUiState(source.items.value))
 
+    val growthState = combine(state, growthFilter) { state, selected -> GrowthUiState(selected, state.metrics) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, GrowthUiState(records = GrowthFixtures.records(source.items.value, LocalDate.now())))
+    fun setGrowthChannel(value: PreviewChannel?) { growthFilter.update { it.copy(channel = value).normalized() } }
+    fun setGrowthMetric(value: GrowthMetric) { growthFilter.update { it.copy(metric = value).normalized() } }
+    fun setGrowthDays(value: Int) { growthFilter.update { it.copy(days = value).normalized() } }
+    fun setGrowthRecordsEnabled(value: Boolean) { growthRecordsEnabled.value = value }
+    fun updateDefaults(value: ReminderSettings) { reminderDefaults.value = value }
+    fun markPublished(id: Long, at: LocalDateTime, url: String) = source.markPublished(id, at, url)
+    fun setPublishedUrl(id: Long, url: String) = source.setPublishedUrl(id, url)
     fun applyDraft(id: Long?, draft: EditorDraft) = source.applyDraft(id, draft)
     fun setContentStatus(id: Long, value: PreviewStatus) = source.setStatus(id, value)
     fun setViews(id: Long, text: String) = source.setViews(id, text)

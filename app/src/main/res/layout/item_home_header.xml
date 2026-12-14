@@ -1,33 +1,24 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
-  <TextView android:id="@+id/today" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-  <TextView android:id="@+id/heading" style="@style/TextAppearance.CreatorFlow.Headline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_heading" android:layout_marginTop="@dimen/space_8" />
-  <TextView android:id="@+id/home_intro" style="@style/TextAppearance.CreatorFlow.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_intro" android:layout_marginTop="@dimen/space_8" />
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface" android:layout_marginTop="@dimen/space_16">
-    <TextView android:id="@+id/total_count" style="@style/TextAppearance.CreatorFlow.Statistic" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/summary_caption" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/summary_caption" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="@dimen/space_16" android:baselineAligned="false">
-      <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:id="@+id/planning_count" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/planning_caption" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/status_planning" />
-      </LinearLayout>
-      <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:id="@+id/producing_count" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/producing_caption" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/status_producing" />
-      </LinearLayout>
-      <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:id="@+id/published_count" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/published_caption" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/status_published" />
-      </LinearLayout>
-    </LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
+  <TextView android:id="@+id/today" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:background="@drawable/bg_hero" android:padding="@dimen/card_padding" android:id="@+id/hero_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
+    <TextView android:id="@+id/hero_label" style="@style/TextAppearance.CreatorFlow.HeroCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hero_label" />
+    <TextView android:id="@+id/hero_views" style="@style/TextAppearance.CreatorFlow.HeroNumber" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/hero_change" style="@style/TextAppearance.CreatorFlow.HeroCaption" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/hero_counts" style="@style/TextAppearance.CreatorFlow.HeroCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" />
   </LinearLayout>
-  <com.google.android.material.button.MaterialButton android:id="@+id/navigation_action" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/new_content" android:layout_marginTop="@dimen/space_16" app:icon="@drawable/ic_add" />
-  <TextView android:id="@+id/upcoming_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/upcoming_heading" android:layout_marginTop="@dimen/space_24" />
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/next_content" android:padding="@dimen/card_padding" android:background="@drawable/bg_primary_soft" android:layout_marginTop="@dimen/space_12" android:minHeight="@dimen/touch_min" android:focusable="true" android:clickable="true" android:foreground="?attr/selectableItemBackground">
-    <TextView android:id="@+id/next_channel" style="@style/Widget.CreatorFlow.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/next_title" style="@style/TextAppearance.CreatorFlow.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" />
-    <TextView android:id="@+id/next_date" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface" android:layout_marginTop="@dimen/space_8">
+    <TextView android:id="@+id/week_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/week_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />
+    <TextView android:id="@+id/week_summary" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+      <LinearLayout android:id="@+id/week_days" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="@dimen/space_8" />
+    </HorizontalScrollView>
   </LinearLayout>
-  <TextView android:id="@+id/no_schedule" style="@style/TextAppearance.CreatorFlow.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" />
-  <TextView android:id="@+id/in_progress_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/in_progress_heading" android:layout_marginTop="@dimen/space_24" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="@dimen/space_8">
+    <com.google.android.material.button.MaterialButton android:id="@+id/instagram_summary" style="@style/Widget.CreatorFlow.ChannelTile" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/channel_instagram" android:layout_marginEnd="@dimen/space_4" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/youtube_summary" style="@style/Widget.CreatorFlow.ChannelTile" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/channel_youtube" android:layout_marginEnd="@dimen/space_4" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/blog_summary" style="@style/Widget.CreatorFlow.ChannelTile" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/channel_blog" android:layout_marginEnd="@dimen/space_4" />
+  </LinearLayout>
+  <TextView android:id="@+id/timeline_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/timeline_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />
+  <TextView android:id="@+id/selected_day" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
   <com.google.android.material.button.MaterialButton android:id="@+id/open_library" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_library" />
 </LinearLayout>

@@ -1,6 +1,8 @@
 package com.jimin.creatorflow.ui.preview
 
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -20,12 +22,26 @@ class PreviewSource(private val today: LocalDate = LocalDate.now()) {
             resultId, draft.channel, draft.type, draft.title.trim(), LocalDate.parse(draft.date),
             previous?.status ?: PreviewStatus.PLANNING,
             draft.caption, draft.hashtags, previous?.views ?: 0, previous?.tasks.orEmpty(), false,
+            description = draft.description, targetTime = LocalTime.parse(draft.time),
+            media = draft.media, reminders = draft.reminders, scheduleSpecified = draft.scheduleSpecified,
+            timeZoneId = previous?.timeZoneId ?: java.time.ZoneId.systemDefault().id,
+            publishedAt = previous?.publishedAt, publishedUrl = previous?.publishedUrl.orEmpty(),
         )
         _items.update { current -> if (previous == null) current + content else current.map { if (it.id == resultId) content else it } }
         return resultId
     }
 
     fun setStatus(id: Long, status: PreviewStatus) = change(id) { it.copy(status = status) }
+    fun markPublished(id: Long, at: LocalDateTime, url: String): Boolean {
+        if (!PreviewRules.validUrl(url) || _items.value.none { it.id == id }) return false
+        change(id) { it.copy(status = PreviewStatus.PUBLISHED, publishedAt = at, publishedUrl = url.trim()) }
+        return true
+    }
+    fun setPublishedUrl(id: Long, url: String): Boolean {
+        if (!PreviewRules.validUrl(url)) return false
+        change(id) { it.copy(publishedUrl = url.trim()) }
+        return true
+    }
     fun setViews(id: Long, text: String): Boolean {
         val views = PreviewRules.views(text) ?: return false
         if (_items.value.none { it.id == id && it.status == PreviewStatus.PUBLISHED }) return false

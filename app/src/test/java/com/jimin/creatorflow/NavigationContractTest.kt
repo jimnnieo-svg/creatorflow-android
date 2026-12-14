@@ -17,21 +17,21 @@ class NavigationContractTest {
         return (0 until nodes.length).map { nodes.item(it) as Element }
     }
 
-    @Test fun graphDeclaresAllFiveExpectedFragmentsAndHomeStart() {
+    @Test fun graphDeclaresAllSixExpectedFragmentsAndHomeStart() {
         val fragments = elements("navigation/main_navigation.xml", "fragment")
         assertEquals(
-            setOf("HomeFragment", "ContentListFragment", "ContentAddFragment", "ContentDetailFragment", "ChannelSettingsFragment"),
+            setOf("HomeFragment", "ContentListFragment", "ContentAddFragment", "ContentDetailFragment", "GrowthInsightsFragment", "ChannelSettingsFragment"),
             fragments.map { it.getAttribute("android:name").substringAfterLast('.') }.toSet(),
         )
-        assertEquals(5, fragments.size)
+        assertEquals(6, fragments.size)
         val graph = elements("navigation/main_navigation.xml", "navigation").single()
         assertEquals("@id/homeFragment", graph.getAttribute("app:startDestination"))
     }
 
-    @Test fun bottomMenuContainsExactlyThreeTopLevelDestinations() {
+    @Test fun bottomMenuContainsExactlyFourTopLevelDestinations() {
         val items = elements("menu/bottom_navigation.xml", "item")
         assertEquals(
-            setOf("@id/homeFragment", "@id/contentListFragment", "@id/channelSettingsFragment"),
+            setOf("@id/homeFragment", "@id/contentListFragment", "@id/growthInsightsFragment", "@id/channelSettingsFragment"),
             items.map { it.getAttribute("android:id") }.toSet(),
         )
         val destinationIds = elements("navigation/main_navigation.xml", "fragment")
@@ -42,7 +42,7 @@ class NavigationContractTest {
     @Test fun addAndDetailHaveRealIncomingNavigationActions() {
         val actions = elements("navigation/main_navigation.xml", "action")
         assertEquals(
-            setOf("@id/contentAddFragment", "@id/contentDetailFragment", "@id/contentListFragment"),
+            setOf("@id/contentAddFragment", "@id/contentDetailFragment", "@id/contentListFragment", "@id/growthInsightsFragment"),
             actions.map { it.getAttribute("app:destination") }.toSet(),
         )
         val graphIds = elements("navigation/main_navigation.xml", "fragment")

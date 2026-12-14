@@ -1,0 +1,133 @@
+ M AGENTS.md
+ M README.md
+ M app/src/androidTest/java/com/jimin/creatorflow/NavigationSmokeTest.kt
+ M app/src/main/java/com/jimin/creatorflow/MainActivity.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/adapter/ChannelAdapter.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/adapter/ContentAdapter.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/add/ContentAddFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/add/EditorViewModel.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/common/NavigationDestinations.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/detail/ContentDetailFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/home/HomeFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/list/ContentListFragment.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewFixtures.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewModels.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewSource.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewViewModel.kt
+ M app/src/main/java/com/jimin/creatorflow/ui/settings/ChannelSettingsFragment.kt
+ M app/src/main/res/color/navigation_item.xml
+ M app/src/main/res/drawable/bg_badge.xml
+ D app/src/main/res/drawable/bg_primary_soft.xml
+ M app/src/main/res/drawable/bg_surface.xml
+ M app/src/main/res/drawable/ic_add.xml
+ M app/src/main/res/drawable/ic_blog.xml
+ M app/src/main/res/drawable/ic_calendar.xml
+ M app/src/main/res/drawable/ic_home.xml
+ M app/src/main/res/drawable/ic_instagram.xml
+ M app/src/main/res/drawable/ic_launcher_foreground.xml
+ M app/src/main/res/drawable/ic_library.xml
+ M app/src/main/res/drawable/ic_search.xml
+ M app/src/main/res/drawable/ic_settings.xml
+ M app/src/main/res/drawable/ic_youtube.xml
+ M app/src/main/res/layout/activity_main.xml
+ M app/src/main/res/layout/fragment_channel_settings.xml
+ M app/src/main/res/layout/fragment_content_add.xml
+ M app/src/main/res/layout/fragment_content_detail.xml
+ M app/src/main/res/layout/fragment_content_list.xml
+ M app/src/main/res/layout/fragment_home.xml
+ M app/src/main/res/layout/item_channel.xml
+ M app/src/main/res/layout/item_content.xml
+ M app/src/main/res/layout/item_detail_footer.xml
+ M app/src/main/res/layout/item_detail_header.xml
+ M app/src/main/res/layout/item_home_header.xml
+ M app/src/main/res/layout/item_library_header.xml
+ M app/src/main/res/layout/item_settings_footer.xml
+ M app/src/main/res/layout/item_settings_header.xml
+ M app/src/main/res/menu/bottom_navigation.xml
+ M app/src/main/res/mipmap-anydpi/ic_launcher.xml
+ M app/src/main/res/mipmap-anydpi/ic_launcher_round.xml
+ M app/src/main/res/navigation/main_navigation.xml
+ M app/src/main/res/values-sw600dp/dimens.xml
+ M app/src/main/res/values/attrs.xml
+ M app/src/main/res/values/colors.xml
+ M app/src/main/res/values/dimens.xml
+ M app/src/main/res/values/strings.xml
+ M app/src/main/res/values/styles.xml
+ M app/src/main/res/values/themes.xml
+ M app/src/main/res/xml/backup_rules.xml
+ M app/src/main/res/xml/data_extraction_rules.xml
+ M app/src/test/java/com/jimin/creatorflow/DesignContrastTest.kt
+ M app/src/test/java/com/jimin/creatorflow/NavigationContractTest.kt
+ M app/src/test/java/com/jimin/creatorflow/NavigationDestinationsTest.kt
+ M app/src/test/java/com/jimin/creatorflow/PreviewRulesTest.kt
+ M app/src/test/java/com/jimin/creatorflow/ScreenStructureTest.kt
+ M docs/ARCHITECTURE.md
+ M docs/DATABASE_DESIGN.md
+ M docs/DEVELOPMENT_LOG.md
+ M docs/ERROR_LOG.md
+ M docs/NAVIGATION_FLOW.md
+ M docs/PLAN_COMPARISON.md
+ M docs/PROJECT_TREE.md
+ M docs/PROMPT_HISTORY.md
+ M docs/REQUIREMENTS_TRACEABILITY.md
+ M docs/SCREENSHOTS/README.md
+ M docs/SCREEN_DESIGN.md
+ M docs/STEP02_REPORT.md
+ M docs/TEST_REPORT.md
+?? app/src/main/java/com/jimin/creatorflow/ui/common/PublishingPresentation.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/growth/AreaChartView.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/growth/GrowthInsightsFragment.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/preview/GrowthModels.kt
+?? app/src/main/java/com/jimin/creatorflow/ui/preview/PublishingModels.kt
+?? app/src/main/res/color/filter_background.xml
+?? app/src/main/res/color/filter_text.xml
+?? app/src/main/res/drawable/bg_hero.xml
+?? app/src/main/res/drawable/bg_media.xml
+?? app/src/main/res/drawable/bg_navy.xml
+?? app/src/main/res/drawable/ic_bell.xml
+?? app/src/main/res/drawable/ic_clock.xml
+?? app/src/main/res/drawable/ic_fullscreen.xml
+?? app/src/main/res/drawable/ic_growth.xml
+?? app/src/main/res/drawable/ic_photo.xml
+?? app/src/main/res/drawable/ic_share.xml
+?? app/src/main/res/drawable/ic_video.xml
+?? app/src/main/res/layout/dialog_published.xml
+?? app/src/main/res/layout/fragment_growth_insights.xml
+?? app/src/main/res/layout/item_growth_header.xml
+?? app/src/main/res/layout/item_media_attachment.xml
+?? app/src/main/res/layout/item_week_day.xml
+?? app/src/main/res/layout/view_toolbar_add.xml
+?? app/src/main/res/menu/toolbar_actions.xml
+?? app/src/test/java/com/jimin/creatorflow/GrowthCalculatorTest.kt
+?? app/src/test/java/com/jimin/creatorflow/PublishingRulesTest.kt
+?? docs/GROWTH_INSIGHTS_DESIGN.md
+?? docs/MEDIA_STORAGE_DESIGN.md
+?? docs/PUBLISHING_FLOW.md
+?? docs/REMINDER_DESIGN.md
+?? docs/STEP02_REDESIGN_REPORT.md
+?? docs/evidence/step02r/TEST-com.jimin.creatorflow.DesignContrastTest.xml
+?? docs/evidence/step02r/TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
+?? docs/evidence/step02r/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+?? docs/evidence/step02r/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+?? docs/evidence/step02r/TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+?? docs/evidence/step02r/TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+?? docs/evidence/step02r/TEST-com.jimin.creatorflow.PublishingRulesTest.xml
+?? docs/evidence/step02r/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+?? docs/evidence/step02r/apk-metadata.log
+?? docs/evidence/step02r/assembleDebug.log
+?? docs/evidence/step02r/assembleDebugAndroidTest-initial-failed.log
+?? docs/evidence/step02r/assembleDebugAndroidTest.log
+?? docs/evidence/step02r/environment.log
+?? docs/evidence/step02r/git-changes.txt
+?? docs/evidence/step02r/lint-initial-failed.xml
+?? docs/evidence/step02r/lint-nested-weights-failed.xml
+?? docs/evidence/step02r/lint-results-debug.txt
+?? docs/evidence/step02r/lint-results-debug.xml
+?? docs/evidence/step02r/lint-review-failed.xml
+?? docs/evidence/step02r/lintDebug-initial-failed.log
+?? docs/evidence/step02r/lintDebug-nested-weights-failed.log
+?? docs/evidence/step02r/lintDebug-review-failed.log
+?? docs/evidence/step02r/lintDebug.log
+?? docs/evidence/step02r/signature-comparison.json
+?? docs/evidence/step02r/testDebugUnitTest.log
+?? docs/prompts/STEP02R.md

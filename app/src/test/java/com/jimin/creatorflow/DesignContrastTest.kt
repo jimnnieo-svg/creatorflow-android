@@ -33,8 +33,8 @@ class DesignContrastTest {
     @Test fun smallTextTokenPairsMeetFourPointFiveToOne() {
         val pairs = listOf(
             "cf_text_primary" to "cf_background", "cf_text_primary" to "cf_surface",
-            "cf_text_secondary" to "cf_background", "cf_text_secondary" to "cf_surface",
-            "cf_primary" to "cf_primary_soft", "cf_surface" to "cf_primary",
+            "cf_text_muted" to "cf_background", "cf_text_secondary" to "cf_surface",
+            "cf_primary" to "cf_primary_soft", "cf_surface" to "cf_primary", "cf_surface" to "cf_violet", "cf_surface" to "cf_navy",
             "cf_planning" to "cf_planning_background",
             "cf_producing" to "cf_producing_background",
             "cf_published" to "cf_published_background",

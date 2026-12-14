@@ -21,17 +21,17 @@ class NavigationSmokeTest {
         }
     }
 
-    @Test fun fiveDestinationsAndBackNavigation() {
+    @Test fun sixDestinationsAndBackNavigation() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            onView(withId(R.id.heading)).check(matches(withText(R.string.home_heading)))
-            onView(withId(R.id.navigation_action)).perform(reveal(), click())
+            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.app_name))))
+            onView(withId(R.id.toolbar_add)).perform(reveal(), click())
             onView(withId(R.id.heading)).check(matches(withText(R.string.add_heading)))
             onView(withId(R.id.bottom_navigation)).check(matches(withEffectiveVisibility(Visibility.GONE)))
             pressBack()
-            onView(withId(R.id.heading)).check(matches(withText(R.string.home_heading)))
+            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.app_name))))
             onView(withId(R.id.bottom_navigation)).check(matches(isDisplayed()))
             onView(withId(R.id.contentListFragment)).perform(click())
-            onView(withId(R.id.heading)).check(matches(withText(R.string.list_heading)))
+            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.library_title))))
             scenario.onActivity { activity ->
                 val host = activity.supportFragmentManager.findFragmentById(R.id.nav_host) as androidx.navigation.fragment.NavHostFragment
                 host.navController.navigate(R.id.action_list_to_detail, androidx.core.os.bundleOf("contentId" to 1L))
@@ -41,16 +41,18 @@ class NavigationSmokeTest {
             )))
             onView(withId(R.id.bottom_navigation)).check(matches(withEffectiveVisibility(Visibility.GONE)))
             pressBack()
-            onView(withId(R.id.heading)).check(matches(withText(R.string.list_heading)))
+            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.library_title))))
+            onView(withId(R.id.growthInsightsFragment)).perform(click())
+            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.growth_title))))
             onView(withId(R.id.channelSettingsFragment)).perform(click())
-            onView(withId(R.id.heading)).check(matches(withText(R.string.settings_heading)))
+            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.settings_title))))
             scenario.recreate()
-            onView(withId(R.id.heading)).check(matches(withText(R.string.settings_heading)))
+            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.settings_title))))
         }
     }
     @Test fun blankTitleKeepsEditorOpenAndShowsError() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            onView(withId(R.id.navigation_action)).perform(reveal(), click())
+            onView(withId(R.id.toolbar_add)).perform(reveal(), click())
             onView(withId(R.id.save)).perform(scrollTo(), click())
             onView(withText(R.string.title_error)).check(matches(isDisplayed()))
             onView(withId(R.id.bottom_navigation)).check(matches(withEffectiveVisibility(Visibility.GONE)))
@@ -59,13 +61,18 @@ class NavigationSmokeTest {
     @Test fun previewErrorStateCanRetryWithoutDatabase() {
         ActivityScenario.launch(MainActivity::class.java).use {
             onView(withId(R.id.contentListFragment)).perform(click())
-            onView(withId(R.id.preview_states)).perform(click())
+            onView(withId(R.id.channelSettingsFragment)).perform(click())
+            it.onActivity { activity ->
+                activity.findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.settings_list).scrollToPosition(4)
+            }
+            onView(withId(R.id.developer_preview)).perform(reveal(), click())
             onView(withText(R.string.preview_mode_error)).perform(click())
+            onView(withId(R.id.contentListFragment)).perform(click())
             it.onActivity { activity ->
                 activity.findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.content_list).scrollToPosition(1)
             }
             onView(withId(R.id.state_action)).perform(reveal(), click())
-            onView(withId(R.id.heading)).check(matches(withText(R.string.list_heading)))
+            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.library_title))))
         }
     }
 }

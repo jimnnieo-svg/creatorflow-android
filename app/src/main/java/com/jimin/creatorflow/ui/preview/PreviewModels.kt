@@ -2,6 +2,10 @@ package com.jimin.creatorflow.ui.preview
 
 import com.jimin.creatorflow.R
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
+import java.net.URI
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
@@ -22,6 +26,7 @@ enum class PreviewType(val label: Int, val channel: PreviewChannel) {
 enum class PreviewStatus(val label: Int, val color: Int, val background: Int) {
     PLANNING(R.string.status_planning, R.color.cf_planning, R.color.cf_planning_background),
     PRODUCING(R.string.status_producing, R.color.cf_producing, R.color.cf_producing_background),
+    READY_TO_PUBLISH(R.string.status_ready, R.color.cf_ready, R.color.cf_primary_soft),
     PUBLISHED(R.string.status_published, R.color.cf_published, R.color.cf_published_background),
 }
 enum class PreviewMode { READY, EMPTY, LOADING, ERROR }
@@ -38,7 +43,19 @@ data class PreviewContent(
     val views: Long = 0,
     val tasks: List<PreviewTask> = emptyList(),
     val isFixture: Boolean = true,
+    val description: String = "",
+    val targetTime: LocalTime = LocalTime.of(18, 0),
+    val timeZoneId: String = ZoneId.systemDefault().id,
+    val media: List<PreviewMedia> = emptyList(),
+    val reminders: ReminderSettings = ReminderSettings(),
+    val publishedAt: LocalDateTime? = null,
+    val publishedUrl: String = "",
+    val scheduleSpecified: Boolean = true,
+
 ) {
+    val scheduledDateTime: LocalDateTime get() = targetDate.atTime(targetTime)
+    val primaryMedia: PreviewMedia? get() = media.firstOrNull { !it.isThumbnail }
+    val readiness: PublishingReadiness get() = PublishingRules.readiness(this)
     val completedCount: Int get() = tasks.count { it.completed }
     val progress: Int get() = if (tasks.isEmpty()) 0 else completedCount * 100 / tasks.size
 }
@@ -54,6 +71,11 @@ data class EditorDraft(
     val date: String = LocalDate.now().plusDays(1).toString(),
     val caption: String = "",
     val hashtags: String = "",
+    val description: String = "",
+    val time: String = "18:00",
+    val media: List<PreviewMedia> = emptyList(),
+    val reminders: ReminderSettings = ReminderSettings(),
+    val scheduleSpecified: Boolean = true,
 )
 object PreviewRules {
     const val TITLE_LIMIT = 120
@@ -66,7 +88,7 @@ object PreviewRules {
         return items.filter {
             (filter.channel == null || it.channel == filter.channel) &&
                 (filter.status == null || it.status == filter.status) &&
-                (query.isEmpty() || listOf(it.title, it.caption, it.hashtags).any { value ->
+                (query.isEmpty() || listOf(it.title, it.caption, it.description, it.hashtags).any { value ->
                     value.lowercase(Locale.ROOT).contains(query)
                 })
         }
@@ -75,9 +97,14 @@ object PreviewRules {
     fun validDate(date: String): Boolean = runCatching {
         LocalDate.parse(date).toString() == date
     }.getOrDefault(false)
-    fun validDraft(draft: EditorDraft) = validTitle(draft.title) && validDate(draft.date) &&
+    fun validTime(time: String): Boolean = runCatching { LocalTime.parse(time).toString() == time }.getOrDefault(false)
+    fun validUrl(value: String): Boolean = value.isBlank() || runCatching {
+        val uri = URI(value)
+        uri.scheme in listOf("https", "http") && !uri.host.isNullOrBlank() && uri.userInfo == null
+    }.getOrDefault(false)
+    fun validDraft(draft: EditorDraft) = validTitle(draft.title) && validDate(draft.date) && validTime(draft.time) &&
         draft.type.channel == draft.channel &&
-        draft.caption.length <= CAPTION_LIMIT && draft.hashtags.length <= HASHTAG_LIMIT
+        draft.caption.length <= CAPTION_LIMIT && draft.description.length <= CAPTION_LIMIT && draft.hashtags.length <= HASHTAG_LIMIT
     fun views(text: String): Long? = text.trim().takeIf { it.matches(Regex("[0-9]+")) }
         ?.toLongOrNull()?.takeIf { it in 0..MAX_VIEWS }
     fun daysUntil(date: LocalDate, today: LocalDate): Long = ChronoUnit.DAYS.between(today, date)

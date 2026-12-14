@@ -10,7 +10,7 @@ class ScreenStructureTest {
         setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
     }.newDocumentBuilder().parse(File("src/main/res/layout/$name.xml"))
     @Test fun scrollingProductScreensUseOneRecyclerWithoutNestedScrollContainer() {
-        listOf("fragment_home", "fragment_content_list", "fragment_content_detail", "fragment_channel_settings").forEach {
+        listOf("fragment_home", "fragment_content_list", "fragment_content_detail", "fragment_channel_settings", "fragment_growth_insights").forEach {
             val doc = parse(it)
             assertEquals(it, 1, doc.getElementsByTagName("androidx.recyclerview.widget.RecyclerView").length)
             assertEquals(it, 0, doc.getElementsByTagName("androidx.core.widget.NestedScrollView").length)
@@ -19,7 +19,7 @@ class ScreenStructureTest {
     @Test fun editorHasLabeledMultilineFieldsAndAccessibleDateAction() {
         val doc = parse("fragment_content_add")
         val nodes = doc.getElementsByTagName("com.google.android.material.textfield.TextInputLayout")
-        assertEquals(6, nodes.length)
+        assertEquals(8, nodes.length)
         val fields = (0 until nodes.length).map { nodes.item(it) as org.w3c.dom.Element }
         assertTrue(fields.all { it.getAttribute("android:hint").startsWith("@string/") })
         assertEquals("@string/pick_date", fields.single { it.getAttribute("android:id") == "@+id/target_date_layout" }.getAttribute("app:endIconContentDescription"))
@@ -33,6 +33,8 @@ class ScreenStructureTest {
             "@+id/homeFragment" to "@id/contentAddFragment", "@+id/homeFragment" to "@id/contentDetailFragment",
             "@+id/homeFragment" to "@id/contentListFragment", "@+id/contentListFragment" to "@id/contentDetailFragment",
             "@+id/contentListFragment" to "@id/contentAddFragment", "@+id/contentDetailFragment" to "@id/contentAddFragment",
+            "@+id/homeFragment" to "@id/growthInsightsFragment", "@+id/contentDetailFragment" to "@id/growthInsightsFragment",
+            "@+id/channelSettingsFragment" to "@id/contentListFragment",
         ), pairs)
     }
     @Test fun navigationDoesNotUseResourceReferenceAsStringArgumentDefault() {

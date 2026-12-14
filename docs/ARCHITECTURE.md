@@ -95,3 +95,22 @@ PREVENT_WHEN_EMPTY 복원 정책과 ConcatAdapter의 분리된 안정 ID 공간�
 뷰 파괴 시 RecyclerView adapter를 해제하고 다이얼로그를 닫는다.
 테스트는 필터·입력·진행률·미리보기 보호·XML 구조·색 대비를 검사하며
 기기 UI 실행은 아직 NOT RUN이다.
+
+## STEP 02-R 현재 구조와 서비스 확장
+서비스 정의를 올인원 콘텐츠 발행 워크스페이스로 확장했다. 앞선1/2단계 설명은 당시의 구현 기록이다.
+현재는6개 Fragment·4개 탭, 미디어/발행/알림 예시, 성장 필터/Canvas와 확장 데이터 모델을 사용한다.
+UI의 상태 공급은 기존 PreviewSource/PreviewViewModel/EditorViewModel을 유지하며 실제 Room은 없다.
+Fragment ↔ ViewModel StateFlow ↔ PreviewSource 구조로 데이터 책임을 분리했다.
+PublishingModels는4개 제작 상태와 독립적인 준비/지연/미디어/리마인더 표시 의미를 담는다.
+GrowthModels는 날짜별 누적 스냅샷과 채널별 지표 정책을 담당한다.
+GrowthFixtures는 같은 콘텐츠 예시 값에서만 예시 기록을 만들고 실제 성과로 저장하지 않는다.
+AreaChartView는 외부 라이브러리 없는 Canvas 표현이며 조회/필터/계산은 뷰 밖에 둔다.
+미디어 현재 인덱스는 Fragment saved state, 입력과 알림 선택은 EditorViewModel, 기본 알림은 Activity ViewModel에 둔다.
+실제 프로세스 종료 후의 영속성은 보장하지 않는다.
+
+실제 DB 설계는 기존 channels/contents/checklists를 유지하고
+content_media/content_reminders/channel_metrics로6개로 확장했다.
+내용·파일·예약의 원자성이 다른 점과 Repository 보상 정리를 기술 설계에 명시했다.
+설계 완성과 Entity/DAO/AppDatabase 구현은 구분한다.
+상세 문서는 DATABASE_DESIGN, MEDIA_STORAGE_DESIGN, PUBLISHING_FLOW, REMINDER_DESIGN, GROWTH_INSIGHTS_DESIGN을 참조한다.
+JDK·Gradle·AGP·Kotlin·KSP·Room 버전과 의존성 선언은 변경하지 않았다.

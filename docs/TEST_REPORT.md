@@ -115,3 +115,68 @@ evidence/step02의 네 명령 .log, JUnit TEST-*.xml, lint-results-debug.xml/txt
 apk-metadata.log 및 environment.log를 보존했다. 실패·경고 로그도 함께 보존했다.
 계측 코드 최종 수정 후 lintDebug와 assembleDebugAndroidTest를 다시 실행했다.
 이번 변경은 APK와 기존 개발·테스트 자료를 보존하며 원격 Push·PR은 하지 않았다.
+
+# STEP 02-R 최종 검증 — 2026-12-15T01:57:58+09:00
+
+작업은 feature/step02-ui의1950ce7 기반이다. 원격 Push/PR 갱신/기기 실행은 하지 않았다.
+
+| 명령 | 종료 코드 | 실제 결과 |
+|---|---|---|
+| ./gradlew assembleDebug | 0 | PASS, 새 Debug APK |
+| ./gradlew testDebugUnitTest | 0 | PASS,68개 실행·실패0·오류0·skipped0 |
+| ./gradlew lintDebug | 0 | PASS,0 errors/0 warnings |
+| ./gradlew assembleDebugAndroidTest | 0 | PASS, 계측 APK 컴파일/생성 |
+| ./gradlew connectedDebugAndroidTest | — | NOT RUN/BLOCKED, 기기·AVD·KVM 없음 |
+
+| 클래스 | 실행 | 실패 | 오류 | skipped |
+|---|---|---|---|---|
+| PreviewRulesTest | 12 | 0 | 0 | 0 |
+| PublishingRulesTest | 22 | 0 | 0 | 0 |
+| ScreenStructureTest | 4 | 0 | 0 | 0 |
+| NavigationDestinationsTest | 7 | 0 | 0 | 0 |
+| DesignContrastTest | 2 | 0 | 0 | 0 |
+| NavigationContractTest | 3 | 0 | 0 | 0 |
+| PreviewSourceTest | 8 | 0 | 0 | 0 |
+| GrowthCalculatorTest | 10 | 0 | 0 | 0 |
+
+## 기존35개 회귀 기준 변경 이유
+기존 검증은 삭제하지 않았고33개 검사를 추가해68개를 실행했다.
+Navigation 목적지5→6, 하단 메뉴3→4, source/destination 경로6→9로 기대 집합을 확대했다.
+입력 필드는6→8로 확장해 날짜와 시간·설명란을 검사했다.
+확장 fixture에 블로그 발행 완료가 생겨 '결과 없는 조합' 검사는 블로그+발행 준비로 바꿨다.
+필터 결합 자체의 검증 조건을 완화한 것이 아니다.
+사용자 지정 배경 #F1F5F9 위 작은 글씨는 #475569를 사용하므로
+색 대비 검사는 실제 역할의 토큰을 검증하며4.5:1/아이콘3:1 기준을 낮추지 않았다.
+계측의 중복 헤더 검증은 Toolbar 검증으로 옮기고 성장 탭과 설정의 개발용 도구 경로를 반영했다.
+계측3개는 컴파일만 확인했으며 실제 실행 수는0개다.
+
+## 새 검사 범위
+4개 제작 상태와 별도 지연, 시간대별 시각 비교, 일정 미지정/확인 발행 달력,
+유형별 준비 조건과 선택 항목, 체크100%의 비자동 발행,
+복수 알림/비활성 유지/시간 계산, Editor 초기화 보호, 미디어 순서/예시 상태,
+발행 확인/URL, 같은 소스 지표 합계, 허용 지표,7/30일, 누락/중복/0기준/빈 기록을 검사했다.
+실제 파일 접근·예약·SNS 게시·OCR·Room 동작을 검사한 것이 아니다.
+
+## APK
+- 로컬 배포 준비 파일 /workspace/creatorflow-artifacts/step02r/CreatorFlow-step02r-debug.apk
+- 프로젝트 산출물 app/build/outputs/apk/debug/app-debug.apk
+- 용량 8,265,410 bytes (7.88 MiB)
+- SHA-256 420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871
+- 패키지 com.jimin.creatorflow, versionCode1, versionName0.1.0, min26/target35/compile35
+- apksigner 검증 PASS, v2 서명, 기존STEP02 APK와 동일 인증서 확인
+- INTERNET/미디어 읽기/POST_NOTIFICATIONS 등 새 민감 권한 없음
+- 실제 기기 설치·업데이트 실행은 NOT RUN
+
+## 실제 UI 검증
+XML/Vector/AAPT, 리소스·Navigation·대비·표시 계산은 검증했다.
+이번 UI의 Android Studio Layout Preview, 실제360dp/일반/태블릿,
+큰 글씨·회전·키보드·Cutout·TalkBack·이미지 비율·미디어 플레이어·알림 수신은 NOT RUN이다.
+사용자가 보고한 이전 APK의 실기기 검토와 이번 변경의 직접 실행 증거를 구분한다.
+제공된 이미지는 디자인 시안이고 실제 실행 캡처는 생성하지 않았다.
+Windows 직접 빌드는 여전히 NOT RUN. 기존 Wrapper/BAT와 로컬 SDK 안내를 유지한다.
+
+## 증거
+evidence/step02r의4개 최종 성공 로그,68개 JUnit 결과 XML, Lint 결과 XML/txt,
+APK 메타데이터·권한·서명 비교 및 환경 로그를 보존한다.
+실패 로그는 ERROR_LOG에 연결했다. NO-SOURCE/SKIPPED 태스크는 테스트 성공으로 세지 않는다.
+소스코드 단계는 로컬 커밋으로 보존하고 새 APK는 원격 배포 승인 전 로컬에만 둔다.

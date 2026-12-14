@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.PublishingRulesTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-14T16:54:25" hostname="b658174da2b0" time="0.009">
+  <properties/>
+  <testcase name="timeAndPublishedUrlValidationRejectInvalidInput" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.001"/>
+  <testcase name="publishingReadyIsAnIndependentFourthState" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="publishedWithoutConfirmedTimestampDoesNotInventAStreak" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="videoNeedsAccessibleVideoNotJustThumbnail" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.001"/>
+  <testcase name="reminderTimesAreBasedOnPublishingZoneAndOffsets" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.002"/>
+  <testcase name="mediaExamplesDistinguishMissingAvailableAndUnavailable" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="blogNeedsWritingButImagesAreOptional" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="publishedAndUnscheduledItemsAreNeverOverdue" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.001"/>
+  <testcase name="optionalTagsThumbnailAndChecklistDoNotBlockVideoReadiness" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="scheduleWithoutAssignedTimeIsNotPublishReady" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="completedChecklistDoesNotPublishAnything" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="overdueDoesNotReplaceProductionState" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="reminderSelectionSupportsMultipleOffsetsWithoutDuplicates" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="editorInitializationDoesNotResetEditedReminderChoices" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.002"/>
+  <testcase name="draftRoundTripKeepsMediaDescriptionTimeAndReminders" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="disabledRemindersRetainUserChoicesAndProduceNoTimes" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="unscheduledDraftIsNotInventedAsCalendarPublishing" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="plannedCalendarRetainsDateAndTime" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="overdueComparesInstantsAcrossTimeZones" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="manualPublishingRequiresExplicitCommandAndValidUrl" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="mediaReorderRetainsIdentityAndHandlesEdges" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <testcase name="publishedCalendarUsesConfirmedTimeNotPlannedTime" classname="com.jimin.creatorflow.PublishingRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

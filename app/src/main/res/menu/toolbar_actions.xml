@@ -1,0 +1,3 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+  <item android:id="@+id/action_toolbar_add" android:title="@string/new_content" app:actionLayout="@layout/view_toolbar_add" app:showAsAction="always" />
+</menu>

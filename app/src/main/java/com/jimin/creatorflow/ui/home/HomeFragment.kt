@@ -1,63 +1,95 @@
 package com.jimin.creatorflow.ui.home
 
 import android.os.Bundle
+import androidx.core.view.isEmpty
 import android.view.View
+import android.content.res.ColorStateList
+import android.widget.LinearLayout
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
-import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.jimin.creatorflow.R
-import com.jimin.creatorflow.databinding.FragmentHomeBinding
-import com.jimin.creatorflow.databinding.ItemHomeHeaderBinding
+import com.jimin.creatorflow.databinding.*
 import com.jimin.creatorflow.ui.adapter.*
 import com.jimin.creatorflow.ui.common.*
 import com.jimin.creatorflow.ui.preview.*
 import java.time.LocalDate
+import java.time.DayOfWeek
 import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalAdjusters
 import java.util.Locale
+import kotlinx.coroutines.flow.combine
 
 class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
     private val model: PreviewViewModel by activityViewModels()
     private val header = SingleBindingAdapter(ItemHomeHeaderBinding::inflate)
     private val content = ContentAdapter(::openDetail)
     private val empty = StateAdapter()
+    private val extraTitle = StateAdapter()
+    private val extra = ContentAdapter(::openDetail)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.homeList.layoutManager = LinearLayoutManager(requireContext())
-        binding.homeList.adapter = sections(header, content, empty)
+        binding.homeList.adapter = sections(header, content, empty, extraTitle, extra)
         collectStarted {
-            model.state.collect { state ->
+            combine(model.state, model.homeDate) { state, date -> state to date }.collect { (state, date) ->
                 val items = state.shownItems
                 val ready = state.mode == PreviewMode.READY || state.mode == PreviewMode.EMPTY
-                val active = if (ready) items.filter { it.status == PreviewStatus.PRODUCING } else emptyList()
-                val next = if (ready) items.filter { it.status != PreviewStatus.PUBLISHED && !it.targetDate.isBefore(LocalDate.now()) }.minByOrNull { it.targetDate } else null
+                val selected = if (ready) items.filter {
+                    PublishingRules.calendarDate(it) == date
+                }.sortedBy { PublishingRules.displayedDateTime(it) } else emptyList()
+                val remaining = if (ready) items.filter { it.status != PreviewStatus.PUBLISHED && it !in selected }
+                    .sortedWith(compareBy<PreviewContent> { it.targetDate }.thenBy { it.targetTime }).take(3) else emptyList()
                 header.render { h ->
-                    h.today.text = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy년 M월 d일 EEEE", Locale.KOREAN))
-                    fun count(number: Int) = if (ready) getString(R.string.number_format, number) else getString(R.string.preview_unknown)
-                    h.totalCount.text = count(items.size)
-                    h.planningCount.text = count(items.count { it.status == PreviewStatus.PLANNING })
-                    h.producingCount.text = count(items.count { it.status == PreviewStatus.PRODUCING })
-                    h.publishedCount.text = count(items.count { it.status == PreviewStatus.PUBLISHED })
-                    h.navigationAction.setOnClickListener { findNavController().navigate(R.id.action_home_to_add) }
+                    h.today.text = LocalDate.now().format(DateTimeFormatter.ofPattern("M월 d일 EEEE", Locale.KOREAN))
+                    val summary = GrowthCalculator.summary(if (ready) state.metrics else emptyList(), GrowthFilter(), LocalDate.now())
+                    h.heroCard.setOnClickListener {
+                        model.setGrowthChannel(null); model.setGrowthMetric(GrowthMetric.VIEWS)
+                        findNavController().navigate(R.id.action_home_to_growth)
+                    }
+                    h.heroViews.text = requireContext().previewNumber(summary.latest)
+                    h.heroChange.text = requireContext().growthChange(summary, 7)
+                    h.heroCounts.text = if (ready) getString(R.string.hero_counts_format, items.size,
+                        items.count { it.status == PreviewStatus.PLANNING }, items.count { it.status == PreviewStatus.PRODUCING },
+                        items.count { it.status == PreviewStatus.READY_TO_PUBLISH }, items.count { it.status == PreviewStatus.PUBLISHED }) else getString(R.string.preview_unknown)
+                    val monday = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+                    h.weekSummary.text = getString(R.string.week_summary_format, monday.toString(), monday.plusDays(6).toString())
+                    if (h.weekDays.isEmpty()) repeat(7) {
+                        h.weekDays.addView(ItemWeekDayBinding.inflate(layoutInflater, h.weekDays, false).root,
+                            LinearLayout.LayoutParams(resources.getDimensionPixelSize(R.dimen.touch_min), LinearLayout.LayoutParams.WRAP_CONTENT))
+                    }
+                    repeat(7) { index ->
+                        val day = monday.plusDays(index.toLong())
+                        val button = ItemWeekDayBinding.bind(h.weekDays.getChildAt(index)).dayButton
+                        val scheduled = items.count { it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate == day }
+                        val published = items.count { it.status == PreviewStatus.PUBLISHED && it.publishedAt?.toLocalDate() == day }
+                        button.text = getString(R.string.day_label_format, day.format(DateTimeFormatter.ofPattern("E", Locale.KOREAN)), day.dayOfMonth, scheduled, published)
+                        button.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), if (day == date) R.color.cf_primary else R.color.cf_surface))
+                        button.setTextColor(ContextCompat.getColor(requireContext(), if (day == date) R.color.cf_surface else R.color.cf_text_primary))
+                        button.strokeWidth = if (day == LocalDate.now()) resources.getDimensionPixelSize(R.dimen.border_width) else 0
+                        button.strokeColor = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.cf_primary))
+                        button.isSelected = day == date
+                        button.contentDescription = getString(R.string.calendar_day_accessibility, requireContext().dateLabel(day), scheduled, published)
+                        button.setOnClickListener { model.homeDate.value = day }
+                    }
+                    h.timelineHeading.setText(if (date == LocalDate.now()) R.string.timeline_heading else R.string.selected_timeline)
+                    h.selectedDay.text = getString(R.string.selected_day_format, requireContext().dateLabel(date), selected.size)
                     h.openLibrary.setOnClickListener { findNavController().navigate(R.id.action_home_to_list) }
-                    h.nextContent.isVisible = next != null
-                    h.noSchedule.isVisible = ready && next == null
-                    h.noSchedule.setText(R.string.no_schedule)
-                    if (next != null) {
-                        h.nextChannel.renderChannel(next)
-                        h.nextTitle.text = next.title
-                        h.nextDate.text = getString(R.string.date_deadline, requireContext().dateLabel(next.targetDate), requireContext().deadlineLabel(next.targetDate))
-                        h.nextContent.setOnClickListener { openDetail(next.id) }
-                    } else h.nextContent.setOnClickListener(null)
+                    listOf(h.instagramSummary to PreviewChannel.INSTAGRAM, h.youtubeSummary to PreviewChannel.YOUTUBE, h.blogSummary to PreviewChannel.BLOG).forEach { (button, channel) ->
+                        button.text = getString(R.string.channel_tile_format, getString(channel.label),
+                            items.count { it.channel == channel && it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate in monday..monday.plusDays(6) })
+                        button.setOnClickListener {
+                            model.clearFilters(); model.setChannel(channel)
+                            findNavController().navigate(R.id.action_home_to_list)
+                        }
+                    }
                 }
-                content.submitList(active)
-                empty.render(previewModeState(state.mode) { model.setMode(PreviewMode.READY) } ?:
-                    if (active.isEmpty()) StateSpec(
-                        if (items.isEmpty()) R.string.empty_title else R.string.ready_in_progress_empty,
-                        if (items.isEmpty()) R.string.empty_body else R.string.ready_in_progress_body,
-                        if (items.isEmpty()) R.string.new_content else R.string.open_library,
-                        onAction = { findNavController().navigate(if (items.isEmpty()) R.id.action_home_to_add else R.id.action_home_to_list) },
-                    ) else null)
+                content.submitList(selected)
+                extra.submitList(remaining)
+                extraTitle.render(if (remaining.isEmpty()) null else StateSpec(R.string.other_publishing, R.string.additional_publishing))
+                empty.render(previewModeState(state.mode) { model.setMode(PreviewMode.READY) } ?: if (selected.isEmpty())
+                    StateSpec(R.string.empty_selected_day, R.string.empty_body, R.string.new_content, onAction = { findNavController().navigate(R.id.action_home_to_add) }) else null)
             }
         }
     }

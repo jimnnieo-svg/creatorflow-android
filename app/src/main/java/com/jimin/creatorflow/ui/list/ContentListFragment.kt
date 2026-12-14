@@ -32,7 +32,6 @@ class ContentListFragment : BindingFragment<FragmentContentListBinding>(Fragment
             model.state.collect { state ->
                 header.render { h ->
                     h.contentCount.text = getString(R.string.list_count, state.shownItems.size, state.filteredItems.size)
-                    h.newContent.setOnClickListener { openAdd() }
                     if (h.search.tag == null) {
                         h.search.tag = true
                         h.search.doAfterTextChanged { model.setQuery(it?.toString().orEmpty()) }
@@ -43,7 +42,7 @@ class ContentListFragment : BindingFragment<FragmentContentListBinding>(Fragment
                                 true
                             } else false
                         }
-                        setupChips(h.channelFilters, listOf(null) + PreviewChannel.entries, R.string.all_channels, { it.label }, model::setChannel)
+                        setupChips(h.channelFilters, listOf(null) + PreviewChannel.entries, R.string.filter_all, { when (it) { PreviewChannel.INSTAGRAM -> R.string.filter_instagram; PreviewChannel.BLOG -> R.string.filter_blog; else -> it.label } }, model::setChannel)
                         setupChips(h.statusFilters, listOf(null) + PreviewStatus.entries, R.string.all_statuses, { it.label }, model::setStatus)
                     }
                     if (h.search.text?.toString() != state.filter.query) h.search.setText(state.filter.query)
@@ -68,9 +67,10 @@ class ContentListFragment : BindingFragment<FragmentContentListBinding>(Fragment
                 tag = value
                 setText(value?.let(label) ?: allLabel)
                 isCheckable = true
+                styleChip(this)
                 setEnsureMinTouchTargetSize(true)
                 minHeight = resources.getDimensionPixelSize(R.dimen.touch_min)
-                setOnCheckedChangeListener { _, checked -> if (checked) changed(value) }
+                setOnClickListener { changed(value) }
             })
         }
     }

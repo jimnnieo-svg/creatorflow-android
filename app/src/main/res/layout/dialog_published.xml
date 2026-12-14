@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/published_date_layout" style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" android:hint="@string/published_date_hint">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/published_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="none" android:focusable="false" android:clickable="true" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/published_time_layout" style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" android:hint="@string/published_time_hint">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/published_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="none" android:focusable="false" android:clickable="true" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/published_url_layout" style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" android:hint="@string/published_url_hint">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/published_url" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="textUri" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <TextView android:id="@+id/published_note" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/published_note" android:layout_marginTop="@dimen/space_8" />
+</LinearLayout>

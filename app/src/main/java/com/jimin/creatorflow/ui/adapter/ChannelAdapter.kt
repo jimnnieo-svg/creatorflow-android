@@ -13,7 +13,7 @@ import com.jimin.creatorflow.databinding.ItemChannelBinding
 import com.jimin.creatorflow.ui.preview.PreviewChannel
 
 data class ChannelSummary(val channel: PreviewChannel, val total: Int, val published: Int, val views: Long)
-class ChannelAdapter : ListAdapter<ChannelSummary, ChannelAdapter.Holder>(Diff) {
+class ChannelAdapter(private val onChannel: (PreviewChannel) -> Unit) : ListAdapter<ChannelSummary, ChannelAdapter.Holder>(Diff) {
     class Holder(val binding: ItemChannelBinding) : RecyclerView.ViewHolder(binding.root)
     init { setHasStableIds(true) }
     override fun getItemId(position: Int) = getItem(position).channel.ordinal.toLong()
@@ -26,7 +26,9 @@ class ChannelAdapter : ListAdapter<ChannelSummary, ChannelAdapter.Holder>(Diff) 
             channelName.setText(item.channel.label)
             channelName.setCompoundDrawablesRelativeWithIntrinsicBounds(item.channel.icon, 0, 0, 0)
             TextViewCompat.setCompoundDrawableTintList(channelName, ColorStateList.valueOf(ContextCompat.getColor(context, item.channel.color)))
-            channelStats.text = context.getString(R.string.channel_stats_format, item.total, item.published, java.text.NumberFormat.getIntegerInstance().format(item.views))
+            channelNote.text = context.getString(R.string.channel_card_note, context.getString(item.channel.label))
+            channelStats.text = context.getString(R.string.channel_card_counts, item.total, item.published)
+            root.setOnClickListener { onChannel(item.channel) }
         }
     }
     private object Diff : DiffUtil.ItemCallback<ChannelSummary>() {

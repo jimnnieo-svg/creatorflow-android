@@ -21,7 +21,7 @@ class PreviewRulesTest {
         assertEquals(listOf(item), PreviewRules.filter(listOf(item), PreviewFilter("  CREATOR  ")))
     }
     @Test fun noMatchingCombinationReturnsEmpty() {
-        assertTrue(PreviewRules.filter(examples, PreviewFilter(channel = PreviewChannel.BLOG, status = PreviewStatus.PUBLISHED)).isEmpty())
+        assertTrue(PreviewRules.filter(examples, PreviewFilter(channel = PreviewChannel.BLOG, status = PreviewStatus.READY_TO_PUBLISH)).isEmpty())
     }
     @Test fun channelTypesNeverMix() {
         assertEquals(listOf(PreviewType.SHORTS, PreviewType.LONG_FORM), PreviewType.forChannel(PreviewChannel.YOUTUBE))

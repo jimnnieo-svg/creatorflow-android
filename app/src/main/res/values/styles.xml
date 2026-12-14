@@ -8,12 +8,12 @@
   </style>
   <style name="TextAppearance.CreatorFlow.Body" parent="TextAppearance.Material3.BodyMedium">
     <item name="android:textSize">@dimen/type_body</item>
-    <item name="android:textColor">@color/cf_text_secondary</item>
+    <item name="android:textColor">@color/cf_text_muted</item>
     <item name="android:lineSpacingExtra">@dimen/line_extra</item>
   </style>
   <style name="TextAppearance.CreatorFlow.Caption" parent="TextAppearance.Material3.BodySmall">
     <item name="android:textSize">@dimen/type_caption</item>
-    <item name="android:textColor">@color/cf_text_secondary</item>
+    <item name="android:textColor">@color/cf_text_muted</item>
     <item name="android:lineSpacingExtra">@dimen/line_extra</item>
   </style>
   <style name="TextAppearance.CreatorFlow.Toolbar" parent="TextAppearance.Material3.TitleMedium">
@@ -27,6 +27,8 @@
   </style>
   <style name="Widget.CreatorFlow.NavigationIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
     <item name="android:color">@color/cf_primary_soft</item>
+    <item name="android:width">56dp</item>
+    <item name="android:height">28dp</item>
   </style>
   <style name="TextAppearance.CreatorFlow.Section" parent="TextAppearance.Material3.TitleLarge">
     <item name="android:textSize">@dimen/type_section</item>
@@ -51,5 +53,66 @@
     <item name="android:paddingTop">@dimen/space_4</item>
     <item name="android:paddingBottom">@dimen/space_4</item>
     <item name="android:background">@drawable/bg_badge</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Micro" parent="TextAppearance.Material3.BodySmall">
+    <item name="android:textSize">@dimen/type_micro</item>
+    <item name="android:textColor">@color/cf_text_muted</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Navigation" parent="TextAppearance.Material3.LabelSmall">
+    <item name="android:textSize">@dimen/type_navigation</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.HeroCaption" parent="TextAppearance.Material3.BodySmall">
+    <item name="android:textSize">@dimen/type_micro</item>
+    <item name="android:textColor">@color/cf_surface</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.HeroNumber" parent="TextAppearance.Material3.HeadlineLarge">
+    <item name="android:textSize">@dimen/type_stat</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textColor">@color/cf_surface</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.WorkspaceTitle" parent="TextAppearance.Material3.TitleMedium">
+    <item name="android:textColor">@color/cf_surface</item>
+    <item name="android:textSize">@dimen/type_card</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.WorkspaceBody" parent="TextAppearance.Material3.BodySmall">
+    <item name="android:textColor">@color/cf_surface</item>
+    <item name="android:textSize">@dimen/type_micro</item>
+  </style>
+  <style name="TextAppearance.CreatorFlow.Overdue" parent="TextAppearance.Material3.LabelSmall">
+    <item name="android:textColor">@color/cf_overdue</item>
+  </style>
+  <style name="Widget.CreatorFlow.OutlineButton" parent="Widget.Material3.Button.OutlinedButton">
+    <item name="android:minHeight">@dimen/touch_min</item>
+    <item name="cornerRadius">@dimen/card_corner</item>
+    <item name="android:maxLines">2</item>
+  </style>
+  <style name="Widget.CreatorFlow.ChannelTile" parent="Widget.Material3.Button.OutlinedButton">
+    <item name="android:minHeight">@dimen/touch_min</item>
+    <item name="android:textSize">@dimen/type_micro</item>
+    <item name="android:maxLines">3</item>
+    <item name="cornerRadius">@dimen/card_corner</item>
+    <item name="android:backgroundTint">@color/cf_surface</item>
+    <item name="android:paddingStart">@dimen/space_4</item>
+    <item name="android:paddingEnd">@dimen/space_4</item>
+    <item name="android:textColor">@color/cf_text_primary</item>
+  </style>
+  <style name="Widget.CreatorFlow.DayButton" parent="Widget.Material3.Button.TextButton">
+    <item name="android:minWidth">@dimen/touch_min</item>
+    <item name="android:minHeight">@dimen/touch_min</item>
+    <item name="android:textSize">@dimen/type_micro</item>
+    <item name="android:maxLines">8</item>
+    <item name="android:paddingStart">@dimen/space_4</item>
+    <item name="android:paddingEnd">@dimen/space_4</item>
+    <item name="android:insetLeft">0dp</item>
+    <item name="android:insetRight">0dp</item>
+  </style>
+  <style name="Widget.CreatorFlow.SettingsRow" parent="Widget.Material3.Button.TextButton">
+    <item name="android:minHeight">@dimen/touch_min</item>
+    <item name="android:gravity">start|center_vertical</item>
+    <item name="android:textColor">@color/cf_text_primary</item>
+    <item name="android:backgroundTint">@android:color/transparent</item>
+    <item name="cornerRadius">0dp</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
   </style>
 </resources>

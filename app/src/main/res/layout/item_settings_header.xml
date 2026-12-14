@@ -1,6 +1,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
-  <TextView android:id="@+id/heading" style="@style/TextAppearance.CreatorFlow.Headline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_heading" android:layout_marginTop="@dimen/space_8" />
-  <TextView android:id="@+id/settings_intro" style="@style/TextAppearance.CreatorFlow.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_intro" android:layout_marginTop="@dimen/space_8" />
-  <TextView android:id="@+id/channel_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/channel_heading" android:layout_marginTop="@dimen/space_24" />
-  <TextView android:id="@+id/channel_note" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/channel_note" android:layout_marginTop="@dimen/space_8" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:padding="@dimen/card_padding" android:background="@drawable/bg_navy" android:layout_marginTop="@dimen/space_8">
+    <TextView android:id="@+id/workspace_symbol" style="@style/TextAppearance.CreatorFlow.HeroNumber" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/workspace_symbol" />
+    <TextView android:id="@+id/workspace_title" style="@style/TextAppearance.CreatorFlow.WorkspaceTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/workspace_title" />
+    <TextView android:id="@+id/workspace_summary" style="@style/TextAppearance.CreatorFlow.WorkspaceBody" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  </LinearLayout>
+  <TextView android:id="@+id/account_disclaimer" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/account_disclaimer" android:layout_marginTop="@dimen/space_8" />
 </LinearLayout>
