@@ -201,3 +201,7 @@ UIAutomator, Logcat, connectedDebugAndroidTest는 NOT RUN/BLOCKED다.
 example.com의 의도적인 잘못된 URL 테스트 입력1개를 검토했고 인증정보가 아님을 확인했다.
 Wrapper JAR 공식 SHA, 비공개 원문/캐시 제외7개와 APK 개인 미디어/자산 부재도 재확인했다.
 자체 패턴 검사는 모든 종류의 비밀 탐지를 보장하지 않으며 공개 프롬프트와 변경 파일을 함께 검토했다.
+
+공개 STEP02-R APK 다운로드의 SHA-256과 전체 바이트가 로컬 빌드와 일치했다.
+공개 APK의 apksigner verify도 성공했다. 이전 STEP02 공개 파일도 원래 SHA/용량을 유지했다.
+증거 evidence/step02r-publication/public-download-verification.json 및 STEP02R_PUBLICATION_REPORT.md.

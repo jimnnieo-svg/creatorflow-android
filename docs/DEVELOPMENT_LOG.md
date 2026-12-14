@@ -91,3 +91,10 @@ ADB 실행은 성공했지만 기기/mDNS 목록이 비었고 USB 버스가 없�
 기존 STEP02와 새 APK의 동일 인증서·새 APK와 로컬 빌드의 동일 SHA를 재확인했다.
 공개 산출물은 기존 APK를 보존한 별도 브랜치에 배포하고 공개 다운로드 해시를 검증한다.
 배포 결과는 PR #1과 비공개 publication receipt에 기록한다.
+
+### 실제 배포 확인
+feature/step02-ui의1950ce7→43db13f Push가 성공했다. 별도 artifacts/step02r-ui 브랜치에
+APK·SHA·README만 게시했다. 공개 새 APK와 로컬 빌드의 SHA 및 전체 바이트가 일치했고
+공개 APK 서명 검증도 성공했다. 기존 공개STEP02 APK를 다시 받아 원래 해시 유지도 확인했다.
+상세 URL/해시는 STEP02R_PUBLICATION_REPORT.md와 공개 다운로드 검증 JSON에 보존한다.
+후속 문서 커밋을 같은 feature 브랜치에 반영하고 기존 PR #1 본문을 갱신한다.
