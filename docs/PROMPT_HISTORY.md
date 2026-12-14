@@ -55,3 +55,13 @@ NOT STARTED. 실제 프롬프트 미수신.
 실제 빌드·테스트·추가 수정 결과는 TEST_REPORT, ERROR_LOG 및 STEP02_REDESIGN_REPORT에 연결한다.
 후속 요청 없이 내부 리뷰·테스트로 수정한 사항을 실제 로그와 구분해 기록한다.
 원격 Push/PR 갱신·Merge·실제 Room/STEP03은 이번 프롬프트에서 승인하지 않았다.
+
+## STEP 02-R 배포 및 ADB QA 추가 승인 — 2026-12-15
+사용자 최신 요청의 문구/목록을 [공개 가능 원문](prompts/STEP02R_PUBLICATION_QA_APPROVAL.md)에 보존했다.
+개인정보가 포함된 이전 프롬프트 원문은 여전히 docs/private와 별도 비공개 백업에 보존하며 Git에서 제외한다.
+승인 범위는 feature Push·기존 PR #1 갱신·별도 APK·CreatorFlow 한정 ADB QA다.
+main Merge·STEP03·새 PR 생성은 금지다.
+
+추가 사용자 메시지 원문 `디버깅 연결 완료`. 연결 방식 확인 질문에 대한 실제 답변은
+`내 PC에 USB로 연결함`이었다. 클라우드 ADB를 다시 조회했으나 기기/mDNS 목록은 비어 있었다.
+로컬 PC USB와 클라우드 실행 환경의 차이를 안내하고 미실행 상태를 유지했다.

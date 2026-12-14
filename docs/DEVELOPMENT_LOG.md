@@ -80,3 +80,14 @@ feature/step02-ui의1950ce7에서 작업했고 main/PR #1/기존 원격 커밋�
 개발 중 실제 실패와 수정은 ERROR_LOG 및 evidence/step02r에 보존한다.
 기기 실행은 Cloud에서 불가능하며 새 가상 스크린샷을 만들지 않는다.
 최종 수치와 산출물은 STEP02_REDESIGN_REPORT와 TEST_REPORT에 기록한다.
+
+## STEP 02-R 배포 및 QA 준비 — 2026-12-15
+
+사용자가 feature Push·기존 PR #1 갱신·새 APK 별도 배포와 Galaxy S25+ ADB QA를 승인했다.
+새 PR·main Merge·STEP03는 승인되지 않았다. AGENTS의 현재 범위를 갱신했다.
+ADB 실행은 성공했지만 기기/mDNS 목록이 비었고 USB 버스가 없다.
+실기기 항목은 모두 NOT RUN/BLOCKED로 기록하고 로컬 Windows 절차를 작성했다.
+앱 코드를 변경하지 않았고 원본 STEP02-R 빌드/68개 실행 증빙을 보존했다.
+기존 STEP02와 새 APK의 동일 인증서·새 APK와 로컬 빌드의 동일 SHA를 재확인했다.
+공개 산출물은 기존 APK를 보존한 별도 브랜치에 배포하고 공개 다운로드 해시를 검증한다.
+배포 결과는 PR #1과 비공개 publication receipt에 기록한다.

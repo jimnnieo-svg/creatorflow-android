@@ -1,0 +1,28 @@
+Checked at 2026-12-15T02:16:14+09:00
+$ adb version
+Android Debug Bridge version 1.0.41
+Version 37.0.3-16887417
+Installed as /workspace/.creatorflow/android-sdk/platform-tools/adb
+Running on Linux 6.18.64 (x86_64)
+
+exit=0
+$ adb devices -l
+List of devices attached
+
+exit=0
+$ adb mdns services
+List of discovered mdns services
+
+exit=0
+/dev/bus/usb absent
+/dev/kvm absent
+
+User reported PC USB debugging connection; cloud recheck 2026-12-15T02:19:37+09:00
+$ adb devices -l
+List of devices attached
+
+exit=0
+$ adb mdns services
+List of discovered mdns services
+
+exit=0

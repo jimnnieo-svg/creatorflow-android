@@ -180,3 +180,24 @@ evidence/step02r의4개 최종 성공 로그,68개 JUnit 결과 XML, Lint 결과
 APK 메타데이터·권한·서명 비교 및 환경 로그를 보존한다.
 실패 로그는 ERROR_LOG에 연결했다. NO-SOURCE/SKIPPED 태스크는 테스트 성공으로 세지 않는다.
 소스코드 단계는 로컬 커밋으로 보존하고 새 APK는 원격 배포 승인 전 로컬에만 둔다.
+
+# STEP 02-R 배포 전 및 ADB 확인 — 2026-12-15
+
+ADB 1.0.41 / Platform Tools 37.0.3 정상 실행. devices와 mDNS 목록 모두 비어 있고
+USB 장치 버스가 없다. Galaxy S25+ 모델/Android 버전 확인, 설치, 실행, 캡처,
+UIAutomator, Logcat, connectedDebugAndroidTest는 NOT RUN/BLOCKED다.
+[항목별 결과와 Windows 연결 안내](DEVICE_QA_STEP02R.md)를 추가했다.
+실제 기기 결함·수정 전후 캡처·ANR 부재를 주장하지 않는다.
+
+이전 단계의 단위 68개 실행 결과 XML과 Lint 0/0 및 네 빌드 로그를 재확인했다.
+이번 후속 작업은 승인/QA/배포 문서만 변경하므로 앱 코드는 재빌드하지 않았다.
+원본 앱 소스 커밋은 1e8fb0cba2afd5cfdcb90cda66c61074dc87e4a7이다.
+기존/새/로컬 빌드 APK에 apksigner verify를 다시 실행해 모두 성공했고
+인증서 SHA-256이 모두 일치한다. 새 파일 SHA-256도 로컬 빌드와 같다.
+증거는 evidence/step02r-publication/signature-recheck.json 및 adb-availability.log다.
+
+공개 전 인덱스205개 파일에서 비밀 키/토큰/인증 URL/이메일/기존 개인정보와
+비공개·생성물 경로를 검사했으며 실제 민감정보 검출0건이었다.
+example.com의 의도적인 잘못된 URL 테스트 입력1개를 검토했고 인증정보가 아님을 확인했다.
+Wrapper JAR 공식 SHA, 비공개 원문/캐시 제외7개와 APK 개인 미디어/자산 부재도 재확인했다.
+자체 패턴 검사는 모든 종류의 비밀 탐지를 보장하지 않으며 공개 프롬프트와 변경 파일을 함께 검토했다.

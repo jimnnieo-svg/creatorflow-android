@@ -1,0 +1,9 @@
+{
+  "indexed_files_scanned": 205,
+  "findings": [],
+  "reviewed_reserved_domain_credential_test_fixture": 1,
+  "private_and_build_ignore_checks": 7,
+  "unexpected_apk_media_or_assets": [],
+  "wrapper_jar_verified": true,
+  "private_original_not_indexed": true
+}

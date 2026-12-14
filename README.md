@@ -58,3 +58,11 @@ DB 설계는 docs/DATABASE_DESIGN.md, 과제 추적은 docs/REQUIREMENTS_TRACEAB
 초기 Git 작업 승인은 docs/prompts/STEP01_GIT_APPROVAL.md에 기록했다.
 현재 브랜치·커밋·원격 반영은 git status, git log, git ls-remote origin refs/heads/main으로 확인한다.
 개인정보 포함 제출 자료와 프롬프트 원문은 docs/private 또는 submission에 별도 보관하며 Git에서 제외한다.
+
+## STEP 02-R 실기기 QA
+
+현재 클라우드 ADB에 연결된 기기는 없다. 설치/업데이트·실행·화면·계측 QA는 NOT RUN이다.
+[항목별 결과와 로컬 Windows ADB 연결 방법](docs/DEVICE_QA_STEP02R.md)을 참고한다.
+승인된 별도 STEP02-R APK와 이전 STEP02 보존 링크·해시·검증 결과는 [기존 PR #1](https://github.com/jimnnieo-svg/creatorflow-android/pull/1)에서 확인한다.
+STEP02-R 원본 소스 커밋은 1e8fb0cba2afd5cfdcb90cda66c61074dc87e4a7이다.
+후속 커밋은 승인/QA/배포 문서만 갱신한다. main Merge와 STEP03는 진행하지 않는다.

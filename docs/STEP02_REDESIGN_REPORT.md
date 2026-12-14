@@ -151,3 +151,10 @@ feature/step02-ui에서1950ce72e543d0de47b71e85e3e084c73888eca6 위에 작업했
 미디어 재생/공유/복사, 수동 발행 기록과 실제 예약, 날짜별 성과를 연결한다.
 실제 DB/파일/알림 및 기기 회귀 검증으로 UI 예시를 교체한다.
 현재 STEP03에 착수하지 않았다.
+
+## 후속 승인 및 QA 상태 — 2026-12-15
+
+위 23~24절은 완료 보고 당시 승인 전 상태다. 이후 사용자가 feature Push, 기존 PR #1 갱신,
+별도 새 APK 배포 및 CreatorFlow 한정 ADB QA를 승인했다. main Merge/STEP03는 계속 금지다.
+ADB 확인 결과는 연결 기기 없음이며 실기기 항목은 NOT RUN/BLOCKED다.
+상세 내용은 DEVICE_QA_STEP02R.md와 TEST_REPORT.md의 후속 기록을 따른다.
