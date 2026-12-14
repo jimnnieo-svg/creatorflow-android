@@ -51,6 +51,7 @@ data class PreviewContent(
     val publishedAt: LocalDateTime? = null,
     val publishedUrl: String = "",
     val scheduleSpecified: Boolean = true,
+    val revision: Long? = null,
 
 ) {
     val scheduledDateTime: LocalDateTime get() = targetDate.atTime(targetTime)
@@ -76,6 +77,8 @@ data class EditorDraft(
     val media: List<PreviewMedia> = emptyList(),
     val reminders: ReminderSettings = ReminderSettings(),
     val scheduleSpecified: Boolean = true,
+    val revision: Long? = null,
+    val timeZoneId: String = ZoneId.systemDefault().id,
 )
 object PreviewRules {
     const val TITLE_LIMIT = 120

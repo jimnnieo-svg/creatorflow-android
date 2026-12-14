@@ -9,4 +9,7 @@
     <com.google.android.material.textfield.TextInputEditText android:id="@+id/published_url" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="textUri" />
   </com.google.android.material.textfield.TextInputLayout>
   <TextView android:id="@+id/published_note" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/published_note" android:layout_marginTop="@dimen/space_8" />
+  <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/views_hint">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/published_views" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="number" android:maxLength="10" />
+  </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

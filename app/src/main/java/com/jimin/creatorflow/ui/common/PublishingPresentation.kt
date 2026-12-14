@@ -22,7 +22,7 @@ fun Context.mediaLabel(media: PreviewMedia?): String = when {
     media == null -> getString(R.string.media_none)
     media.access == MediaAccess.UNAVAILABLE -> getString(R.string.media_unavailable)
     media.isThumbnail -> getString(R.string.media_thumbnail)
-    else -> getString(R.string.media_example)
+    else -> getString(media.kind.label)
 }
 fun Context.mediaDetails(media: PreviewMedia): String = getString(R.string.media_file_format,
     media.fileName, Formatter.formatFileSize(this, media.fileSize), media.durationMs?.let {
@@ -56,11 +56,6 @@ fun showPlanned(context: Context) {
     MaterialAlertDialogBuilder(context).setTitle(R.string.planned_feature_title).setMessage(R.string.planned_feature_body)
         .setPositiveButton(R.string.confirm, null).show()
 }
-fun showCopyPreview(context: Context, value: String) {
-    MaterialAlertDialogBuilder(context).setTitle(R.string.copy_preview_title)
-        .setMessage(context.getString(R.string.copy_future) + "\n\n" + value.ifBlank { context.getString(R.string.empty_copy) })
-        .setPositiveButton(R.string.confirm, null).show()
-}
 fun styleChip(chip: Chip) {
     with(chip) {
         setEnsureMinTouchTargetSize(true)
@@ -88,23 +83,6 @@ fun configureReminders(group: ChipGroup, current: ReminderSettings, onToggle: (I
         it.isEnabled = current.enabled
     }
 }
-fun showPreviewTools(context: Context, model: PreviewViewModel) {
-    val labels = intArrayOf(R.string.preview_mode_ready, R.string.preview_mode_empty, R.string.preview_mode_loading,
-        R.string.preview_mode_error, R.string.preview_mode_stress, R.string.growth_records_off, R.string.growth_records_on)
-    MaterialAlertDialogBuilder(context).setTitle(R.string.developer_title)
-        .setItems(labels.map(context::getString).toTypedArray()) { _, selected ->
-            when (selected) {
-                0 -> model.setMode(PreviewMode.READY)
-                1 -> model.setMode(PreviewMode.EMPTY)
-                2 -> model.setMode(PreviewMode.LOADING)
-                3 -> model.setMode(PreviewMode.ERROR)
-                4 -> model.reset(stress = true)
-                5 -> model.setGrowthRecordsEnabled(false)
-                6 -> model.setGrowthRecordsEnabled(true)
-            }
-        }.show()
-}
-
 fun <T> choiceChips(group: ChipGroup, values: List<T>, selected: T, label: (T) -> String, changed: (T) -> Unit) {
     val previous = (0 until group.childCount).map { group.getChildAt(it).tag }
     if (previous != values) {

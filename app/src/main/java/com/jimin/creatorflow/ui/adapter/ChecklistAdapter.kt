@@ -30,7 +30,13 @@ class ChecklistAdapter(private val onChecked: (Long, Boolean) -> Unit) :
             paintFlags = if (item.completed) paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 else paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
             ViewCompat.setStateDescription(this, context.getString(if (item.completed) R.string.task_completed else R.string.task_pending))
-            setOnCheckedChangeListener { _, checked -> onChecked(item.id, checked) }
+            setOnCheckedChangeListener { _, checked ->
+                if (checked != item.completed) {
+                    // Render committed Room state; a failed write must not leave a checked-but-unsaved row.
+                    isChecked = item.completed
+                    onChecked(item.id, checked)
+                }
+            }
         }
     }
     private object Diff : DiffUtil.ItemCallback<PreviewTask>() {

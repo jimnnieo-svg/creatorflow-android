@@ -29,8 +29,8 @@ class ContentAdapter(private val onClick: (Long) -> Unit) :
             root.clipToOutline = true
             val context = root.context
             channelStripe.setBackgroundColor(ContextCompat.getColor(context, item.channel.color))
-            mediaIcon.setImageResource(item.primaryMedia?.kind?.icon ?: R.drawable.ic_photo)
-            mediaIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.cf_primary_dark))
+            mediaIcon.loadMedia(item.media.firstOrNull { it.isThumbnail } ?: item.primaryMedia)
+
             mediaBadge.text = context.mediaLabel(item.primaryMedia)
             typeLabel.text = context.getString(R.string.content_meta, context.getString(item.channel.label), context.getString(item.type.label))
             contentTitle.text = item.title
@@ -46,7 +46,7 @@ class ContentAdapter(private val onClick: (Long) -> Unit) :
                 else context.progressLabel(item)
             contentProgress.setProgressCompat(item.progress, false)
             contentProgress.setIndicatorColor(ContextCompat.getColor(context, item.channel.color))
-            copyCaption.setOnClickListener { showCopyPreview(context, item.caption) }
+            copyCaption.setOnClickListener { copyText(context, item.caption) }
             root.setOnClickListener { onClick(item.id) }
         }
     }

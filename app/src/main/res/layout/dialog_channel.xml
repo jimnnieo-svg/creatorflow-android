@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/channel_name_layout" style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/channel_name">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/channel_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="text" android:maxLength="80" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/account_name">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/account_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="text" android:maxLength="120" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/profile_url">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/profile_url" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_min" android:inputType="textUri" android:maxLength="2000" />
+  </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

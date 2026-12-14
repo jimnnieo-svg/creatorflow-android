@@ -9,7 +9,7 @@ enum class MediaKind(val label: Int, val icon: Int) {
     VIDEO(R.string.media_video, R.drawable.ic_video),
     PHOTO(R.string.media_photo, R.drawable.ic_photo),
 }
-enum class MediaAccess { EXAMPLE, UNAVAILABLE }
+enum class MediaAccess { EXAMPLE, UNAVAILABLE, AVAILABLE }
 data class PreviewMedia(
     val id: Long,
     val kind: MediaKind,
@@ -20,6 +20,9 @@ data class PreviewMedia(
     val access: MediaAccess = MediaAccess.EXAMPLE,
     val width: Int = if (kind == MediaKind.VIDEO) 1080 else 1200,
     val height: Int = if (kind == MediaKind.VIDEO) 1920 else 900,
+    val localPath: String? = null,
+    val mimeType: String = "",
+    val digest: String? = null,
 )
 data class ReminderSettings(val enabled: Boolean = true, val offsets: Set<Int> = setOf(60, 0)) {
     fun toggle(offset: Int) = copy(offsets = if (offset in offsets) offsets - offset else offsets + offset)
@@ -48,7 +51,7 @@ object PublishingRules {
     fun readiness(item: PreviewContent): PublishingReadiness {
         val video = item.type != PreviewType.BLOG_POST
         return PublishingReadiness(
-            mediaReady = !video || item.media.any { it.kind == MediaKind.VIDEO && !it.isThumbnail && it.access == MediaAccess.EXAMPLE },
+            mediaReady = !video || item.media.any { it.kind == MediaKind.VIDEO && !it.isThumbnail && it.access == MediaAccess.AVAILABLE },
             writingReady = PreviewRules.validTitle(item.title) &&
                 (video || item.description.isNotBlank() || item.caption.isNotBlank()),
             scheduleReady = item.scheduleSpecified,
@@ -68,9 +71,4 @@ object PublishingRules {
         if (index !in media.indices || target !in media.indices) return media
         return media.toMutableList().apply { add(target, removeAt(index)) }.toList()
     }
-}
-object MediaExamples {
-    fun video(id: Long = 1) = PreviewMedia(id, MediaKind.VIDEO, "workspace_preview.mp4", 18432000, 32000)
-    fun photo(id: Long = 1, thumbnail: Boolean = false) = PreviewMedia(id, MediaKind.PHOTO,
-        if (thumbnail) "thumbnail_preview.jpg" else "photo_preview_$id.jpg", 1240000, isThumbnail = thumbnail)
 }

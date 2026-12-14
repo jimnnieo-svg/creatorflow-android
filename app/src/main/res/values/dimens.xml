@@ -24,7 +24,6 @@
   <dimen name="thumbnail_height">104dp</dimen>
   <dimen name="media_stage_height">192dp</dimen>
   <dimen name="media_icon_size">36dp</dimen>
-  <dimen name="media_icon_large">64dp</dimen>
   <dimen name="channel_stripe">4dp</dimen>
   <dimen name="navigation_height">60dp</dimen>
   <dimen name="type_micro">12sp</dimen>

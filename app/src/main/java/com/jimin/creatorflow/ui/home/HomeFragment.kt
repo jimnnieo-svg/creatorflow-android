@@ -23,7 +23,7 @@ import java.util.Locale
 import kotlinx.coroutines.flow.combine
 
 class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
-    private val model: PreviewViewModel by activityViewModels()
+    private val model: WorkspaceViewModel by activityViewModels()
     private val header = SingleBindingAdapter(ItemHomeHeaderBinding::inflate)
     private val content = ContentAdapter(::openDetail)
     private val empty = StateAdapter()
@@ -38,9 +38,9 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                 val ready = state.mode == PreviewMode.READY || state.mode == PreviewMode.EMPTY
                 val selected = if (ready) items.filter {
                     PublishingRules.calendarDate(it) == date
-                }.sortedBy { PublishingRules.displayedDateTime(it) } else emptyList()
-                val remaining = if (ready) items.filter { it.status != PreviewStatus.PUBLISHED && it !in selected }
-                    .sortedWith(compareBy<PreviewContent> { it.targetDate }.thenBy { it.targetTime }).take(3) else emptyList()
+                }.sortedBy { PublishingRules.displayedDateTime(it)?.atZone(java.time.ZoneId.of(it.timeZoneId))?.toInstant() } else emptyList()
+                val remaining = if (ready) items.filter { it.scheduleSpecified && it.status != PreviewStatus.PUBLISHED && it !in selected }
+                    .sortedBy { it.scheduledDateTime.atZone(java.time.ZoneId.of(it.timeZoneId)).toInstant() }.take(3) else emptyList()
                 header.render { h ->
                     h.today.text = LocalDate.now().format(DateTimeFormatter.ofPattern("M월 d일 EEEE", Locale.KOREAN))
                     val summary = GrowthCalculator.summary(if (ready) state.metrics else emptyList(), GrowthFilter(), LocalDate.now())
@@ -52,7 +52,8 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                     h.heroChange.text = requireContext().growthChange(summary, 7)
                     h.heroCounts.text = if (ready) getString(R.string.hero_counts_format, items.size,
                         items.count { it.status == PreviewStatus.PLANNING }, items.count { it.status == PreviewStatus.PRODUCING },
-                        items.count { it.status == PreviewStatus.READY_TO_PUBLISH }, items.count { it.status == PreviewStatus.PUBLISHED }) else getString(R.string.preview_unknown)
+                        items.count { it.status == PreviewStatus.READY_TO_PUBLISH }, items.count { it.status == PreviewStatus.PUBLISHED },
+                        items.count { PublishingRules.overdue(it, java.time.ZonedDateTime.now()) }) else getString(R.string.preview_unknown)
                     val monday = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
                     h.weekSummary.text = getString(R.string.week_summary_format, monday.toString(), monday.plusDays(6).toString())
                     if (h.weekDays.isEmpty()) repeat(7) {
@@ -77,7 +78,7 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                     h.selectedDay.text = getString(R.string.selected_day_format, requireContext().dateLabel(date), selected.size)
                     h.openLibrary.setOnClickListener { findNavController().navigate(R.id.action_home_to_list) }
                     listOf(h.instagramSummary to PreviewChannel.INSTAGRAM, h.youtubeSummary to PreviewChannel.YOUTUBE, h.blogSummary to PreviewChannel.BLOG).forEach { (button, channel) ->
-                        button.text = getString(R.string.channel_tile_format, getString(channel.label),
+                        button.text = getString(R.string.channel_tile_format, getString(channel.label), items.count { it.channel == channel },
                             items.count { it.channel == channel && it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate in monday..monday.plusDays(6) })
                         button.setOnClickListener {
                             model.clearFilters(); model.setChannel(channel)
@@ -88,7 +89,7 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                 content.submitList(selected)
                 extra.submitList(remaining)
                 extraTitle.render(if (remaining.isEmpty()) null else StateSpec(R.string.other_publishing, R.string.additional_publishing))
-                empty.render(previewModeState(state.mode) { model.setMode(PreviewMode.READY) } ?: if (selected.isEmpty())
+                empty.render(previewModeState(state.mode) { model.retry() } ?: if (selected.isEmpty())
                     StateSpec(R.string.empty_selected_day, R.string.empty_body, R.string.new_content, onAction = { findNavController().navigate(R.id.action_home_to_add) }) else null)
             }
         }

@@ -4,17 +4,14 @@
 docs/PROMPT_HISTORY.md 및 docs/prompts/COMMON_GUIDELINES.md를 먼저 읽는다.
 
 ## 현재 승인 범위
-STEP 02-R 리디자인 및 UI 모델 확장이 승인됨. feature/step02-ui와 기존 PR #1을 보존한다.
-6개 Fragment·4개 탭, 미디어/발행/알림/성장 UI와 미리보기 모델, 6개 테이블 설계를 구현한다.
-실제 Room, 파일 가져오기/저장, 재생, Clipboard/SNS 공유, 예약 알림, OCR은 후속 단계다.
-로컬 커밋, STEP02-R feature/step02-ui Push, 기존 PR #1 갱신, 별도 APK 배포가 승인됨.
-새 PR 생성·main Merge·STEP03 착수는 금지한다. 이전 STEP02 APK를 보존한다.
-Galaxy S25+의 CreatorFlow 앱에 한정한 ADB 설치/업데이트·실행·화면/로그·계측 QA와
-현재 단계 오류 수정은 승인됨. 개인 미디어/다른 앱 데이터 접근, 초기화·데이터 삭제·
-다른 앱 설치/제거·보안 설정 임의 변경은 금지한다. 민감한 QA 증빙은 공개하지 않는다.
-실제 데이터·파일·계정 연결처럼 표시하지 않고 작고 명확한 미리보기/예시 안내를 유지한다.
-기존 체크리스트·입력 보호·검색·필터·샘플 보호·테스트를 보존한다.
-각 작업은 격리된 기존 체크아웃을 사용하고 사용자 요청 없이 Git worktree를 생성하지 않는다.
+STEP03 전체 핵심 기능 구현·오류 수정·검증·로컬 커밋이 승인됨.
+PR #1의 head faffb9f1fd7b0d69eef48822eda36290b7884274 확인 후 main 병합이 승인됐다.
+최신 main 기반 feature/step03-core에서 Room6테이블·CRUD·미디어·발행 지원·알림·성과를 구현한다.
+STEP03 원격 Push·새 PR·main Merge, STEP04/05/06 착수는 별도 승인 전 금지한다.
+실기기 UI 검수/ADB 종합 QA는 사용자 결정으로 STEP06에 연기한다. 디자인 최종 승인·실기기 검증 완료로 기록하지 않는다.
+6개 Fragment·4개 탭과 STEP02-R 디자인을 유지한다. OCR/다시 알림/백업 등 STEP05 기능을 구현하지 않는다.
+사용자 데이터·기존 이력·이전 APK를 보존하고 비공개 원문·개인 미디어·키를 공개하지 않는다.
+격리된 기존 체크아웃을 사용하고 사용자 요청 없이 worktree를 만들지 않는다.
 
 ## 고정 기술
 com.jimin.creatorflow / Kotlin / JDK 17 / Gradle 8.11.1 / minSdk 26 / compileSdk·targetSdk 35.
@@ -31,8 +28,8 @@ Version Catalog 및 Wrapper를 유지하고 버전 변경 이유와 실제 검�
 Edge-to-Edge와 systemBars·displayCutout·IME Insets를 적용하고 각 기기에서 검증한다.
 색상만으로 상태를 표현하지 않는다. 로딩·빈 상태·오류·성공을 명확하게 구분한다.
 
-## 데이터 원칙 (구현은 3단계)
-channels, contents, checklists를 유지하며 content_media, content_reminders, channel_metrics로 6개 연관 테이블을 설계한다. 실제 구현은 STEP03이다.
+## 데이터 원칙 (STEP03 실제 구현)
+channels, contents, checklists, content_media, content_reminders, channel_metrics의 Room v1을 유지한다. 스키마는 app/schemas에 보존한다.
 FK·인덱스, 콘텐츠+체크리스트 단일 트랜잭션, Room Singleton과 Repository를 적용한다.
 Fragment는 DB에 접근하지 않는다. ViewModel StateFlow와 repeatOnLifecycle을 사용한다.
 ViewBinding은 onDestroyView에서 해제한다. allowMainThreadQueries를 사용하지 않는다.
@@ -52,7 +49,7 @@ Windows Android Studio 빌드 방법을 문서화한다.
 
 ## 기록과 과제
 docs의 개발·프롬프트·오류·테스트·설계·요구사항 추적 기록을 각 단계 갱신한다.
-요구사항 상태는 NOT STARTED / IN PROGRESS / IMPLEMENTED / VERIFIED / BLOCKED.
+요구사항 상태는 NOT STARTED / IN PROGRESS / IMPLEMENTED / VERIFIED / NOT RUN / BLOCKED.
 중간 기획안은 사용자 제공 전 작성하지 않는다. 최종 보고서 소감도 임의 작성하지 않는다.
 프롬프트 원문은 실제 확인한 것만 보존하며 개인정보 포함 원문은 docs/private에 두고
 공개 기록에는 비식별 사본을 사용한다. 실물 제출용 개인정보·ZIP은 Git에 포함하지 않는다.

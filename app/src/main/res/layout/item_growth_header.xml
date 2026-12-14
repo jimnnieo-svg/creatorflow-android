@@ -29,7 +29,8 @@
     <TextView android:id="@+id/chart_title" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/chart_title" />
     <com.jimin.creatorflow.ui.growth.AreaChartView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="@dimen/chart_height" android:importantForAccessibility="yes" />
     <TextView android:id="@+id/chart_empty" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/restore_records" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/restore_records" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/add_metric" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/metric_editor" />
+  <com.google.android.material.button.MaterialButton android:id="@+id/manage_metrics" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/manage_metrics" />
   </LinearLayout>
   <TextView android:id="@+id/recent_metrics_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/recent_metrics_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />
   <TextView android:id="@+id/recent_records" style="@style/TextAppearance.CreatorFlow.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" />

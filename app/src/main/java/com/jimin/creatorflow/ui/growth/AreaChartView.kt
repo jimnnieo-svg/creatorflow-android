@@ -17,6 +17,7 @@ import kotlin.math.max
 
 class AreaChartView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
     private var points: List<ChartPoint> = emptyList()
+    private var segments: List<IntRange> = emptyList()
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.cf_primary)
         style = Paint.Style.STROKE
@@ -37,6 +38,7 @@ class AreaChartView @JvmOverloads constructor(context: Context, attrs: Attribute
 
     fun submit(values: List<ChartPoint>, metricLabel: String) {
         points = values.toList()
+        segments = ChartRules.segments(points)
         contentDescription = if (values.isEmpty()) context.getString(R.string.growth_empty_body) else
             context.getString(R.string.chart_accessibility, metricLabel, values.first().date.toString(),
                 values.last().date.toString(), number.format(values.last().value),
@@ -64,25 +66,26 @@ class AreaChartView @JvmOverloads constructor(context: Context, attrs: Attribute
             return
         }
         val maximum = max(1L, points.maxOf { it.value }).toDouble()
-        fun x(index: Int) = if (points.size == 1) (left + right) / 2 else left + (right - left) * index / (points.size - 1)
+        fun x(index: Int) = left + (right - left) * ChartRules.fraction(points, index)
         fun y(value: Long) = bottom - ((bottom - top) * value / maximum).toFloat()
         for (step in 0..2) {
             val yy = top + (bottom - top) * step / 2
             canvas.drawLine(left, yy, right, yy, grid)
             canvas.drawText(number.format((maximum * (2 - step) / 2).toLong()), 0f, yy + label.textSize / 3, label)
         }
-        linePath.reset()
-        linePath.moveTo(x(0), y(points[0].value))
-        for (index in 1 until points.size) {
-            val mid = (x(index - 1) + x(index)) / 2
-            linePath.cubicTo(mid, y(points[index - 1].value), mid, y(points[index].value), x(index), y(points[index].value))
+        for (segment in segments) {
+            val start = segment.first
+            val end = segment.last
+            linePath.reset(); linePath.moveTo(x(start), y(points[start].value))
+            for (index in start + 1..end) {
+                val mid = (x(index - 1) + x(index)) / 2
+                linePath.cubicTo(mid, y(points[index - 1].value), mid, y(points[index].value), x(index), y(points[index].value))
+            }
+            if (end > start) {
+                areaPath.set(linePath); areaPath.lineTo(x(end), bottom); areaPath.lineTo(x(start), bottom); areaPath.close()
+                canvas.drawPath(areaPath, fill); canvas.drawPath(linePath, line)
+            }
         }
-        areaPath.set(linePath)
-        areaPath.lineTo(x(points.lastIndex), bottom)
-        areaPath.lineTo(x(0), bottom)
-        areaPath.close()
-        canvas.drawPath(areaPath, fill)
-        canvas.drawPath(linePath, line)
         points.forEachIndexed { index, point ->
             canvas.drawCircle(x(index), y(point.value), 3.5f * density, marker)
             canvas.drawCircle(x(index), y(point.value), 1.7f * density, white)
