@@ -7,7 +7,8 @@ docs/PROMPT_HISTORY.md 및 docs/prompts/COMMON_GUIDELINES.md를 먼저 읽는다
 STEP03 전체 핵심 기능 구현·오류 수정·검증·로컬 커밋이 승인됨.
 PR #1의 head faffb9f1fd7b0d69eef48822eda36290b7884274 확인 후 main 병합이 승인됐다.
 최신 main 기반 feature/step03-core에서 Room6테이블·CRUD·미디어·발행 지원·알림·성과를 구현한다.
-STEP03 원격 Push·새 PR·main Merge, STEP04/05/06 착수는 별도 승인 전 금지한다.
+STEP03 feature/step03-core 원격 Push·main 대상 PR #2 생성·별도 Debug APK 배포가 추가 승인됐다.
+STEP03 main Merge 및 STEP04/05/06 착수는 별도 승인 전 금지한다. 기존STEP02/02R APK를 보존한다.
 실기기 UI 검수/ADB 종합 QA는 사용자 결정으로 STEP06에 연기한다. 디자인 최종 승인·실기기 검증 완료로 기록하지 않는다.
 6개 Fragment·4개 탭과 STEP02-R 디자인을 유지한다. OCR/다시 알림/백업 등 STEP05 기능을 구현하지 않는다.
 사용자 데이터·기존 이력·이전 APK를 보존하고 비공개 원문·개인 미디어·키를 공개하지 않는다.

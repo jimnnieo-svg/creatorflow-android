@@ -261,3 +261,10 @@ RoomRepository26/Navigation3/MediaAndroid2/CoreUiWorkflow3 계측34개는 작성
 
 원본 Gradle 실패 로그의 공백도 그대로 보존한다. 소스/문서 whitespace 검사는 원본 증빙 .log만 제외해 통과했다.
 공개 전 최종280개 인덱스 파일에서 민감정보 검출0건. 기존 main에 공개 승인된 프롬프트 사본3개는 변경 없음으로 확인했다. 새 원문·키·개인 미디어는 제외했다.
+
+# STEP03 배포 전 검증
+앱 코드를 변경하거나 APK를 재빌드하지 않고 이미 검증한 기대 SHA 파일을 사용한다.
+apksigner verify를 기존STEP02·02R·03 및 프로젝트 빌드 APK에 다시 실행해 모두 성공했다.
+패키지 com.jimin.creatorflow와 동일 인증서, versionCode1→2를 확인했다.
+새 APK의 SHA 및 전체 바이트가 로컬 빌드와 같다. 증거 evidence/step03-publication/apk-signature-recheck.json.
+실제 스마트폰 업데이트 설치·Android Room/알림/미디어 런타임은 NOT RUN을 유지한다.

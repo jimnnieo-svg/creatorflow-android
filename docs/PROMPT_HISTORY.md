@@ -76,3 +76,9 @@ SHA-256 4b44ce58e2baf3247141014c42732aed0f82a268deec29383dc63da64026ab50.
 실기기 UI/ADB 종합 검수는 사용자 결정으로 STEP06에 연기했고 디자인 최종 승인으로 기록하지 않는다.
 결과/결정/실제 오류/테스트/추가 검수는 STEP03_REPORT, ARCHITECTURE, ERROR_LOG, TEST_REPORT, DEVICE_QA_STEP03에 대응한다.
 앱 소스 로컬 커밋 `b1d067eb135a755fc46ac796d1c4dd63fcd72b08`. STEP04 작업 자체는 시작하지 않았다.
+
+## STEP03 원격 반영/PR/APK 배포 추가 승인
+실제 사용자 원문은 docs/private/STEP03_PUBLICATION_APPROVAL_original.txt와 비공개 외부 백업에 별도 보존한다.
+공개 기록은 prompts/STEP03_PUBLICATION_APPROVAL.md의 명시적인 요약이다.
+feature/step03-core Push·main 대상 PR #2·별도 APK 배포 승인이다. 기존 APK 보존과 공개 roundtrip 검증을 요구했다.
+STEP03 main Merge·STEP04는 계속 금지이며 실제 기기 검증 연기는 유지한다.

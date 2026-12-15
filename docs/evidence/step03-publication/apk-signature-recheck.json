@@ -1,0 +1,30 @@
+{
+  "step02": {
+    "bytes": 8197519,
+    "sha256": "d23cbfef88a14d71082436c47bc304950f7462e3ce4f98f64dee82f57b5b537c",
+    "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+    "signature_valid": true,
+    "package_version": "package: name='com.jimin.creatorflow' versionCode='1' versionName='0.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  },
+  "step02r": {
+    "bytes": 8265410,
+    "sha256": "420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871",
+    "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+    "signature_valid": true,
+    "package_version": "package: name='com.jimin.creatorflow' versionCode='1' versionName='0.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  },
+  "step03": {
+    "bytes": 12129196,
+    "sha256": "2d567e2dbdd022d2815eee91eda4f0542bc95116ee21773820a5326c8dae725e",
+    "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+    "signature_valid": true,
+    "package_version": "package: name='com.jimin.creatorflow' versionCode='2' versionName='0.3.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  },
+  "local_build": {
+    "bytes": 12129196,
+    "sha256": "2d567e2dbdd022d2815eee91eda4f0542bc95116ee21773820a5326c8dae725e",
+    "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+    "signature_valid": true,
+    "package_version": "package: name='com.jimin.creatorflow' versionCode='2' versionName='0.3.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+  }
+}

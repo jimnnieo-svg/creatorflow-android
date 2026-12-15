@@ -113,3 +113,9 @@ G:기존68+신규46 JVM114 PASS, 호스트 DDL10 PASS, Lint0/0, 앱/계측 APK �
 실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
 원문은 비공개 보존했다. 앱 소스 로컬 커밋 `b1d067eb135a755fc46ac796d1c4dd63fcd72b08`.
 이번 단계 원격 Push·새 PR·새 APK 공개 배포·STEP04/05/06 착수는 하지 않았다.
+
+## STEP03 배포 전 확인
+사용자가 feature Push·main 대상 신규 PR #2·STEP03 APK 별도 배포를 승인했다.
+기존 코드/앱 빌드 입력을 변경하지 않았다. 원본114개 XML·Lint0/0·계측34 컴파일 및 host DDL10개 증거를 재확인했다.
+세 단계의 APK 서명/패키지를 다시 검증해 동일 인증서를 확인했고 새 APK와 로컬 빌드의 기대 SHA 및 전체 바이트가 같다.
+기존STEP02/02R 브랜치/파일은 보존한다. 실기기 설치·Android 런타임은 NOT RUN이다.
