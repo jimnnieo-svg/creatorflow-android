@@ -1,6 +1,6 @@
-# STEP03 실제 프로젝트 파일
+# 실제 프로젝트 파일
 
-승인된 배포/재확인 문서를 포함한다. private·SDK·캐시·APK는 제외한다.
+STEP03 코드/증빙과 STEP05 OCR 요구·사전 설계를 포함한다. OCR 구현 완료를 뜻하지 않는다. private·SDK·캐시·APK는 제외한다.
 
 ```text
 .gitignore
@@ -147,6 +147,7 @@ docs/GROWTH_INSIGHTS_DESIGN.md
 docs/MEDIA_IMPLEMENTATION.md
 docs/MEDIA_STORAGE_DESIGN.md
 docs/NAVIGATION_FLOW.md
+docs/OCR_STEP05_PRIORITY.md
 docs/PLAN_COMPARISON.md
 docs/PROJECT_TREE.md
 docs/PROMPT_HISTORY.md
@@ -276,6 +277,7 @@ docs/evidence/step03/security-summary.json
 docs/evidence/step03/testDebugUnitTest.log
 docs/evidence/step03/verification-summary.json
 docs/prompts/COMMON_GUIDELINES.md
+docs/prompts/OCR_STEP05_PRIORITY.md
 docs/prompts/STEP01.md
 docs/prompts/STEP01_GIT_APPROVAL.md
 docs/prompts/STEP02.md
@@ -283,6 +285,7 @@ docs/prompts/STEP02R.md
 docs/prompts/STEP02R_PUBLICATION_QA_APPROVAL.md
 docs/prompts/STEP03.md
 docs/prompts/STEP03_PUBLICATION_APPROVAL.md
+docs/requirements/OCR_STEP05_STATUS.json
 gradle.properties
 gradle/libs.versions.toml
 gradle/wrapper/gradle-wrapper.jar

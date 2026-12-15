@@ -124,7 +124,7 @@ U/R 행은 이전 UI 단계 기록이며 S 행은 현재 실제 기능과 검증
 | X05 | 실제 발행 기록·URL 영속성 | STEP03 실제 기능 | 3 | data/, media/, reminders/, ui/ | 후속 기기·기능 테스트 | STEP03 실제 코드·UI 연결 완료, JVM/정적 검증과 Android 실행 NOT RUN 구분 | STEP03_REPORT.md, TEST_REPORT.md | IMPLEMENTED |
 | X06 | 실제 예약·알림·냉시작 상세 | STEP03 실제 기능 | 3 | data/, media/, reminders/, ui/ | 후속 기기·기능 테스트 | STEP03 실제 코드·UI 연결 완료, JVM/정적 검증과 Android 실행 NOT RUN 구분 | STEP03_REPORT.md, TEST_REPORT.md | IMPLEMENTED |
 | X07 | 날짜별 수동 성과 기록 | STEP03 실제 기능 | 3 | data/, media/, reminders/, ui/ | 후속 기기·기능 테스트 | STEP03 실제 코드·UI 연결 완료, JVM/정적 검증과 Android 실행 NOT RUN 구분 | STEP03_REPORT.md, TEST_REPORT.md | IMPLEMENTED |
-| X08 | OCR 후보확인·사용자 승인 저장 | 후속 실제 기능 | 5 | 기술 설계 문서 | 후속 기기·기능 테스트 | 현재 실제 기능 미구현 | 설계 문서 | NOT STARTED |
+| X08 | STEP05 P0 통계 캡처 OCR·카드 확인·실제 저장 | 사용자 우선순위 변경 | 5 | OCR_STEP05_PRIORITY.md (설계) | 후속 기기·기능 테스트 | 요구/사전 설계 반영, 실제 OCR 미구현·엔진 NOT RUN | OCR_STEP05_PRIORITY.md | NOT STARTED |
 | X09 | 다시 알림·알림 썸네일 | 후속 실제 기능 | 5 | 기술 설계 문서 | 후속 기기·기능 테스트 | 현재 실제 기능 미구현 | 설계 문서 | NOT STARTED |
 | X10 | 템플릿·해시태그 프리셋 | 후속 실제 기능 | 5 | 기술 설계 문서 | 후속 기기·기능 테스트 | 현재 실제 기능 미구현 | 설계 문서 | NOT STARTED |
 | X11 | 백업·복원 | 후속 실제 기능 | 5 | 기술 설계 문서 | 후속 기기·기능 테스트 | 현재 실제 기능 미구현 | 설계 문서 | NOT STARTED |
@@ -171,3 +171,20 @@ U/R 행은 이전 UI 단계 기록이며 S 행은 현재 실제 기능과 검증
 | S28 | 빌드/Lint·APK 서명/권한 | STEP03 | 3 | evidence/step03 | 코드·JVM·KSP·Lint·빌드/계측 구분 | 네 태스크 PASS, Lint0/0·동일 인증서·해시 | STEP03_REPORT, evidence/step03 | VERIFIED |
 | S29 | 실제 원문/오류/개발 기록 | STEP03 | 3 | docs/, 비공개 원문 | 코드·JVM·KSP·Lint·빌드/계측 구분 | 요약/원문 구분·실패/성공 증거 보존 | STEP03_REPORT, evidence/step03 | IMPLEMENTED |
 | S30 | STEP03 원격 Push/새 PR | STEP03 | 3 | AGENTS/Git | 코드·JVM·KSP·Lint·빌드/계측 구분 | 추가 승인 후 feature Push 및 PR #2 생성 완료, main Merge 없음 | STEP03_PUBLICATION_REPORT.md | VERIFIED |
+
+## STEP05 P0 OCR 신규 요구 — 현재는 미구현
+
+| ID | 요구사항 | 대응 기능/문서 | 단계 | 관련 소스 | 검증 방법 | 실제 검증 결과 | 증빙 | 상태 |
+|---|---|---|---|---|---|---|---|---|
+| O01 | ML Kit v2 한국어/영어 온디바이스 실제 OCR | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O02 | YouTube/Instagram/Blog 플랫폼·채널·요구11지표 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O03 | 갤러리·복수·공유 진입·이미지 회전/크롭/재시도 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O04 | 축약/소수/퍼센트/시간·단위·추정/불확실 표시 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O05 | 누적/시점/7·28·30일 기간·날짜 무추정 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O06 | 통계 카드·불확실 필드만 확인·수동 보조 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O07 | 원본 hash·측정 key·기존 값 변경 확인·트랜잭션 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O08 | 실제 OCR/MANUAL 출처·정정 구분·선택 이미지 보호 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O09 | 기존6테이블 보존·확장 Entity/schema·명시적 Migration | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O10 | 홈/차트 기준·단위·기간 시리즈 분리 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O11 | 파서 JVM과 실제 엔진 정확도 증거 분리 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
+| O12 | 실제 한국어/영어 통계 캡처 엔진·migration 실행 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT RUN |

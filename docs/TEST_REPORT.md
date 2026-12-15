@@ -286,3 +286,11 @@ STEP03 공개 다운로드 roundtrip PASS: 기대 SHA-256과 전체 바이트가
 Android/실기기 실행은 NOT RUN이며 STEP06 로컬 Codex에서 검증한다.
 
 재확인 Push 전288개 공개 인덱스 파일에서 민감정보 검출0건. 새 원문/local.properties/캐시/서명 키는 제외했다.
+
+# OCR STEP05 우선순위 변경의 검증 상태
+이번 변경은 문서만이며 Kotlin/XML/의존성/Room v1/기존 서명 APK는 변경하지 않았다.
+파서 구현/테스트 NOT STARTED, 실제 ML Kit 엔진/한국어·영어 통계 캡처 정확도 NOT RUN,
+v1→확장 스키마 migration 구현/실행 NOT STARTED/NOT RUN이다.
+실제 통계 캡처 세트가 없고 기존 UI 시안은 엔진 자료가 아니다.
+기존114/DDL10/Lint0/0/계측34 컴파일은 과거 STEP03 증거이며 OCR 성공 증거가 아니다.
+문서/로컬 상태·비공개 원문 제외·앱 빌드 입력 불변만 확인한다. Gradle/Android 테스트는 재실행하지 않는다.
