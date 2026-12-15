@@ -1,0 +1,14 @@
+{
+  "indexed_files_scanned": 286,
+  "sensitive_findings": [],
+  "reviewed_reserved_domain_fixture": 1,
+  "ignore_checks": 6,
+  "protected_private_originals_not_indexed": true,
+  "wrapper_jar_verified": true,
+  "previously_approved_unchanged_public_prompt_copies": 3,
+  "generic_api_key_and_bearer_patterns_checked": true,
+  "tracked_personal_media_and_keystore_files": 0,
+  "unexpected_apk_private_assets_or_media": 0,
+  "latest_private_approval_ignored": true,
+  "app_build_inputs_unchanged": true
+}

@@ -77,5 +77,13 @@ XML/ViewBinding·MVVM/Repository·Coroutines/Flow를 유지했다. 재생은 Med
 [Room](docs/ROOM_IMPLEMENTATION.md), [미디어](docs/MEDIA_IMPLEMENTATION.md),
 [알림](docs/REMINDER_IMPLEMENTATION.md), [테스트](docs/TEST_REPORT.md)를 참고한다.
 
-PR #1 병합 커밋은 `10adb36d1891211d7b9e9791074edf046b9c979c`. 현재 feature/step03-core는 로컬 작업이며 Push/신규 PR은 별도 승인 대상이다.
+PR #1 병합 커밋은 `10adb36d1891211d7b9e9791074edf046b9c979c`. feature/step03-core Push와 [PR #2](https://github.com/jimnnieo-svg/creatorflow-android/pull/2) 생성은 추가 승인 후 완료했다. main Merge는 별도 승인 대상이다.
 원문 프롬프트와 개인정보 자료는 docs/private 및 별도 비공개 백업에서 보존한다.
+
+## STEP03 공개 다운로드
+
+[스마트폰용 STEP03 Debug APK](https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/886b488be7edf2ca85766884064c157a7ce91888/CreatorFlow-step03-debug.apk)
+
+공개 다운로드본과 로컬 빌드의 SHA 및 전체 바이트 일치를 확인했다.
+기존STEP02/02R APK를 보존하며 상세 증거는 [배포 보고](docs/STEP03_PUBLICATION_REPORT.md)에 있다.
+실제 설치/Android 실행은 NOT RUN이며 STEP06 검수 대상이다.

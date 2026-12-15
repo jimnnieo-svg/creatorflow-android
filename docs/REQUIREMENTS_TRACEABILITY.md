@@ -17,7 +17,7 @@ U/R 행은 이전 UI 단계 기록이며 S 행은 현재 실제 기능과 검증
 | A06 | Room SQLite 실제 사용 | 로컬 영속성 | 3 | data/, ui/, media/, reminders/ | 기기 DB 테스트·재시작 | 실제 Room6테이블/DAO/KSP schema·앱 연결, Android Room 실행 NOT RUN | STEP03_REPORT.md, TEST_REPORT.md | IMPLEMENTED |
 | A07 | Entity·DAO·AppDatabase | 3개 데이터 테이블 | 3 | data/, ui/, media/, reminders/ | Room schema·CRUD 테스트 | 6 Entity/DAO/AppDatabase 구현·KSP 생성, Android 실행 NOT RUN | STEP03_REPORT.md, TEST_REPORT.md | IMPLEMENTED |
 | A08 | 테이블·컬럼·타입·PK·FK 명시 | DB 설계 문서 | 1 | docs/DATABASE_DESIGN.md | 설계 검토 | 6테이블 export JSON의 타입/PK/FK/default 확인, 호스트 SQLite DDL10 PASS | STEP03_REPORT.md, TEST_REPORT.md | VERIFIED |
-| A09 | Git/GitHub 버전 관리 | 기존 저장소 | 1~6 | AGENTS.md | 승인 후 실제 commit·remote refs 확인 | PR #1 지정 head 병합·main 동기화, feature/step03-core 로컬 커밋, 새 Push 미실행 | STEP03_REPORT.md, TEST_REPORT.md | IN PROGRESS |
+| A09 | Git/GitHub 버전 관리 | 기존 저장소 | 1~6 | AGENTS.md | 승인 후 실제 commit·remote refs 확인 | PR #1 지정 head 병합·main 동기화, feature/step03-core 원격 Push·PR #2 생성, main Merge 미실행 | STEP03_REPORT.md, TEST_REPORT.md | IN PROGRESS |
 | A10 | 중간 기획안과 결과 연계 | 비교 문서 | 6 | docs/PLAN_COMPARISON.md | 실제 기획안 대응 | 기획안 미제공 | — | BLOCKED |
 | A11 | 설치와 실행 방법 | README | 1~6 | README.md | Windows·기기 실행 | 기반 작성, 이후 단계·검증 필요 | 관련 문서 | IN PROGRESS |
 | A12 | 실제 AI 프롬프트 기록 | 6단계 프롬프트 | 1~6 | docs/prompts/ | 실제 원문과 대조 | 공통/1/2/2R/3 실제 요청 보존, 개인정보/새STEP03 원문 비공개, 후속 프롬프트 미수신 | STEP03_REPORT.md, TEST_REPORT.md | IN PROGRESS |
@@ -66,10 +66,10 @@ U/R 행은 이전 UI 단계 기록이며 S 행은 현재 실제 기능과 검증
 | P25 | 4개 Gradle 검사·실제 테스트 수 | 테스트 증거 | 1~6 | docs/evidence/step02/ | 명령 종료·XML 결과 | STEP03 네 태스크 PASS, JVM114 PASS·호스트 DDL10 PASS 별도·계측34 컴파일/실행0 | STEP03_REPORT.md, TEST_REPORT.md | VERIFIED |
 | P26 | 기기 테스트의 실제 실행 구분 | 실행 증거 | 1~6 | NavigationSmokeTest.kt | connectedDebugAndroidTest | 사용자가 실기기 UI/ADB 종합 QA를 STEP06에 연기, Android 계측0개 | STEP03_REPORT.md, TEST_REPORT.md | NOT RUN |
 | P27 | Git ignore·개인정보/비밀 보호 | 공개 저장소 보호 | 1~6 | .gitignore, docs/private | ignore·원문 비식별 검토 | ignore 및 개인정보 원문 제외·공개 사본 비식별 확인 | TEST_REPORT.md | VERIFIED |
-| P28 | main·원격 반영·Push·PR 승인 | Git 보호 | 1~6 | AGENTS.md | 사용자 승인·Git 상태 | PR #1 지정 head Merge 승인/완료, STEP03 원격 Push/PR/Merge는 별도 승인 대기 | STEP03_REPORT.md, TEST_REPORT.md | IN PROGRESS |
+| P28 | main·원격 반영·Push·PR 승인 | Git 보호 | 1~6 | AGENTS.md | 사용자 승인·Git 상태 | PR #1 지정 head Merge 승인/완료, STEP03 Push/PR 추가 승인 후 완료, main Merge는 승인 대기 | STEP03_REPORT.md, TEST_REPORT.md | IN PROGRESS |
 | P29 | 진실한 6단계 기록·12항목 보고 | 개발 기록 | 1~6 | docs/ | 실제 작업·증거 대조 | 기반 작성, 이후 단계·검증 필요 | 관련 문서 | IN PROGRESS |
 | P30 | 최종 ZIP·5개 제출 항목 | 제출 패키징 | 6 | docs/FINAL_REPORT.md | PDF·MP4·소스·ZIP 검사 | 미실행 | — | NOT STARTED |
-| P31 | 2단계·3단계 임의 진행 금지 | 범위 관리 | 1~6 | AGENTS.md | 승인 범위와 실제 diff | 사용자 STEP03 승인에 따라 구현·로컬 커밋, STEP03 Push/PR 및 STEP04~06 미실행 | STEP03_REPORT.md, TEST_REPORT.md | VERIFIED |
+| P31 | 2단계·3단계 임의 진행 금지 | 범위 관리 | 1~6 | AGENTS.md | 승인 범위와 실제 diff | 사용자 추가 승인으로 STEP03 Push/PR 완료, STEP03 Merge 및 STEP04~06 미실행 | STEP03_REPORT.md, TEST_REPORT.md | VERIFIED |
 | U01 | 홈 통합 현황·일정·진행 목록 | 2단계 UI | 2 | HomeFragment, item_home_header | 컴파일·필터/진행률 단위 | 구현·컴파일 및 명시한 정적/단위 범위 확인, 실제 화면 실행 NOT RUN | TEST_REPORT.md, evidence/step02/ | IMPLEMENTED |
 | U02 | 보관함 검색·채널/상태 필터·입력 삭제 | 2단계 UI | 2 | ContentListFragment, item_library_header | 필터 규칙 단위 | 구현·컴파일 및 명시한 정적/단위 범위 확인, 실제 화면 실행 NOT RUN | TEST_REPORT.md, evidence/step02/ | IMPLEMENTED |
 | U03 | ListAdapter·DiffUtil·안정 ID·체크 상태 | 2단계 UI | 2 | ui/adapter/ | 컴파일·미리보기 ID/체크 단위 | 구현·컴파일 및 명시한 정적/단위 범위 확인, 실제 화면 실행 NOT RUN | TEST_REPORT.md, evidence/step02/ | IMPLEMENTED |
@@ -170,4 +170,4 @@ U/R 행은 이전 UI 단계 기록이며 S 행은 현재 실제 기능과 검증
 | S27 | Android 전체 실기기·Room 실행 | STEP03 | 3 | DEVICE_QA_STEP03 | 코드·JVM·KSP·Lint·빌드/계측 구분 | 사용자 결정 STEP06 연기, 디자인 최종 승인 아님 | STEP03_REPORT, evidence/step03 | NOT RUN |
 | S28 | 빌드/Lint·APK 서명/권한 | STEP03 | 3 | evidence/step03 | 코드·JVM·KSP·Lint·빌드/계측 구분 | 네 태스크 PASS, Lint0/0·동일 인증서·해시 | STEP03_REPORT, evidence/step03 | VERIFIED |
 | S29 | 실제 원문/오류/개발 기록 | STEP03 | 3 | docs/, 비공개 원문 | 코드·JVM·KSP·Lint·빌드/계측 구분 | 요약/원문 구분·실패/성공 증거 보존 | STEP03_REPORT, evidence/step03 | IMPLEMENTED |
-| S30 | STEP03 원격 Push/새 PR | STEP03 | 3 | AGENTS/Git | 코드·JVM·KSP·Lint·빌드/계측 구분 | 완료 보고 후 별도 승인 대기 | STEP03_REPORT, evidence/step03 | NOT STARTED |
+| S30 | STEP03 원격 Push/새 PR | STEP03 | 3 | AGENTS/Git | 코드·JVM·KSP·Lint·빌드/계측 구분 | 추가 승인 후 feature Push 및 PR #2 생성 완료, main Merge 없음 | STEP03_PUBLICATION_REPORT.md | VERIFIED |

@@ -1,6 +1,6 @@
 # STEP03 실제 프로젝트 파일
 
-Git 추적/추가 대상 기준. private·SDK·캐시·APK는 제외한다.
+승인된 원격 배포 문서를 포함한 추적 파일 기준. private·SDK·캐시·APK는 제외한다.
 
 ```text
 .gitignore
@@ -161,6 +161,7 @@ docs/STEP01_REPORT.md
 docs/STEP02R_PUBLICATION_REPORT.md
 docs/STEP02_REDESIGN_REPORT.md
 docs/STEP02_REPORT.md
+docs/STEP03_PUBLICATION_REPORT.md
 docs/STEP03_REPORT.md
 docs/TEST_REPORT.md
 docs/branding/creatorflow-icon.svg
@@ -232,6 +233,10 @@ docs/evidence/step02r/lintDebug-review-failed.log
 docs/evidence/step02r/lintDebug.log
 docs/evidence/step02r/signature-comparison.json
 docs/evidence/step02r/testDebugUnitTest.log
+docs/evidence/step03-publication/apk-signature-recheck.json
+docs/evidence/step03-publication/pr2-created.json
+docs/evidence/step03-publication/public-download-verification.json
+docs/evidence/step03-publication/security-summary.json
 docs/evidence/step03/TEST-com.jimin.creatorflow.CoreRulesTest.xml
 docs/evidence/step03/TEST-com.jimin.creatorflow.DesignContrastTest.xml
 docs/evidence/step03/TEST-com.jimin.creatorflow.GrowthActualDataTest.xml
@@ -275,6 +280,7 @@ docs/prompts/STEP02.md
 docs/prompts/STEP02R.md
 docs/prompts/STEP02R_PUBLICATION_QA_APPROVAL.md
 docs/prompts/STEP03.md
+docs/prompts/STEP03_PUBLICATION_APPROVAL.md
 gradle.properties
 gradle/libs.versions.toml
 gradle/wrapper/gradle-wrapper.jar

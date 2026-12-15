@@ -119,3 +119,9 @@ G:기존68+신규46 JVM114 PASS, 호스트 DDL10 PASS, Lint0/0, 앱/계측 APK �
 기존 코드/앱 빌드 입력을 변경하지 않았다. 원본114개 XML·Lint0/0·계측34 컴파일 및 host DDL10개 증거를 재확인했다.
 세 단계의 APK 서명/패키지를 다시 검증해 동일 인증서를 확인했고 새 APK와 로컬 빌드의 기대 SHA 및 전체 바이트가 같다.
 기존STEP02/02R 브랜치/파일은 보존한다. 실기기 설치·Android 런타임은 NOT RUN이다.
+
+### STEP03 실제 원격 배포 결과
+feature/step03-core 원격 Push 성공, main 대상 PR #2 생성 성공(https://github.com/jimnnieo-svg/creatorflow-android/pull/2).
+별도 artifacts/step03-core에 APK/해시/README만 게시했다. 공개 다운로드본의 SHA/전체 바이트와 서명이 로컬과 같다.
+기존STEP02/02R 공개 파일도 재다운로드해 원래 해시/서명 및 refs 불변을 확인했다.
+전체 내용/제약/실제 증거를 PR과 STEP03_PUBLICATION_REPORT.md에 보존한다. main Merge/STEP04는 미실행이다.

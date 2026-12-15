@@ -268,3 +268,11 @@ apksigner verify를 기존STEP02·02R·03 및 프로젝트 빌드 APK에 다시 
 패키지 com.jimin.creatorflow와 동일 인증서, versionCode1→2를 확인했다.
 새 APK의 SHA 및 전체 바이트가 로컬 빌드와 같다. 증거 evidence/step03-publication/apk-signature-recheck.json.
 실제 스마트폰 업데이트 설치·Android Room/알림/미디어 런타임은 NOT RUN을 유지한다.
+
+STEP03 공개 다운로드 roundtrip PASS: 기대 SHA-256과 전체 바이트가 로컬 빌드와 같다.
+공개 APK 및 기존 두 APK의 apksigner 검증 PASS, 동일 패키지/인증서/기존 hash 유지 확인.
+증거 evidence/step03-publication/public-download-verification.json. 실제 설치/Android 런타임은 NOT RUN.
+
+배포 직전 공개 인덱스286개 재검사: 개인정보/API 키/인증/비공개 원문/개인 미디어/키스토어 검출0건.
+새 원문은 비공개이며 기존 main과 동일한 공개 승인 사본3개만 별도 확인했다.
+이번 문서 변경 후 앱/빌드 입력은 원본 검증 소스 b1d067e와 동일하다.

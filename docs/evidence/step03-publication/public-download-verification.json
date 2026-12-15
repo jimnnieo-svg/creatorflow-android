@@ -1,0 +1,34 @@
+{
+  "artifact_branch": "artifacts/step03-core",
+  "artifact_commit": "886b488be7edf2ca85766884064c157a7ce91888",
+  "download_url": "https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/886b488be7edf2ca85766884064c157a7ce91888/CreatorFlow-step03-debug.apk",
+  "source_commit": "b1d067eb135a755fc46ac796d1c4dd63fcd72b08",
+  "feature_head_at_initial_push": "7cccc3c43ed0df0bd0d3dd91c662279a527e8f9b",
+  "bytes": 12129196,
+  "sha256": "2d567e2dbdd022d2815eee91eda4f0542bc95116ee21773820a5326c8dae725e",
+  "public_download_verified_at_kst": "2026-12-15T09:05:59+09:00",
+  "public_downloads": {
+    "step02": {
+      "sha256": "d23cbfef88a14d71082436c47bc304950f7462e3ce4f98f64dee82f57b5b537c",
+      "bytes": 8197519,
+      "signature_valid": true,
+      "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d"
+    },
+    "step02r": {
+      "sha256": "420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871",
+      "bytes": 8265410,
+      "signature_valid": true,
+      "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d"
+    },
+    "step03": {
+      "sha256": "2d567e2dbdd022d2815eee91eda4f0542bc95116ee21773820a5326c8dae725e",
+      "bytes": 12129196,
+      "signature_valid": true,
+      "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d"
+    }
+  },
+  "new_public_matches_local_sha256": true,
+  "new_public_matches_local_full_bytes": true,
+  "old_artifact_refs_unchanged": true,
+  "main_unchanged": true
+}
