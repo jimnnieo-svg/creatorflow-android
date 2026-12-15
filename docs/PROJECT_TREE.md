@@ -1,6 +1,6 @@
 # STEP03 실제 프로젝트 파일
 
-승인된 원격 배포 문서를 포함한 추적 파일 기준. private·SDK·캐시·APK는 제외한다.
+승인된 배포/재확인 문서를 포함한다. private·SDK·캐시·APK는 제외한다.
 
 ```text
 .gitignore
@@ -234,8 +234,10 @@ docs/evidence/step02r/lintDebug.log
 docs/evidence/step02r/signature-comparison.json
 docs/evidence/step02r/testDebugUnitTest.log
 docs/evidence/step03-publication/apk-signature-recheck.json
+docs/evidence/step03-publication/download-reconfirmation.json
 docs/evidence/step03-publication/pr2-created.json
 docs/evidence/step03-publication/public-download-verification.json
+docs/evidence/step03-publication/security-reconfirmation.json
 docs/evidence/step03-publication/security-summary.json
 docs/evidence/step03/TEST-com.jimin.creatorflow.CoreRulesTest.xml
 docs/evidence/step03/TEST-com.jimin.creatorflow.DesignContrastTest.xml

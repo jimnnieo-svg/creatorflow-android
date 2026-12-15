@@ -82,3 +82,10 @@ SHA-256 4b44ce58e2baf3247141014c42732aed0f82a268deec29383dc63da64026ab50.
 공개 기록은 prompts/STEP03_PUBLICATION_APPROVAL.md의 명시적인 요약이다.
 feature/step03-core Push·main 대상 PR #2·별도 APK 배포 승인이다. 기존 APK 보존과 공개 roundtrip 검증을 요구했다.
 STEP03 main Merge·STEP04는 계속 금지이며 실제 기기 검증 연기는 유지한다.
+
+## STEP03 배포/실기기 QA 정책 재확인
+실제 새 사용자 원문은 비공개 docs/private/STEP03_PUBLICATION_RECONFIRMATION_original.txt와 별도 비공개 백업에 보존했다.
+기존 완료된 Push/PR #2/APK 배포를 재확인하고 STEP06은 로컬 Codex의 ADB 종합 QA·디버깅으로 명시했다.
+원문 전사본 SHA-256 31d08621c5e44aadfd6579a420ac44e71d06aa7820eabd47e9341760535d3107
+이전 환경의 비추적 비공개 원문은 현재 체크아웃에 없으며 Git으로 복원됐다고 주장하지 않는다.
+기존 공개 기록은 유지하고 새 원문을 공개하지 않는다.

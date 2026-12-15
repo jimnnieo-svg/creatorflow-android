@@ -43,3 +43,7 @@ STEP06에서 본인 PC의 Android Studio/Platform-Tools와 Samsung 드라이버�
 - INTERNET·ACCESS_NETWORK_STATE·전체 갤러리/파일 접근 권한 없음
 - 동일 서명·동일 패키지·versionCode1→2로 업데이트 조건 충족, 실제 업데이트 설치 NOT RUN
 - STEP03 원격 APK 배포는 하지 않았다. 기존STEP02/02R 공개 APK는 보존한다.
+
+## 사용자 재확인 정책
+개발은 클라우드에서 계속한다. 실제 ADB 기반 종합 QA 및 디버깅은 STEP06에서 로컬 Codex를 활용해 수행한다.
+현재 Android 런타임/실기기 검증은 NOT RUN이다. STEP03 main Merge 및 STEP04 착수는 별도 승인 대상이다.

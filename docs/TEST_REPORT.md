@@ -276,3 +276,13 @@ STEP03 공개 다운로드 roundtrip PASS: 기대 SHA-256과 전체 바이트가
 배포 직전 공개 인덱스286개 재검사: 개인정보/API 키/인증/비공개 원문/개인 미디어/키스토어 검출0건.
 새 원문은 비공개이며 기존 main과 동일한 공개 승인 사본3개만 별도 확인했다.
 이번 문서 변경 후 앱/빌드 입력은 원본 검증 소스 b1d067e와 동일하다.
+
+## 새 클라우드 작업 폴더에서 APK 재확인
+이전 로컬 app/build 산출물이 없어 원격 artifact Git blob의 원본 서명 APK를 로컬에 복원했다.
+공개 HTTP 다운로드본과 복원 파일의 전체 바이트/SHA 및 apksigner 검증/인증서/패키지/버전/용량이 일치했다.
+이번 비교는 새 빌드 검증이 아니다. 기존 환경의 직접 빌드 비교 증거와 분리한다.
+새 증거 evidence/step03-publication/download-reconfirmation.json, 기존 직접 비교는 public-download-verification.json.
+단위114/DDL10/Lint0/0/계측34 컴파일은 기존 실제 로그를 보존하며 재실행하지 않았다.
+Android/실기기 실행은 NOT RUN이며 STEP06 로컬 Codex에서 검증한다.
+
+재확인 Push 전288개 공개 인덱스 파일에서 민감정보 검출0건. 새 원문/local.properties/캐시/서명 키는 제외했다.

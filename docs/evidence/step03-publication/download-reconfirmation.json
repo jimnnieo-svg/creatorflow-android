@@ -1,0 +1,31 @@
+{
+  "recorded_at_kst": "2026-12-15T12:35:06+09:00",
+  "sha256": "2d567e2dbdd022d2815eee91eda4f0542bc95116ee21773820a5326c8dae725e",
+  "bytes": 12129196,
+  "versionName": "0.3.0",
+  "versionCode": 2,
+  "package": "com.jimin.creatorflow",
+  "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+  "signatures_valid": true,
+  "full_bytes_match": true,
+  "local_file_provenance": "Restored original signed APK via Git artifact blob 886b488be7edf2ca85766884064c157a7ce91888; not rebuilt in this environment",
+  "previous_direct_build_comparison_evidence": "docs/evidence/step03-publication/public-download-verification.json",
+  "android_runtime": "NOT RUN; STEP06 with local Codex",
+  "verification_tools": "Official Google Android Build Tools35 apksigner/aapt; java runtime",
+  "preserved_previous_apks": {
+    "step02": {
+      "sha256": "d23cbfef88a14d71082436c47bc304950f7462e3ce4f98f64dee82f57b5b537c",
+      "bytes": 8197519,
+      "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+      "signature_valid": true
+    },
+    "step02r": {
+      "sha256": "420a9a3e9c6ecec78b0dd7ae4851c29b207a9cc4e7a61c0c43ac02b6c3bad871",
+      "bytes": 8265410,
+      "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+      "signature_valid": true
+    }
+  },
+  "known_previous_signing_keystore_paths_present": false,
+  "new_build_performed": false
+}

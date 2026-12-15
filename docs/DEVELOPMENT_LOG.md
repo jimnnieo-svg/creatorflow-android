@@ -125,3 +125,12 @@ feature/step03-core 원격 Push 성공, main 대상 PR #2 생성 성공(https://
 별도 artifacts/step03-core에 APK/해시/README만 게시했다. 공개 다운로드본의 SHA/전체 바이트와 서명이 로컬과 같다.
 기존STEP02/02R 공개 파일도 재다운로드해 원래 해시/서명 및 refs 불변을 확인했다.
 전체 내용/제약/실제 증거를 PR과 STEP03_PUBLICATION_REPORT.md에 보존한다. main Merge/STEP04는 미실행이다.
+
+## STEP03 배포 재확인 및 로컬 Codex QA 정책
+사용자가 동일 STEP03 배포 요청과 STEP06 로컬 Codex QA 정책을 재확인했다.
+이미 OPEN인 main 대상 PR #2와 원격 feature를 확인했고 기존 PR을 갱신한다.
+이번 클라우드 작업 폴더는 main 상태로 다시 열렸으며 이전 비추적 도구/빌드/비공개 자료가 남아 있지 않았다.
+원격 feature와 artifact Git blob의 원본 서명 APK를 복원했다. 앱을 새로 빌드하지 않았다.
+새 공개 다운로드본은 복원한 원본과 전체 바이트/SHA/유효 인증서/패키지/버전/용량이 일치했다.
+이전 환경에서 원본 로컬 빌드와 직접 비교한 증빙은 그대로 보존하며 이번 복원 비교와 구분한다.
+현재 클라우드에서 실기기 테스트나 STEP04 작업을 시작하지 않았다.

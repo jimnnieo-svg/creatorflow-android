@@ -87,3 +87,5 @@ PR #1 병합 커밋은 `10adb36d1891211d7b9e9791074edf046b9c979c`. feature/step0
 공개 다운로드본과 로컬 빌드의 SHA 및 전체 바이트 일치를 확인했다.
 기존STEP02/02R APK를 보존하며 상세 증거는 [배포 보고](docs/STEP03_PUBLICATION_REPORT.md)에 있다.
 실제 설치/Android 실행은 NOT RUN이며 STEP06 검수 대상이다.
+
+사용자 재확인에 따라 개발은 클라우드에서 계속하고, 실제 ADB 종합 QA·디버깅은 STEP06에서 로컬 Codex를 활용한다. 실행하지 않은 검증은 NOT RUN이다.
