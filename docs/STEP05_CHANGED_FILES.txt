@@ -106,6 +106,7 @@ docs/evidence/step05/junit/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
 docs/evidence/step05/junit/TEST-com.jimin.creatorflow.Step04RegressionTest.xml
 docs/evidence/step05/lint-results-debug.txt
 docs/evidence/step05/lint-results-debug.xml
+docs/evidence/step05/lint-third-failed.txt
 docs/evidence/step05/remote-final-refs.log
 docs/evidence/step05/reviewed-final-validation.log
 docs/evidence/step05/second-validation.log
