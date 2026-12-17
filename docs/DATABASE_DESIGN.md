@@ -170,3 +170,11 @@ STEP03의 기본 정책은 샘플 channel_metrics를 영속 저장하지 않는 
 현재 예시 성과는 메모리에만 존재하므로 실제 성과 삭제 문제가 없다.
 메인 스레드 쿼리와 무분별한 destructive migration은 금지한다.
 현재 실제 앱 DB가 없으므로 최초6테이블 schema를 계획하며 기존 DB가 발견되면 명시적 migration부터 조사한다.
+
+## STEP05 현재 스키마 v2
+
+이전 v1 설계/실제 schema1.json은 이력으로 보존한다. 현재 구현은 기존6+OCR보조2의8테이블이다.
+channel_metrics의 기존 필드를 보존하고 kind/unit/기간/measurementKey/추정·원문/collectionRef를 추가했다.
+ocr_imports(hash UNIQUE/channel FK RESTRICT), ocr_import_metrics(import/metric FK CASCADE/복합 UNIQUE)를 추가.
+상세 Entity·DDL·인덱스·실제1→2 SQL/검증 경계는 ROOM_MIGRATION_STEP05.md와 app/schemas/2.json.
+호스트 migration10개 PASS, 실제 Android MigrationTestHelper 실행 NOT RUN.

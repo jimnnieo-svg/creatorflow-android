@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.GrowthActualDataTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:53:14" hostname="d93f3c330d52" time="0.005">
+  <properties/>
+  <testcase name="datePositionsReflectActualSpacing" classname="com.jimin.creatorflow.GrowthActualDataTest" time="0.001"/>
+  <testcase name="actualRecordsAreChronologicallySorted" classname="com.jimin.creatorflow.GrowthActualDataTest" time="0.002"/>
+  <testcase name="thirtyDayFilterExcludesOlderAndFutureRecords" classname="com.jimin.creatorflow.GrowthActualDataTest" time="0.0"/>
+  <testcase name="missingDaysBreakBothLineAndAreaSegments" classname="com.jimin.creatorflow.GrowthActualDataTest" time="0.0"/>
+  <testcase name="oneActualRecordHasNoInventedComparison" classname="com.jimin.creatorflow.GrowthActualDataTest" time="0.0"/>
+  <testcase name="maximumSupportedValueDoesNotOverflowAcrossChannels" classname="com.jimin.creatorflow.GrowthActualDataTest" time="0.001"/>
+  <testcase name="emptyAndSinglePointAreExplicit" classname="com.jimin.creatorflow.GrowthActualDataTest" time="0.0"/>
+  <testcase name="negativeChangeIsShownAsDecline" classname="com.jimin.creatorflow.GrowthActualDataTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+Host SQLite 3.53.1; exported Room DDL only, Android NOT RUN
+test_cascade_and_channel_restrict (__main__.ExportedSchemaTest.test_cascade_and_channel_restrict) ... ok
+test_foreign_key (__main__.ExportedSchemaTest.test_foreign_key) ... ok
+test_nullability_defaults_and_description (__main__.ExportedSchemaTest.test_nullability_defaults_and_description) ... ok
+test_six_real_tables (__main__.ExportedSchemaTest.test_six_real_tables) ... ok
+test_transaction_rollback (__main__.ExportedSchemaTest.test_transaction_rollback) ... ok
+test_unique_channel (__main__.ExportedSchemaTest.test_unique_channel) ... ok
+test_unique_checklist_order (__main__.ExportedSchemaTest.test_unique_checklist_order) ... ok
+test_unique_media_path_and_order (__main__.ExportedSchemaTest.test_unique_media_path_and_order) ... ok
+test_unique_metric (__main__.ExportedSchemaTest.test_unique_metric) ... ok
+test_unique_reminder_offset (__main__.ExportedSchemaTest.test_unique_reminder_offset) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.008s
+
+OK

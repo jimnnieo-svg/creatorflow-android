@@ -1,0 +1,9 @@
+{
+  "public_worktree_files_scanned": 451,
+  "sensitive_findings": [],
+  "reviewed_reserved_domain_test_fixture": 1,
+  "ignore_checks": 6,
+  "current_private_original_excluded": true,
+  "wrapper_jar_verified": true,
+  "historical_evidence_preserved": true
+}

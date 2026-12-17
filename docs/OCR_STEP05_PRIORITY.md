@@ -1,3 +1,6 @@
+> STEP05 현재 상태: 실제 구현/클라우드 검증은 [STEP05_REPORT.md](STEP05_REPORT.md)를 따른다.
+> 아래 본문은 STEP04까지 작성한 사전 요구·설계 원문 이력이다. 당시 NOT STARTED 표기를 현재 상태로 사용하지 않는다.
+
 # STEP05 최우선 — 통계 캡처 기반 성과 자동 등록
 
 상태: **요구사항/사전 설계 기록**. 실제 OCR 구현 NOT STARTED, 엔진 실행/정확도 NOT RUN,

@@ -1,0 +1,18 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=CreatorFlow Review, O=CreatorFlow, C=KR
+Signer #1 certificate SHA-256 digest: 0b3104b7ad80fda56fc22c993d68e43cb98a8c6c534a986246249a9a38fca1be
+Signer #1 certificate SHA-1 digest: 5a5a4ca228066e4af9b701f029aac169b6f6375d
+Signer #1 certificate MD5 digest: 927d150e69203871cd030db150aa5d18
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: c85483cede91b8c8d99ad91ecfd3b0b42b9984b36369a90cddf6a5e1470e0991
+Signer #1 public key SHA-1 digest: c70ac63ee5b99fef774ff6748c0290f1a386d439
+Signer #1 public key MD5 digest: 124d962d98eafb4b5e4d9cebed74714b

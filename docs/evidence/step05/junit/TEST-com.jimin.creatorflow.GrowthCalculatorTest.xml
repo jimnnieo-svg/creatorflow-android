@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.GrowthCalculatorTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:53:14" hostname="d93f3c330d52" time="0.016">
+  <properties/>
+  <testcase name="emptyRecordsDoNotInventPerformanceOrGrowth" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.003"/>
+  <testcase name="allChannelsOnlyAggregateViews" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.001"/>
+  <testcase name="cumulativeSnapshotsUsePriorBoundaryForChange" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.002"/>
+  <testcase name="channelMetricsRemainDistinct" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.001"/>
+  <testcase name="zeroBaselineHasNoFabricatedPercentage" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.001"/>
+  <testcase name="duplicateSnapshotsAreNotDoubleCounted" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.001"/>
+  <testcase name="latestViewsMatchSharedContentSourceAcrossScreens" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.003"/>
+  <testcase name="missingChannelsOrDaysAreNotFilledWithZeros" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.001"/>
+  <testcase name="previewDoesNotClaimOcrRecords" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.001"/>
+  <testcase name="periodFiltersProduceExactlySevenOrThirtyDailySnapshots" classname="com.jimin.creatorflow.GrowthCalculatorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

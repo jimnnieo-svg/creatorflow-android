@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.PreviewSourceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:53:14" hostname="d93f3c330d52" time="0.015">
+  <properties/>
+  <testcase name="deletedPreviewIsAbsentAndUnknownEditIsRejected" classname="com.jimin.creatorflow.PreviewSourceTest" time="0.006"/>
+  <testcase name="invalidDraftDoesNotChangePreview" classname="com.jimin.creatorflow.PreviewSourceTest" time="0.0"/>
+  <testcase name="newPreviewIsRetainedAcrossFixtureReset" classname="com.jimin.creatorflow.PreviewSourceTest" time="0.001"/>
+  <testcase name="checkboxUpdatesOnlyTheIdentifiedTaskAndProgress" classname="com.jimin.creatorflow.PreviewSourceTest" time="0.003"/>
+  <testcase name="viewsApplyOnlyToPublishedPreview" classname="com.jimin.creatorflow.PreviewSourceTest" time="0.001"/>
+  <testcase name="editedFixtureIsNotOverwrittenOrDuplicated" classname="com.jimin.creatorflow.PreviewSourceTest" time="0.001"/>
+  <testcase name="processReplacementStartsWithFixturesNotPersistedEdits" classname="com.jimin.creatorflow.PreviewSourceTest" time="0.001"/>
+  <testcase name="addedTaskGetsUniqueIdAndBlankIsRejected" classname="com.jimin.creatorflow.PreviewSourceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+{
+  "tests": 189,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "existing_tests": 129,
+  "new_tests": 60,
+  "existing_test_sources_unchanged": true,
+  "instrumentation_compiled": 61,
+  "instrumentation_executed": 0,
+  "host_v1_ddl_tests": 10,
+  "host_migration_tests": 10
+}

@@ -1,0 +1,16 @@
+Host SQLite 3.53.1 ; actual migration SQL, exported v1/v2. Android Room NOT RUN.
+test_all_five_non_metric_tables_byte_equivalent_values (__main__.MigrationContractTest.test_all_five_non_metric_tables_byte_equivalent_values) ... ok
+test_evidence_cascades_without_deleting_import_or_other_metrics (__main__.MigrationContractTest.test_evidence_cascades_without_deleting_import_or_other_metrics) ... ok
+test_existing_metrics_get_correct_non_invented_semantics (__main__.MigrationContractTest.test_existing_metrics_get_correct_non_invented_semantics) ... ok
+test_foreign_keys_remain_valid (__main__.MigrationContractTest.test_foreign_keys_remain_valid) ... ok
+test_import_and_evidence_start_empty (__main__.MigrationContractTest.test_import_and_evidence_start_empty) ... ok
+test_metric_original_columns_ids_source_timestamps_preserved (__main__.MigrationContractTest.test_metric_original_columns_ids_source_timestamps_preserved) ... ok
+test_migrated_columns_match_exported_v2 (__main__.MigrationContractTest.test_migrated_columns_match_exported_v2) ... ok
+test_migrated_indexes_match_exported_v2 (__main__.MigrationContractTest.test_migrated_indexes_match_exported_v2) ... ok
+test_period_can_coexist_with_snapshot_but_not_duplicate (__main__.MigrationContractTest.test_period_can_coexist_with_snapshot_but_not_duplicate) ... ok
+test_screenshot_digest_is_unique (__main__.MigrationContractTest.test_screenshot_digest_is_unique) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.019s
+
+OK

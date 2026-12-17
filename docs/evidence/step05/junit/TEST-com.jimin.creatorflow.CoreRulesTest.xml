@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.CoreRulesTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:53:13" hostname="d93f3c330d52" time="0.119">
+  <properties/>
+  <testcase name="actualBlogBodyDoesNotRequireMedia" classname="com.jimin.creatorflow.CoreRulesTest" time="0.048"/>
+  <testcase name="videoNeedsAvailableImportedAttachment" classname="com.jimin.creatorflow.CoreRulesTest" time="0.001"/>
+  <testcase name="utcAndStoredZoneDescribeTheSameInstant" classname="com.jimin.creatorflow.CoreRulesTest" time="0.007"/>
+  <testcase name="metricAllowsZeroAndMaximumLongInputPolicy" classname="com.jimin.creatorflow.CoreRulesTest" time="0.004"/>
+  <testcase name="onlyFutureEnabledUndeliveredUnpublishedRowsAreCandidates" classname="com.jimin.creatorflow.CoreRulesTest" time="0.0"/>
+  <testcase name="dstOverlapIsRejectedWithoutGuessingOffset" classname="com.jimin.creatorflow.CoreRulesTest" time="0.003"/>
+  <testcase name="metricOverflowIsRejected" classname="com.jimin.creatorflow.CoreRulesTest" time="0.0"/>
+  <testcase name="futureRecordIsRejected" classname="com.jimin.creatorflow.CoreRulesTest" time="0.0"/>
+  <testcase name="pendingIntentIdentityUsesAllLongBits" classname="com.jimin.creatorflow.CoreRulesTest" time="0.004"/>
+  <testcase name="negativeMetricIsRejected" classname="com.jimin.creatorflow.CoreRulesTest" time="0.0"/>
+  <testcase name="missingMediaNeverBecomesReadyThroughChecklist" classname="com.jimin.creatorflow.CoreRulesTest" time="0.041"/>
+  <testcase name="platformPublishingTextIncludesRelevantSections" classname="com.jimin.creatorflow.CoreRulesTest" time="0.001"/>
+  <testcase name="unscheduledContentHasNoAlarmEpochs" classname="com.jimin.creatorflow.CoreRulesTest" time="0.001"/>
+  <testcase name="incompatibleMetricIsRejected" classname="com.jimin.creatorflow.CoreRulesTest" time="0.0"/>
+  <testcase name="allSixOffsetsUseAbsoluteMinutes" classname="com.jimin.creatorflow.CoreRulesTest" time="0.001"/>
+  <testcase name="dstGapIsRejected" classname="com.jimin.creatorflow.CoreRulesTest" time="0.0"/>
+  <testcase name="unsupportedOffsetCannotEnterRepository" classname="com.jimin.creatorflow.CoreRulesTest" time="0.0"/>
+  <testcase name="systemZoneDoesNotMoveSavedEpoch" classname="com.jimin.creatorflow.CoreRulesTest" time="0.001"/>
+  <testcase name="copyPreservesNewlinesAndSkipsEmptySections" classname="com.jimin.creatorflow.CoreRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

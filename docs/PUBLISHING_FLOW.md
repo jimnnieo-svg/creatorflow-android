@@ -48,3 +48,9 @@ STEP 02-R은 미디어 예시·교체/순서·캡션/설명·날짜/시간·알�
 Room Repository·FileProvider·ACTION_SEND/MULTIPLE·ClipboardManager·AlarmManager를 단계적으로 연결한다.
 공유 앱이 없거나 형식/복수 첨부가 지원되지 않으면 시스템 앱 선택과 직접 붙여넣기 안내를 제공한다.
 자동 게시나 자동 성과 수집은 외부 SNS API의 별도 승인이 필요하다.
+
+## STEP05 입력 공유와 발행 공유 경계
+
+통계 image SEND/MULTIPLE 수신은 OCR 임시 저장소/성장 확인 흐름으로만 보낸다.
+통계 캡처는 기존 발행 media/FileProvider/SNS 공유에 자동 연결하지 않는다. 외부 업로드/자동 게시 없음.
+기존 제목/캡션/설명/태그 복사·SNS 사용자 공유·발행 확인 경로는 유지하고 기기 회귀는 NOT RUN.

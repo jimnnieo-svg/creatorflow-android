@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.OcrNumberParserTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:53:14" hostname="d93f3c330d52" time="0.018">
+  <properties/>
+  <testcase name="signedDeltaIsRetained" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.004"/>
+  <testcase name="countOverflowIsRejected" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.001"/>
+  <testcase name="malformedGroupingIsNotSilentlyNormalized" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.001"/>
+  <testcase name="ambiguousTwoPartTimeAndUnitlessDurationAreRejected" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.006"/>
+  <testcase name="latinThousandsAndMillionsUseExactDecimalMath" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.001"/>
+  <testcase name="koreanThousandsAreEstimated" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.0"/>
+  <testcase name="ambiguousOcrLettersAreNotInventedDigits" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.0"/>
+  <testcase name="explicitMillisecondsCanBeEditedWithoutUnitLoss" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.0"/>
+  <testcase name="percentNeverBecomesAbsoluteCount" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.001"/>
+  <testcase name="commaSeparatedCountIsExact" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.0"/>
+  <testcase name="emptyAndNonFiniteInputsAreRejected" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.0"/>
+  <testcase name="koreanTenThousandsAreEstimated" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.001"/>
+  <testcase name="explicitKoreanHoursConvertToMilliseconds" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.0"/>
+  <testcase name="explicitEnglishHoursAndMinutesConvert" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.0"/>
+  <testcase name="fractionalCountIsNotTruncated" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.001"/>
+  <testcase name="hmsRequiresValidMinutesAndSeconds" classname="com.jimin.creatorflow.OcrNumberParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

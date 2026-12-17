@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.OcrMeasurementTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:53:14" hostname="d93f3c330d52" time="0.008">
+  <properties/>
+  <testcase name="unknownSemanticsCannotBePersisted" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="negativeNetAudienceIsAllowedOnlyInExplicitPeriod" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="missingChannelConfirmationBlocksCandidateSave" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="subscribersFollowersAndNeighborsRemainSeparate" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="periodRowsNeverEnterLegacyCumulativeGrowth" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="timeCannotBeStoredAsCount" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="snapshotAndPeriodKeysNeverCollide" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.003"/>
+  <testcase name="reversedPeriodIsRejected" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.001"/>
+  <testcase name="negativeAbsoluteCountIsRejected" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="differentMeasurementWindowsDoNotShareSeries" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="samePeriodOnDifferentCaptureDatesHasSameKey" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.0"/>
+  <testcase name="overlappingRollingPeriodsAreNotComparedOrSummed" classname="com.jimin.creatorflow.OcrMeasurementTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

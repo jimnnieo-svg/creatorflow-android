@@ -79,3 +79,23 @@ UI는 관리형 MetricEditorDialog→WorkspaceViewModel.write→Repository 순�
 MainActivity가 system/IME inset을 단독 소유하며 WeekCalendarLayout/StatPairLayout이 폭/글꼴에 대응한다.
 미디어 결과 전달 취소의 보상 정리, 알림 권한 race의 조건부 claim 해제, resume/pause ticker를 추가했다.
 Debug review suffix/서명 정책은 STEP04_SIGNING_POLICY.md. 새 라이브러리·버전 변경·OCR 구현 없음.
+
+## STEP05 OCR 계층
+
+```mermaid
+flowchart LR
+ A[SAF / image share] --> B[OcrImageStore: private temporary files]
+ B --> C[ScreenshotCollector / OcrEngine]
+ C --> D[ML Kit bundled ko + Latin]
+ D --> E[StatisticsParser / NumberParser / Measurement]
+ E --> F[Session StateFlow / result cards / explicit confirmation]
+ F --> G[OcrRepository: canonical key + revision transaction]
+ G --> H[Room v2: original 6 + OCR 2]
+ H --> I[Flow: home / growth semantic series]
+```
+
+Collector<Input,Output>는 쓰기 권한/이미지 형태를 강요하지 않아 향후 API 수집과 분리 가능하다.
+OcrEngine은 실제 Android ML Kit, parser/정책은 JVM 검증. MANUAL/OCR/API source와 collectionRef를
+measurementKey 충돌 검사와 분리해 중복 집계/무단 overwrite를 막는다. 실제 API 구현은 없음.
+기존 XML/ViewBinding/Material/6주요Fragment/4탭 유지. OCR은 관리형 보조 Dialog 흐름이다.
+Room v2 Migration/개인 이미지/메모리·취소 경계는 OCR_IMPLEMENTATION.md/ROOM_MIGRATION_STEP05.md.

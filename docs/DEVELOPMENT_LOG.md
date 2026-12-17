@@ -163,3 +163,16 @@ main에는 아직 없는 STEP03 이력도 STEP04 PR에 포함하며 merge commit
 STEP04_PUBLICATION_REPORT.md/실제 PR 상태를 따르고 실기기 NOT RUN/STEP05 미착수를 유지한다.
 
 STEP04 PR #3 생성 완료. GitHub MERGEABLE/CLEAN/별도 CI 없음 확인. 링크/증빙 문서 변경만 반영 후 최종 head를 제한해 병합한다. 최종 remote main SHA와 결과는 PR/배포 브랜치 최종 기록에 보존한다.
+
+## STEP05 — OCR 실제 구현 (2026-12-17 Asia/Seoul)
+
+최신 main9e1676c를 확인하고 feature/step05-ocr 생성. 원격 Push/PR/Merge/STEP06 미승인·미실행.
+기존 review 키 보존을 확인해 같은 .review 서명/패키지로 code4/0.5.0을 준비했다.
+ML Kit bundled 한국어/Latin16.0.1 process, gallery/share URI, 임시 이미지/회전/크롭/복원·재시도,
+플랫폼/라벨/수치/날짜·측정 의미 parser, 카드 확인/선택·정정·중복·stale 보호를 실제 연결했다.
+Room v1 원본 보존+명시적1→2+8테이블 export, 수집 출처/키/단위/기간·확인 transaction을 구현했다.
+기간과 누적/보유 수를 분리한 홈/차트 Flow 갱신, 추정/음수/시간 표시, 수동 보조 유지.
+기존129개 테스트 파일 그대로 + 신규60개 =189 JVM 통과. 호스트 v1DDL10/실제 migrationSQL10 통과.
+Android61개는 컴파일만 했고 실행0. 실제 캡처 세트/실기기/엔진 정확도는 NOT RUN.
+실제 build/test/Lint 실패/수정/성공 원문을 evidence/step05에 보존하고 가상 OCR·가짜 스크린샷 없음.
+세부 결과 STEP05_REPORT.md, OCR_IMPLEMENTATION.md, ROOM_MIGRATION_STEP05.md 참조.

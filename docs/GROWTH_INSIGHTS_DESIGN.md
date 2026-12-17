@@ -64,3 +64,13 @@ STEP03에서 날짜별 수동 기록을 연결하고 STEP05에서 OCR 후보 확
 여백/필드/버튼/날짜 피커/회전 복원을 정리했다. 중복 기록은 확인 snapshot의 revision이 일치할 때만 덮어쓴다.
 ML Kit/OCR 카드/추가 지표/스키마 확장은 아직 구현하지 않았다. 기존 OCR_STEP05_PRIORITY.md를 보존한다.
 실제 UI와 실제 통계 스크린샷 기반 OCR 정확도 검증은 이번 단계 NOT RUN.
+
+## STEP05 실제 연결
+
+OCR 우선/수동 보조, Room v2 meaning/unit/measurementKey/source, 카드 확인 후 실제 transaction.
+화면 관측7/30일과 측정7/28/30일/사용자 구간을 구분한다. 누적/보유 수/기간 합계/순증감은 다른 시리즈.
+기간 차트는 독립 점으로 표시, 누락 일별 값/합계/중첩 성장률을 생성하지 않는다.
+음수 축·시간 h:mm:ss[.SSS]·추정 ‘약’·최근 기록 원문/source를 표시한다.
+기존 manual4지표 picker 계약 유지, OCR11지표 확장 growth picker/채널 허용 집합 제공.
+저장 후 실제 대상 series를 선택, 홈 hero는 실제 최근 채널/지표/기준/날짜를 명시한다.
+파서/집계 JVM은 PASS, Canvas/실제 화면/실제 engine 정확도는 NOT RUN.

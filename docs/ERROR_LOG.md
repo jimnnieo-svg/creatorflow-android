@@ -208,3 +208,26 @@ STEP04 최종 문서 대조에서 `AssertionError: docs/PROJECT_TREE.md` 발생.
 원인: 변경 목록을 만든 뒤 프로젝트 트리 문서를 갱신하여 목록에서 트리 문서가 누락됐다.
 전체 변경 경로를 다시 생성해 자기 자신/트리 문서를 포함하고 최종 대조를 재실행한다.
 앱 소스/테스트/APK에는 변경 없음.
+
+## STEP05 실제 오류/재검증
+
+1. dependencies.log: root 프로젝트에 debugRuntimeClasspath가 없어 Gradle 조회 실패.
+   :app:dependencies --configuration debugRuntimeClasspath로 대상을 수정해 성공. 앱 동작 오류와 구분.
+2. second-validation.log: 신규 unknownSemanticsCannotBePersisted 테스트가 IllegalArgumentException을
+   기대했으나 UNKNOWN key가 IllegalStateException을 던져175개 중1개 실패. 입력 검증 오류로
+   일관되게 IllegalArgumentException을 던지도록 수정. 기존 테스트를 완화/삭제하지 않았다.
+3. third-validation.log / lint-third-failed.txt: Lint6 errors/0 warnings.
+   repeatOnLifecycle을 onStart에서 등록(중복 등록 위험), onDraw RectF 할당, root/window 배경 중복,
+   교체 후 미사용 growth_recent_format, usableSpace 단독 사용, TextView 메시지 연결 진단.
+   수집을 onCreate로 이동·단일 lifecycle observer, RectF/모서리 재사용, root 배경 제거,
+   미사용 리소스 제거, StorageManager/StatFs 공간 확인, 동적 notes 조합을 정리했다.
+   규칙 비활성화/새 Lint baseline 없음. 이후 오류·경고0.
+4. fifth-validation.log: lifetimeViewsAreCumulative 실패. 상충 기간 보강 중 ‘전체 기간’의 ‘기간’을
+   rolling 기간으로도 판정한 것이 원인. 전체 기간/lifetime/all time 문구를 기간 문맥에서 분리하고
+   실제 최근 기간과 상충하는 경우만 UNKNOWN 유지. 회귀/신규 경계 테스트 후 통과.
+5. 환경: 기존 read-only 홈 AGP analytics 경고/ADB server 시작 실패 유지. 앱 Lint와 구분.
+   실제 기기/Room/ML Kit 런타임 실패 로그를 만들어내지 않았다. 해당 실행은 NOT RUN.
+
+실패 JUnit 요약이 포함된 원본 Gradle 로그와 최종 JUnit XML/Lint XML은 evidence/step05에 보존.
+취소 추론 Mutex/중복 metadata 보호/공통 확인 필드·추정 표시 보강은 정적 검토에서 수행했으며
+폰에서 실제 재현한 오류로 분류하지 않는다.
