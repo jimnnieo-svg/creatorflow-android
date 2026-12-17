@@ -28,4 +28,7 @@
   <dimen name="navigation_height">60dp</dimen>
   <dimen name="type_micro">12sp</dimen>
   <dimen name="type_navigation">11sp</dimen>
+    <dimen name="nav_label_gap">2dp</dimen>
+    <dimen name="channel_tile_height">92dp</dimen>
+    <dimen name="stat_value_height">48dp</dimen>
 </resources>

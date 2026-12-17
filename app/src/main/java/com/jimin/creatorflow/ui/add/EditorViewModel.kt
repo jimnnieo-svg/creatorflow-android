@@ -33,7 +33,7 @@ class EditorViewModel : ViewModel() {
         _draft.value = original; initialized = true; loaded.value = true
     }
     fun update(change: EditorDraft.() -> EditorDraft) {
-        if (busy.value) return
+        if (busy.value || importing.value) return
         val changed = _draft.value.change()
         _draft.value = if (changed.type.channel == changed.channel) changed else changed.copy(type = PreviewType.forChannel(changed.channel).first())
     }
@@ -71,7 +71,7 @@ class EditorViewModel : ViewModel() {
                 owned += added.mapNotNull { it.localPath }
                 val retained = draft.value.media.filterNot { it.id == replacing || thumbnail && it.isThumbnail }
                 val next = if (replacing == null) retained + added else draft.value.media.flatMap { if (it.id == replacing) added else listOf(it) }
-                update { copy(media = next) }
+                _draft.value = _draft.value.copy(media = next)
             } catch (cancel: CancellationException) {
                 withContext(NonCancellable + Dispatchers.IO) { added.mapNotNull { it.localPath }.forEach(graph.media.files::remove) }
                 throw cancel

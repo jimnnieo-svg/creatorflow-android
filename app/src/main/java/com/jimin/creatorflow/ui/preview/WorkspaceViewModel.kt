@@ -41,7 +41,9 @@ class WorkspaceViewModel(application: Application) : AndroidViewModel(applicatio
     val growthState = combine(state, growthFilter) { workspace, selected -> GrowthUiState(selected, workspace.metrics, LocalDate.now(), workspace.mode) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, GrowthUiState())
     private var observer: Job? = null
-    init { retry(); viewModelScope.launch { while (isActive) { delay(60000); tick.value++ } } }
+    private var ticker: Job? = null
+    init { retry() }
+    fun pause() { ticker?.cancel(); ticker = null }
     fun retry() {
         observer?.cancel()
         observer = viewModelScope.launch {
@@ -57,7 +59,9 @@ class WorkspaceViewModel(application: Application) : AndroidViewModel(applicatio
             catch (_: Exception) { mode.value = PreviewMode.ERROR; error.value = "저장된 데이터를 불러오지 못했습니다. 다시 시도해 주세요." }
         }
     }
-    fun resume() { tick.value++; viewModelScope.launch(Dispatchers.IO) { runCatching {
+    fun resume() {
+        if (ticker?.isActive != true) ticker = viewModelScope.launch { while (isActive) { delay(60000); tick.value++ } }
+        tick.value++; viewModelScope.launch(Dispatchers.IO) { runCatching {
         graph.awaitReady(); graph.reminders.reconcile()
         items.update { current -> current.map { item -> item.copy(media = item.media.map { m ->
             m.copy(access = if (graph.media.file(m) != null) MediaAccess.AVAILABLE else MediaAccess.UNAVAILABLE)

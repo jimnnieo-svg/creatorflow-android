@@ -207,7 +207,6 @@
   <string name="week_summary_format">%1$s – %2$s · 예정/완료</string>
   <string name="day_label_format">%1$s\n%2$d\n%3$d/%4$d</string>
   <string name="selected_day_format">%1$s · %2$d개 콘텐츠</string>
-  <string name="channel_tile_format">%1$s · 전체 %2$d건\n이번 주 예정 %3$d건</string>
   <string name="empty_selected_day">선택한 날짜의 발행 일정이 없습니다.</string>
   <string name="additional_publishing">지연·준비·다가오는 일정도 함께 확인하세요.</string>
   <string name="workspace_summary_format">채널 %1$d개 · 기기 내 저장</string>
@@ -255,7 +254,6 @@
     <string name="metric_delete_body">선택한 성과 기록만 삭제합니다. 콘텐츠 조회수와 다른 기록은 유지됩니다.</string>
     <string name="metric_editor">성과 수동 기록</string>
     <string name="metric_overwrite">같은 날짜의 기록이 있습니다</string>
-    <string name="metric_overwrite_body">동일 채널·날짜·지표의 기존 수치를 새 값으로 수정할까요?</string>
     <string name="metric_type">지표</string>
     <string name="metric_value">수치 (누적 스냅샷)</string>
     <string name="notification_settings">시스템 알림 설정</string>
@@ -276,4 +274,9 @@
     <string name="share_none">공유할 수 있는 앱이 없습니다. 발행 자료를 복사해 직접 게시해 주세요.</string>
     <string name="share_sheet">Android 공유 메뉴</string>
     <string name="saving">저장 중…</string>
+    <string name="channel_count_compact">%1$d개</string>
+    <string name="channel_week_compact">이번 주 %1$d개</string>
+    <string name="empty_day_hint">다른 날짜를 선택하거나 발행할 콘텐츠를 등록해 보세요.</string>
+    <string name="metric_editor_hint">채널의 실제 누적 수치를 기록하세요.</string>
+    <string name="metric_conflict_detail">현재 기록: %1$d\n입력한 수치: %2$s\n\n현재 기록을 확인한 뒤 변경해 주세요.</string>
 </resources>

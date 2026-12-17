@@ -16,6 +16,7 @@ enum class MetricSource { MANUAL, OCR }
 data class MetricRecord(
     val channel: PreviewChannel, val date: LocalDate, val metric: GrowthMetric,
     val value: Long, val source: MetricSource = MetricSource.MANUAL, val isExample: Boolean = true,
+    val id: Long = 0, val updatedAt: Long = 0,
 )
 data class GrowthFilter(val channel: PreviewChannel? = null, val metric: GrowthMetric = GrowthMetric.VIEWS, val days: Int = 7) {
     fun normalized(): GrowthFilter = copy(

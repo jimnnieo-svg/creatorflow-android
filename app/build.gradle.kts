@@ -10,9 +10,23 @@ android {
         applicationId = "com.jimin.creatorflow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.3.0"
+        versionCode = 3
+        versionName = "0.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    // Optional external credentials keep Windows/local Debug builds usable without private files.
+    val reviewStore = providers.environmentVariable("CREATORFLOW_REVIEW_KEYSTORE").orNull
+    if (reviewStore != null) signingConfigs.create("review") {
+        storeFile = file(reviewStore)
+        storePassword = providers.environmentVariable("CREATORFLOW_REVIEW_STORE_PASSWORD").get()
+        keyAlias = providers.environmentVariable("CREATORFLOW_REVIEW_KEY_ALIAS").get()
+        keyPassword = providers.environmentVariable("CREATORFLOW_REVIEW_KEY_PASSWORD").get()
+    }
+    buildTypes.getByName("debug") {
+        applicationIdSuffix = ".review"
+        versionNameSuffix = "-review"
+        resValue("string", "app_name", "CreatorFlow 검토")
+        if (reviewStore != null) signingConfig = signingConfigs.getByName("review")
     }
     buildFeatures { viewBinding = true }
     compileOptions {

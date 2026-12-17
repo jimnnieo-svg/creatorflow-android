@@ -61,7 +61,7 @@ class GrowthInsightsFragment : BindingFragment<FragmentGrowthInsightsBinding>(Fr
                     h.chartEmpty.setText(R.string.growth_empty_body)
                     h.addMetric.isEnabled = state.mode == PreviewMode.READY || state.mode == PreviewMode.EMPTY
                     h.manageMetrics.isEnabled = h.addMetric.isEnabled
-                    h.addMetric.setOnClickListener { dialog = editMetric(model) }
+                    h.addMetric.setOnClickListener { editMetric(model) }
                     h.manageMetrics.setOnClickListener { manageRecords(state.records) }
                     val recent = state.records.filter { it.metric == filter.metric &&
                         (filter.channel == null || it.channel == filter.channel) && it.date in today.minusDays(filter.days - 1L)..today }
@@ -74,14 +74,14 @@ class GrowthInsightsFragment : BindingFragment<FragmentGrowthInsightsBinding>(Fr
         }
     }
     private fun manageRecords(records: List<MetricRecord>) {
-        if (records.isEmpty()) { dialog = editMetric(model); return }
+        if (records.isEmpty()) { editMetric(model); return }
         val sorted = records.sortedByDescending { it.date }
         dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.manage_metrics)
             .setItems(sorted.map { "${getString(it.channel.label)} · ${it.date} · ${getString(it.metric.label)} ${it.value}" }.toTypedArray()) { _, index ->
                 val record = sorted[index]
                 dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.metric_editor)
                     .setItems(arrayOf(getString(R.string.edit_heading), getString(R.string.delete_content))) { _, action ->
-                        if (action == 0) dialog = editMetric(model, record)
+                        if (action == 0) editMetric(model, record)
                         else dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.delete_title).setMessage(R.string.metric_delete_body)
                             .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.confirm) { _, _ ->
                                 model.mutate { model.graph.repository.deleteMetric(record) }

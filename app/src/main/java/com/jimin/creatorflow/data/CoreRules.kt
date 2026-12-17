@@ -4,6 +4,9 @@ import com.jimin.creatorflow.ui.preview.*
 import java.time.*
 
 object CoreRules {
+    fun validStatusTransition(from: PreviewStatus, to: PreviewStatus, ready: Boolean): Boolean =
+        to != PreviewStatus.PUBLISHED && (to != PreviewStatus.READY_TO_PUBLISH || from != PreviewStatus.PUBLISHED && ready)
+
     /** Reject gaps and ambiguous overlap times until the user chooses an unambiguous local time. */
     fun instant(date: String, time: String, zone: String): Long {
         val local = LocalDate.parse(date).atTime(LocalTime.parse(time))

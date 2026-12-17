@@ -17,7 +17,7 @@ class WorkspaceRepository(val database: AppDatabase, private val mediaStore: Med
     val channels = dao.observeChannels()
     val metrics = combine(dao.observeMetrics(), channels) { rows, channels ->
         rows.mapNotNull { row -> channels.find { it.id == row.channelId }?.let {
-            MetricRecord(it.type, LocalDate.parse(row.recordedDate), row.metricType, row.metricValue, row.source, false)
+            MetricRecord(it.type, LocalDate.parse(row.recordedDate), row.metricType, row.metricValue, row.source, false, row.id, row.updatedAt)
         } }
     }
     val contents = dao.observeContents().map { rows -> withContext(Dispatchers.IO) { rows.map(::map) } }
@@ -116,7 +116,8 @@ class WorkspaceRepository(val database: AppDatabase, private val mediaStore: Med
         require(status != PreviewStatus.PUBLISHED) { "발행 완료 확인이 필요합니다." }
         change(id) { current, now ->
             val item = map(current)
-            require(status != PreviewStatus.READY_TO_PUBLISH || item.readiness.ready) { "제목·실제 영상 또는 본문·발행 일정을 준비해 주세요." }
+            require(status != PreviewStatus.READY_TO_PUBLISH || item.status != PreviewStatus.PUBLISHED) { "기획 또는 제작 중으로 되돌린 뒤 새 발행 일정을 지정해 주세요." }
+            require(CoreRules.validStatusTransition(item.status, status, item.readiness.ready)) { "제목·실제 영상 또는 본문·발행 일정을 준비해 주세요." }
             // Reopening clears the old schedule; choosing a new time is an explicit editor action.
             current.content.copy(status = status, updatedAt = now,
                 publishedAt = if (item.status == PreviewStatus.PUBLISHED) null else current.content.publishedAt,
@@ -193,21 +194,26 @@ class WorkspaceRepository(val database: AppDatabase, private val mediaStore: Med
             }
         }
     }
-    suspend fun saveMetric(channel: PreviewChannel, date: String, type: GrowthMetric, text: String, overwrite: Boolean = false): Boolean = writes.withLock {
+    suspend fun saveMetric(channel: PreviewChannel, date: String, type: GrowthMetric, text: String, expected: MetricRevision? = null): MetricWriteResult = writes.withLock {
         val value = CoreRules.metric(channel, type, date, text)
         database.withTransaction {
             val ch = dao.channels().first { it.type == channel }
             val old = dao.metric(ch.id, date, type)
-            if (old != null && !overwrite) return@withTransaction false
+            val current = old?.let { MetricRevision(it.id, it.updatedAt, it.metricValue) }
+            if (!MetricWritePolicy.mayReplace(current, expected)) return@withTransaction MetricWriteResult.Conflict(requireNotNull(current))
             val now = maxOf(System.currentTimeMillis(), (old?.updatedAt ?: 0) + 1)
             val row = MetricEntity(old?.id ?: 0, ch.id, date, type, value, MetricSource.MANUAL, old?.createdAt ?: now, now)
             if (old == null) dao.insertMetric(row) else dao.updateMetric(row)
-            true
+            MetricWriteResult.Saved
         }
     }
     suspend fun deleteMetric(record: MetricRecord) = writes.withLock {
-        val channel = dao.channels().first { it.type == record.channel }
-        dao.metric(channel.id, record.date.toString(), record.metric)?.let { dao.deleteMetric(it.id) }
+        database.withTransaction {
+            val channel = dao.channels().first { it.type == record.channel }
+            val current = requireNotNull(dao.metric(channel.id, record.date.toString(), record.metric)) { "이미 삭제된 기록입니다." }
+            require(record.id == current.id && record.updatedAt == current.updatedAt) { "다른 작업에서 변경된 기록입니다. 목록을 다시 확인해 주세요." }
+            dao.deleteMetric(current.id)
+        }
         Unit
     }
     suspend fun updateChannel(type: PreviewChannel, name: String, account: String, url: String) = writes.withLock {

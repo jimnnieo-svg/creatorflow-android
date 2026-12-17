@@ -96,7 +96,10 @@ class ReminderCoordinator(private val context: Context, private val db: AppDatab
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .addAction(R.drawable.ic_library, context.getString(R.string.open_content), open).build()
         // Permission may be revoked between checking and posting. Never crash a receiver.
-        try { NotificationManagerCompat.from(context).notify("reminder-$id", 0, notification) } catch (_: SecurityException) { /* Recheck status in settings. */ }
+        try { NotificationManagerCompat.from(context).notify("reminder-$id", 0, notification) } catch (_: SecurityException) {
+            // A permission race is not a successful delivery. Conditional rollback cannot undo a newer claim.
+            dao.releaseReminderClaim(id, expected, now)
+        }
     }
     companion object { const val ACTION_DELIVER = "com.jimin.creatorflow.DELIVER_REMINDER"; const val CHANNEL = "publishing_reminders" }
 }

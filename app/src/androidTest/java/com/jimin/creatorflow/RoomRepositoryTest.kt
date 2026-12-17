@@ -106,9 +106,9 @@ class RoomRepositoryTest {
         assertTrue(db.workspace().sampleIds().isEmpty());assertNotNull(repo.get(edited));assertNotNull(repo.get(own))
     }
     @Test fun metricDuplicateRequiresExplicitOverwriteAndKeepsOneRow() = runBlocking {
-        assertTrue(repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"100"))
-        assertFalse(repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"200"))
-        assertTrue(repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"200",true))
+        assertEquals(MetricWriteResult.Saved,repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"100"))
+        val conflict=repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"200") as MetricWriteResult.Conflict
+        assertEquals(MetricWriteResult.Saved,repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"200",conflict.current))
         val rows=db.workspace().observeMetrics().first();assertEquals(1,rows.size);assertEquals(200L,rows.single().metricValue)
         assertEquals(MetricSource.MANUAL,rows.single().source)
     }
@@ -176,5 +176,41 @@ class RoomRepositoryTest {
         val id=repo.save(null,draft());repo.addTask(id,"직접 작성한 작업");val item=repo.get(id)!!
         repo.save(id,EditorDraft(channel=PreviewChannel.YOUTUBE,type=PreviewType.SHORTS,title=item.title,revision=item.revision))
         assertEquals(5,repo.get(id)!!.tasks.size);assertTrue(repo.get(id)!!.tasks.any { it.name=="직접 작성한 작업" })
+    }
+
+    @Test fun staleMetricConsentCannotOverwriteNewerValue() = runBlocking {
+        repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"100")
+        val consent=(repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"200") as MetricWriteResult.Conflict).current
+        repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"300",consent)
+        assertTrue(repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"200",consent) is MetricWriteResult.Conflict)
+        assertEquals(300L,db.workspace().observeMetrics().first().single().metricValue)
+    }
+    @Test fun staleMetricDeletionPreservesNewerRecord() = runBlocking {
+        repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"100")
+        val old=repo.metrics.first().single()
+        repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"200",MetricRevision(old.id,old.updatedAt,old.value))
+        assertTrue(runCatching { repo.deleteMetric(old) }.isFailure)
+        assertEquals(200L,repo.metrics.first().single().value)
+    }
+    @Test fun deletedMetricConsentCannotRecreateRecord() = runBlocking {
+        repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-01",GrowthMetric.VIEWS,"100")
+        val old=repo.metrics.first().single();repo.deleteMetric(old)
+        assertTrue(runCatching { repo.saveMetric(old.channel,old.date.toString(),old.metric,"200",MetricRevision(old.id,old.updatedAt,old.value)) }.isFailure)
+        assertTrue(repo.metrics.first().isEmpty())
+    }
+    @Test fun publishedCannotBecomeReadyWithoutNewSchedule() = runBlocking {
+        val id=repo.save(null,draft());repo.publish(id,LocalDateTime.now().minusMinutes(1),"","0")
+        assertTrue(runCatching { repo.status(id,PreviewStatus.READY_TO_PUBLISH) }.isFailure)
+        assertEquals(PreviewStatus.PUBLISHED,repo.get(id)!!.status)
+        repo.status(id,PreviewStatus.PRODUCING)
+        assertFalse(repo.get(id)!!.scheduleSpecified)
+    }
+    @Test fun permissionRaceReleaseCannotClearNewerDeliveryClaim() = runBlocking {
+        repo.save(null,draft());val row=db.workspace().reminders().first();val dao=db.workspace()
+        assertEquals(1,dao.claimReminder(row.id,row.scheduledAt,10))
+        assertEquals(0,dao.releaseReminderClaim(row.id,row.scheduledAt,9))
+        assertEquals(1,dao.releaseReminderClaim(row.id,row.scheduledAt,10))
+        assertEquals(1,dao.claimReminder(row.id,row.scheduledAt,11))
+        assertEquals(0,dao.releaseReminderClaim(row.id,row.scheduledAt,10))
     }
 }

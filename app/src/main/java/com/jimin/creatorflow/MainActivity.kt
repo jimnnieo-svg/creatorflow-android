@@ -65,19 +65,24 @@ class MainActivity : AppCompatActivity() {
         val id = intent?.getLongExtra("contentId", -1) ?: -1
         if (id > 0) {
             val controller = (supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment).navController
-            controller.navigate(R.id.contentDetailFragment, bundleOf("contentId" to id))
+            if (controller.currentDestination?.id != R.id.contentDetailFragment ||
+                controller.currentBackStackEntry?.arguments?.getLong("contentId") != id)
+                controller.navigate(R.id.contentDetailFragment, bundleOf("contentId" to id))
             intent?.removeExtra("contentId")
         }
     }
     override fun onResume() { super.onResume(); model.resume() }
+    override fun onPause() { model.pause(); super.onPause() }
     private fun applyInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNavigation) { _, insets -> insets }
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
             binding.bottomNavigation.isVisible = isTopLevel && !insets.isVisible(WindowInsetsCompat.Type.ime())
-            binding.root.setPadding(bars.left, bars.top, bars.right, 0)
-            binding.navHost.setPadding(0, 0, 0, if (binding.bottomNavigation.isVisible) 0 else maxOf(bars.bottom, ime.bottom))
-            insets
+            binding.root.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            binding.navHost.setPadding(0, 0, 0, 0)
+            WindowInsetsCompat.CONSUMED
         }
     }
 }

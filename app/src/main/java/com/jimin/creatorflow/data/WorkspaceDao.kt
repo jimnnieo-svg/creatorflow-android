@@ -36,6 +36,8 @@ interface WorkspaceDao {
     @Query("SELECT * FROM content_reminders WHERE id = :id") suspend fun reminder(id: Long): ReminderEntity?
     @Query("UPDATE content_reminders SET deliveredAt = :now WHERE id = :id AND scheduledAt = :expected AND deliveredAt IS NULL AND isEnabled = 1")
     suspend fun claimReminder(id: Long, expected: Long, now: Long): Int
+    @Query("UPDATE content_reminders SET deliveredAt = NULL WHERE id = :id AND scheduledAt = :expected AND deliveredAt = :claimedAt")
+    suspend fun releaseReminderClaim(id: Long, expected: Long, claimedAt: Long): Int
     @Query("SELECT * FROM channel_metrics ORDER BY recordedDate DESC, id DESC") fun observeMetrics(): Flow<List<MetricEntity>>
     @Query("SELECT * FROM channel_metrics WHERE channelId = :channel AND recordedDate = :date AND metricType = :type")
     suspend fun metric(channel: Long, date: String, type: GrowthMetric): MetricEntity?

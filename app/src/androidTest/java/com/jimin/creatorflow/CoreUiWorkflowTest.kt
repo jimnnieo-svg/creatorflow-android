@@ -15,6 +15,7 @@ import com.jimin.creatorflow.ui.preview.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.first
+import org.hamcrest.Matchers.allOf
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -103,19 +104,30 @@ class CoreUiWorkflowTest {
                 scenario.onActivity { it.findViewById<RecyclerView>(R.id.growth_list).scrollToPosition(0) }
                 onView(withId(R.id.add_metric)).perform(reveal(),click())
                 onView(withId(R.id.metric_date)).perform(click())
-                onView(isAssignableFrom(android.widget.DatePicker::class.java)).perform(object:androidx.test.espresso.ViewAction {
-                    override fun getConstraints()=isAssignableFrom(android.widget.DatePicker::class.java)
-                    override fun getDescription()="Select isolated metric date"
-                    override fun perform(controller:androidx.test.espresso.UiController,view:View) { (view as android.widget.DatePicker).updateDate(date.year,date.monthValue-1,date.dayOfMonth) }
-                })
-                onView(withText(android.R.string.ok)).perform(click())
+                onView(withId(com.google.android.material.R.id.mtrl_picker_header_toggle)).perform(click())
+                onView(allOf(isAssignableFrom(android.widget.EditText::class.java), isDescendantOfA(withId(com.google.android.material.R.id.mtrl_picker_text_input_date)))).perform(replaceText(
+                    java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT,java.util.Locale.getDefault()).format(java.util.Date(date.atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()))),closeSoftKeyboard())
+                onView(withId(com.google.android.material.R.id.confirm_button)).perform(click())
                 onView(withId(R.id.metric_value)).perform(replaceText("123"),closeSoftKeyboard())
                 onView(withText(R.string.save_content)).perform(click())
                 val rows=runBlocking { withTimeout(5000) { app.graph.repository.metrics.first { rows -> rows.any { it.channel==channel && it.date==date && it.value==123L } } } }
                 assertTrue(rows.any { it.channel==channel && it.date==date && it.source==MetricSource.MANUAL && !it.isExample })
             }
         } finally {
-            runBlocking { app.graph.repository.deleteMetric(MetricRecord(channel,date,GrowthMetric.VIEWS,123,isExample=false)) }
+            runBlocking { app.graph.repository.metrics.first().find { it.channel==channel && it.date==date && it.metric==GrowthMetric.VIEWS }?.let { app.graph.repository.deleteMetric(it) } }
+        }
+    }
+
+    @Test fun metricDraftSurvivesActivityRecreationWithoutWriting() {
+        runBlocking { app.graph.ready.await() }
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            onView(withId(R.id.growthInsightsFragment)).perform(click())
+            scenario.onActivity { it.findViewById<RecyclerView>(R.id.growth_list).scrollToPosition(0) }
+            onView(withId(R.id.add_metric)).perform(reveal(),click())
+            onView(withId(R.id.metric_value)).perform(replaceText("98765"),closeSoftKeyboard())
+            scenario.recreate()
+            onView(withId(R.id.metric_value)).check(matches(withText("98765")))
+            onView(withId(R.id.metric_cancel)).perform(click())
         }
     }
 }

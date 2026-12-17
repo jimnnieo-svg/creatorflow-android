@@ -4,22 +4,17 @@
 docs/PROMPT_HISTORY.md 및 docs/prompts/COMMON_GUIDELINES.md를 먼저 읽는다.
 
 ## 현재 승인 범위
-STEP03 전체 핵심 기능 구현·오류 수정·검증·로컬 커밋이 승인됨.
-PR #1의 head faffb9f1fd7b0d69eef48822eda36290b7884274 확인 후 main 병합이 승인됐다.
-최신 main 기반 feature/step03-core에서 Room6테이블·CRUD·미디어·발행 지원·알림·성과를 구현한다.
-STEP03 feature/step03-core 원격 Push·main 대상 PR #2 생성·별도 Debug APK 배포가 추가 승인됐다.
-STEP03 main Merge 및 STEP04/05/06 착수는 별도 승인 전 금지한다. 기존STEP02/02R APK를 보존한다.
-클라우드에서 개발을 계속하며 실기기 UI 검수/ADB 종합 QA·디버깅은 사용자 결정으로 STEP06에서 로컬 Codex를 활용해 진행한다. 디자인 최종 승인·실기기 검증 완료로 기록하지 않는다.
-6개 주요 Fragment·4개 탭과 STEP02-R 디자인을 유지한다.
-사용자 우선순위 변경: STEP05의 최우선은 ML Kit Text Recognition v2 한국어/영어 온디바이스 통계 OCR이다.
-성장 화면은 캡처 자동 등록을 주 동선, 수동 입력을 보조로 전환한다. 현재는 요구/설계 기록이며 OCR 미구현이다.
-STEP04에서는 기존 오류 해결 범위를 유지하고 OCR 코드/UI/스키마 Migration은 STEP05에서 적용한다.
-누적/시점/기간 수치·단위·추정값을 분리하고 불확실한 필드만 확인받으며 명시적 확인 전 저장하지 않는다.
-상세 범위·Migration/중복/실측 검증 기준은 docs/OCR_STEP05_PRIORITY.md를 따른다.
-이 변경은 STEP03 Merge, STEP04 범위 확대, 원격 Push/PR 갱신을 추가 승인한 것으로 해석하지 않는다.
-사용자 데이터·기존 이력·이전 APK를 보존하고 비공개 원문·개인 미디어·키를 공개하지 않는다.
-새 클라우드의 기존 Android 서명 키 경로가 비어 있다. 이번에는 원격의 원본 서명 APK만 복원했다.
-향후 재빌드 전 기존 서명 키의 보존/복원 상태부터 확인하고 다른 키로 생성한 APK를 업데이트 호환으로 보고하지 않는다.
+현재 STEP04 오류 해결·코드 감사·보고된 UI8개 수정·안정성 강화·회귀 테스트·빌드·문서·APK·로컬 커밋이 승인됐다.
+작업 브랜치는 feature/step04-fixes이며 3800207에서 분기했다. 기존 Git 이력/APK/사용자 데이터를 보존한다.
+원격 Push·PR 생성·main Merge·STEP05 착수는 별도 승인 전 금지한다. PR #2는 병합하지 않는다.
+실기기 종합 QA·디버깅은 사용자 결정으로 STEP06 로컬 Codex에서 진행한다.
+사용자 보고 UI 문제와 정적 감사 잠재 결함을 구분하고 이번 기기 실행/캡처/디자인 최종 승인을 주장하지 않는다.
+6개 주요 Fragment·4개 탭·인디고/바이올렛·콘텐츠 발행 방향을 유지한다.
+OCR_STEP05_PRIORITY.md와 커밋3800207을 보존한다. ML Kit OCR은 STEP05 최우선이며 이번 단계는 미착수다.
+STEP04 추가 승인: 이전 서명 키가 없는 클라우드에서 별도 새 Debug 키와 .review applicationIdSuffix를 사용한다.
+검토 APK는 기존 com.jimin.creatorflow와 동시 설치하며 기존 앱 업데이트/데이터 이전을 지원하지 않는다.
+키스토어·비밀번호는 저장소 외부 비공개 경로/환경변수로만 관리한다. STEP05도 같은 정책을 유지한다.
+STEP06에서 장기 서명 키를 확정/안전 백업한다. 기존 앱 삭제/사용자 데이터 초기화는 금지한다.
 격리된 기존 체크아웃을 사용하고 사용자 요청 없이 worktree를 만들지 않는다.
 
 ## 고정 기술

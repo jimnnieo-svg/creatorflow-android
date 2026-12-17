@@ -104,6 +104,7 @@ class ContentDetailFragment : BindingFragment<FragmentContentDetailBinding>(Frag
             h.status.setText(getString(item.status.label), false)
             h.status.setOnItemClickListener { _, _, position, _ ->
                 val selected = PreviewStatus.entries[position]
+                h.status.setText(getString(item.status.label), false)
                 if (selected == PreviewStatus.PUBLISHED) {
                     h.status.setText(getString(item.status.label), false)
                     confirmPublished(item)

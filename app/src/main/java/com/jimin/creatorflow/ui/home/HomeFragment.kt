@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.core.view.isEmpty
 import android.view.View
 import android.content.res.ColorStateList
-import android.widget.LinearLayout
+import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.activityViewModels
@@ -26,8 +26,8 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
     private val model: WorkspaceViewModel by activityViewModels()
     private val header = SingleBindingAdapter(ItemHomeHeaderBinding::inflate)
     private val content = ContentAdapter(::openDetail)
-    private val empty = StateAdapter()
-    private val extraTitle = StateAdapter()
+    private val empty = StateAdapter(compact = true)
+    private val extraTitle = StateAdapter(compact = true)
     private val extra = ContentAdapter(::openDetail)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.homeList.layoutManager = LinearLayoutManager(requireContext())
@@ -58,7 +58,7 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                     h.weekSummary.text = getString(R.string.week_summary_format, monday.toString(), monday.plusDays(6).toString())
                     if (h.weekDays.isEmpty()) repeat(7) {
                         h.weekDays.addView(ItemWeekDayBinding.inflate(layoutInflater, h.weekDays, false).root,
-                            LinearLayout.LayoutParams(resources.getDimensionPixelSize(R.dimen.touch_min), LinearLayout.LayoutParams.WRAP_CONTENT))
+                            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
                     }
                     repeat(7) { index ->
                         val day = monday.plusDays(index.toLong())
@@ -78,9 +78,12 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                     h.selectedDay.text = getString(R.string.selected_day_format, requireContext().dateLabel(date), selected.size)
                     h.openLibrary.setOnClickListener { findNavController().navigate(R.id.action_home_to_list) }
                     listOf(h.instagramSummary to PreviewChannel.INSTAGRAM, h.youtubeSummary to PreviewChannel.YOUTUBE, h.blogSummary to PreviewChannel.BLOG).forEach { (button, channel) ->
-                        button.text = getString(R.string.channel_tile_format, getString(channel.label), items.count { it.channel == channel },
-                            items.count { it.channel == channel && it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate in monday..monday.plusDays(6) })
-                        button.setOnClickListener {
+                        button.channelName.setText(channel.label)
+                        button.channelName.setTextColor(ContextCompat.getColor(requireContext(), channel.color))
+                        button.channelCount.text = getString(R.string.channel_count_compact, items.count { it.channel == channel })
+                        button.channelWeek.text = getString(R.string.channel_week_compact, items.count { it.channel == channel && it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate in monday..monday.plusDays(6) })
+                        button.root.contentDescription = listOf(button.channelName.text, button.channelCount.text, button.channelWeek.text).joinToString(", ")
+                        button.root.setOnClickListener {
                             model.clearFilters(); model.setChannel(channel)
                             findNavController().navigate(R.id.action_home_to_list)
                         }
@@ -90,7 +93,7 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                 extra.submitList(remaining)
                 extraTitle.render(if (remaining.isEmpty()) null else StateSpec(R.string.other_publishing, R.string.additional_publishing))
                 empty.render(previewModeState(state.mode) { model.retry() } ?: if (selected.isEmpty())
-                    StateSpec(R.string.empty_selected_day, R.string.empty_body, R.string.new_content, onAction = { findNavController().navigate(R.id.action_home_to_add) }) else null)
+                    StateSpec(R.string.empty_selected_day, R.string.empty_day_hint, R.string.new_content, onAction = if (items.isEmpty()) ({ findNavController().navigate(R.id.action_home_to_add) }) else null) else null)
             }
         }
     }

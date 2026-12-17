@@ -7,18 +7,18 @@
     <TextView android:id="@+id/hero_counts" style="@style/TextAppearance.CreatorFlow.HeroCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" />
   </LinearLayout>
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface" android:layout_marginTop="@dimen/space_8">
-    <TextView android:id="@+id/week_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/week_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />
+    <TextView android:id="@+id/week_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/week_heading" android:layout_marginBottom="@dimen/space_8" />
     <TextView android:id="@+id/week_summary" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-      <LinearLayout android:id="@+id/week_days" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="@dimen/space_8" />
-    </HorizontalScrollView>
+    <com.jimin.creatorflow.ui.common.WeekCalendarLayout android:id="@+id/week_days" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_8" />
   </LinearLayout>
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="@dimen/space_8">
-    <com.google.android.material.button.MaterialButton android:id="@+id/instagram_summary" style="@style/Widget.CreatorFlow.ChannelTile" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/channel_instagram" android:layout_marginEnd="@dimen/space_4" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/youtube_summary" style="@style/Widget.CreatorFlow.ChannelTile" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/channel_youtube" android:layout_marginEnd="@dimen/space_4" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/blog_summary" style="@style/Widget.CreatorFlow.ChannelTile" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/channel_blog" android:layout_marginEnd="@dimen/space_4" />
+    <include android:id="@+id/instagram_summary" layout="@layout/item_channel_mini" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginEnd="@dimen/space_8" />
+    <include android:id="@+id/youtube_summary" layout="@layout/item_channel_mini" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginEnd="@dimen/space_8" />
+    <include android:id="@+id/blog_summary" layout="@layout/item_channel_mini" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" />
   </LinearLayout>
-  <TextView android:id="@+id/timeline_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/timeline_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="@dimen/space_12" android:baselineAligned="false">
+    <TextView android:id="@+id/timeline_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/timeline_heading" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/open_library" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/open_library" />
+  </LinearLayout>
   <TextView android:id="@+id/selected_day" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-  <com.google.android.material.button.MaterialButton android:id="@+id/open_library" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_library" />
 </LinearLayout>

@@ -13,18 +13,18 @@
     <TextView android:id="@+id/ocr_title" style="@style/TextAppearance.CreatorFlow.WorkspaceTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_title" />
     <TextView android:id="@+id/ocr_note" style="@style/TextAppearance.CreatorFlow.WorkspaceBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_note" />
   </LinearLayout>
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="@dimen/space_8">
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:layout_weight="1" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface">
+  <com.jimin.creatorflow.ui.common.StatPairLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="@dimen/space_8">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false" android:layout_weight="1" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface">
       <TextView android:id="@+id/primary_label" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-      <TextView android:id="@+id/primary_value" style="@style/TextAppearance.CreatorFlow.Statistic" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      <TextView android:id="@+id/primary_value" style="@style/TextAppearance.CreatorFlow.Statistic" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/stat_value_height" android:gravity="center_vertical" android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="18sp" app:autoSizeMaxTextSize="32sp" app:autoSizeStepGranularity="1sp" />
       <TextView android:id="@+id/primary_change" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" />
     </LinearLayout>
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:layout_weight="1" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false" android:layout_weight="1" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface">
       <TextView android:id="@+id/secondary_label" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-      <TextView android:id="@+id/secondary_value" style="@style/TextAppearance.CreatorFlow.Statistic" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      <TextView android:id="@+id/secondary_value" style="@style/TextAppearance.CreatorFlow.Statistic" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/stat_value_height" android:gravity="center_vertical" android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="18sp" app:autoSizeMaxTextSize="32sp" app:autoSizeStepGranularity="1sp" />
       <TextView android:id="@+id/secondary_change" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" />
     </LinearLayout>
-  </LinearLayout>
+  </com.jimin.creatorflow.ui.common.StatPairLayout>
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface" android:layout_marginTop="@dimen/space_8">
     <TextView android:id="@+id/chart_title" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/chart_title" />
     <com.jimin.creatorflow.ui.growth.AreaChartView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="@dimen/chart_height" android:importantForAccessibility="yes" />
