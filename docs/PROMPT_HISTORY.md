@@ -97,3 +97,12 @@ STEP03 main Merge·STEP04는 계속 금지이며 실제 기기 검증 연기는 
 사용자가 지정한 시점은 STEP05 최우선 실제 구현이며 현재 STEP04 오류 해결 범위는 유지한다.
 이번 결과는 요구/사전 설계/추적 갱신이다. 기능 코드/Migration/엔진 실행은 하지 않았고 완료로 보고하지 않는다.
 실제 캡처 정확도·파서 JVM·Android 엔진·Room migration·종합 실기기 QA를 구분해 기록하도록 기준을 추가했다.
+
+## STEP04 실제 요청 — 2026-12-17
+
+목적: 기존 오류 해결/감사에 사용자 보고 UI8개를 반영하고 회귀·APK까지 검증한다.
+추가 승인: 새 Debug 키와 별도 review package, 기존 앱/데이터 보존, 업데이트 호환 미지원.
+실제 수신 원문은 Git 제외 docs/private/STEP04_FIXES_original.txt 및
+STEP04_REVIEW_SIGNING_APPROVAL_original.txt와 저장소 외부 비공개 백업에 보존했다.
+[공개 요약](prompts/STEP04_REQUEST_SUMMARY.md)은 원문이 아니며 OCR 원문/3800207은 변경하지 않았다.
+작업 결과·기술 결정·실제 Lint 오류·테스트·남은 기기 확인은 STEP04_REPORT.md/STEP04_CODE_AUDIT.md/TEST_REPORT.md 참조.

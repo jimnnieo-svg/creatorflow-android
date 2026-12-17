@@ -188,3 +188,20 @@ U/R 행은 이전 UI 단계 기록이며 S 행은 현재 실제 기능과 검증
 | O10 | 홈/차트 기준·단위·기간 시리즈 분리 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
 | O11 | 파서 JVM과 실제 엔진 정확도 증거 분리 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
 | O12 | 실제 한국어/영어 통계 캡처 엔진·migration 실행 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT RUN |
+
+## STEP04 추가 추적 — 2026-12-17
+
+| ID | 요구사항 | 구현/증거 | 상태 |
+|---|---|---|---|
+| E04-U01~08 | 사용자 보고 UI8항목 수정 | STEP04_CODE_AUDIT.md U표, XML/Kotlin 실제 변경 | IMPLEMENTED |
+| E04-A01~09 | 감사 잠재 결함 안정성 보강 | revision/상태/파일/알림/lifecycle 방어 | IMPLEMENTED |
+| E04-JVM | 기존114+신규15 회귀 | JUnit XML129개, 실패0 | VERIFIED (JVM 범위) |
+| E04-DDL | Room v1 호스트 DDL | SQLite10개, schema 바이트 동일 | VERIFIED (호스트 한정) |
+| E04-BUILD | 앱/Lint/계측APK | 네 Gradle 태스크 성공, Lint0/0, 계측43개 컴파일 | VERIFIED (빌드 한정) |
+| E04-DEVICE | 실제 Room/UI/OS/설치·알림·재생 | DEVICE_QA_STEP04.md | NOT RUN |
+| E04-SIGN | 새 검토용 별도 패키지/키 | STEP04_SIGNING_POLICY.md, 서명/Manifest 실측 | VERIFIED (정적 서명) |
+| E04-GIT | 로컬 변경 및 커밋 | feature/step04-fixes,3800207 보존 | IMPLEMENTED (원격 미반영) |
+| E05-OCR | OCR 우선순위/실제 구현 | 기존 OCR_STEP05_PRIORITY.md 보존 | NOT STARTED (구현) |
+
+교수님 과제 Native/6화면/Navigation/RecyclerView/Room6테이블/프롬프트·실제 오류 기록 대응은 유지한다.
+실기기 시연·최종 PDF·미제공 중간 기획안 대조는 이번 단계에서 충족 완료로 바꾸지 않는다.

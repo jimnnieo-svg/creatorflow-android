@@ -34,3 +34,10 @@ API26 호환 호출의 Kotlin DEPRECATION 억제는 이 작은 호환 함수에�
 
 JVM SafeFiles11개와 규칙 검증 PASS. Android 실제 provider/메타데이터 테스트2개를 작성·컴파일했다.
 실제 URI/대용량·저장 공간·코덱·재생·회전·사진 확대 런타임 QA는 NOT RUN, STEP06 대상이다.
+
+## STEP04
+
+withContext(IO)에서 복사를 끝냈지만 결과 전달 시 취소되는 경로에서도 완료 경로를 바깥에서 추적하고
+NonCancellable IO로 새 내부 복사본을 정리한다. 기존 원본/기존 정상 첨부는 먼저 삭제하지 않는다.
+importing 중 외부 draft 편집은 방어하고 성공한 importer만 draft를 반영한다.
+기존 SafeFiles11개 JVM 회귀는 유지. 실제 Android importer/재생/공유·취소 race는 NOT RUN.

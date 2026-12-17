@@ -38,3 +38,9 @@ flowchart TD
 툴바와 시스템 Back은 같은 OnBackPressedDispatcher 흐름을 사용하고 미저장 입력은 확인한다.
 상세 누락 ID는 오류 상태와 이전 화면으로 복구한다.
 실제 알림 PendingIntent의 냉시작 상세 이동은 REMINDER_DESIGN의 후속 설계이며 현재 시스템 예약은 없다.
+
+## STEP04
+
+6개 Fragment/4탭/기존 graph는 유지했다. 같은 contentId의 알림 재진입은 현재 상세에 머문다.
+성과 입력은 FragmentManager가 복원하는 DialogFragment/자식 MaterialDatePicker이며 별도 앱 화면을 추가하지 않았다.
+키보드 표시 시 하단 탭을 숨기고 root에서 IME/system inset을 적용한다. 실제 이동/키보드 검증 NOT RUN.

@@ -1,0 +1,43 @@
+/workspace/creatorflow-android/app/src/main/res/values/strings.xml:210: Error: The resource R.string.channel_tile_format appears to be unused [UnusedResources]
+  <string name="channel_tile_format">%1$s · 전체 %2$d건\n이번 주 예정 %3$d건</string>
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/creatorflow-android/app/src/main/res/values/strings.xml:258: Error: The resource R.string.metric_overwrite_body appears to be unused [UnusedResources]
+    <string name="metric_overwrite_body">동일 채널·날짜·지표의 기존 수치를 새 값으로 수정할까요?</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/creatorflow-android/app/src/main/res/values/styles.xml:89: Error: The resource R.style.Widget_CreatorFlow_ChannelTile appears to be unused [UnusedResources]
+  <style name="Widget.CreatorFlow.ChannelTile" parent="Widget.Material3.Button.OutlinedButton">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/workspace/creatorflow-android/app/src/main/res/layout/dialog_metric.xml:2: Error: This namespace declaration is redundant [RedundantNamespace]
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RedundantNamespace":
+   In Android XML documents, only specify the namespace on the root/document
+   element. Namespace declarations elsewhere in the document are typically
+   accidental leftovers from copy/pasting XML from other files or
+   documentation.
+
+/workspace/creatorflow-android/app/src/main/res/layout/dialog_metric.xml:2: Error: Unused namespace declaration xmlns:android; already declared on the root element [UnusedNamespace]
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedNamespace":
+   Unused namespace declarations take up space and require processing that is
+   not necessary
+
+5 errors, 0 warnings

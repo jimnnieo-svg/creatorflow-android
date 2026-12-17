@@ -1,6 +1,6 @@
 # 실제 프로젝트 파일
 
-STEP03 코드/증빙과 STEP05 OCR 요구·사전 설계를 포함한다. OCR 구현 완료를 뜻하지 않는다. private·SDK·캐시·APK는 제외한다.
+STEP04 소스/실제 증빙과 STEP05 OCR 요구·사전 설계만 포함한다. OCR은 미구현. private·SDK·캐시·APK는 제외한다.
 
 ```text
 .gitignore
@@ -12,12 +12,14 @@ app/src/androidTest/java/com/jimin/creatorflow/CoreUiWorkflowTest.kt
 app/src/androidTest/java/com/jimin/creatorflow/MediaAndroidTest.kt
 app/src/androidTest/java/com/jimin/creatorflow/NavigationSmokeTest.kt
 app/src/androidTest/java/com/jimin/creatorflow/RoomRepositoryTest.kt
+app/src/androidTest/java/com/jimin/creatorflow/Step04UiRegressionTest.kt
 app/src/main/AndroidManifest.xml
 app/src/main/java/com/jimin/creatorflow/CreatorFlowApp.kt
 app/src/main/java/com/jimin/creatorflow/MainActivity.kt
 app/src/main/java/com/jimin/creatorflow/data/AppDatabase.kt
 app/src/main/java/com/jimin/creatorflow/data/CoreRules.kt
 app/src/main/java/com/jimin/creatorflow/data/Entities.kt
+app/src/main/java/com/jimin/creatorflow/data/MetricWriteResult.kt
 app/src/main/java/com/jimin/creatorflow/data/WorkspaceDao.kt
 app/src/main/java/com/jimin/creatorflow/data/WorkspaceRepository.kt
 app/src/main/java/com/jimin/creatorflow/media/MediaStore.kt
@@ -33,13 +35,16 @@ app/src/main/java/com/jimin/creatorflow/ui/add/ContentAddFragment.kt
 app/src/main/java/com/jimin/creatorflow/ui/add/EditorViewModel.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/Accessibility.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/BindingFragment.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/CalendarLayoutPolicy.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/MediaDialog.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/MediaImages.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/NavigationDestinations.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/PublishingActions.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/PublishingPresentation.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/RecyclerSections.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/StatPairLayout.kt
 app/src/main/java/com/jimin/creatorflow/ui/common/UiFormatting.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/WeekCalendarLayout.kt
 app/src/main/java/com/jimin/creatorflow/ui/detail/ContentDetailFragment.kt
 app/src/main/java/com/jimin/creatorflow/ui/growth/AreaChartView.kt
 app/src/main/java/com/jimin/creatorflow/ui/growth/ChartRules.kt
@@ -89,6 +94,7 @@ app/src/main/res/layout/fragment_content_list.xml
 app/src/main/res/layout/fragment_growth_insights.xml
 app/src/main/res/layout/fragment_home.xml
 app/src/main/res/layout/item_channel.xml
+app/src/main/res/layout/item_channel_mini.xml
 app/src/main/res/layout/item_checklist.xml
 app/src/main/res/layout/item_content.xml
 app/src/main/res/layout/item_detail_footer.xml
@@ -130,6 +136,7 @@ app/src/test/java/com/jimin/creatorflow/PublishingRulesTest.kt
 app/src/test/java/com/jimin/creatorflow/ReminderPolicyTest.kt
 app/src/test/java/com/jimin/creatorflow/SafeFilesTest.kt
 app/src/test/java/com/jimin/creatorflow/ScreenStructureTest.kt
+app/src/test/java/com/jimin/creatorflow/Step04RegressionTest.kt
 app/src/test/java/com/jimin/creatorflow/ui/preview/GrowthFixtures.kt
 app/src/test/java/com/jimin/creatorflow/ui/preview/MediaExamples.kt
 app/src/test/java/com/jimin/creatorflow/ui/preview/PreviewFixtures.kt
@@ -141,6 +148,7 @@ docs/DEMO_SCRIPT.md
 docs/DEVELOPMENT_LOG.md
 docs/DEVICE_QA_STEP02R.md
 docs/DEVICE_QA_STEP03.md
+docs/DEVICE_QA_STEP04.md
 docs/ERROR_LOG.md
 docs/FINAL_REPORT.md
 docs/GROWTH_INSIGHTS_DESIGN.md
@@ -164,6 +172,10 @@ docs/STEP02_REDESIGN_REPORT.md
 docs/STEP02_REPORT.md
 docs/STEP03_PUBLICATION_REPORT.md
 docs/STEP03_REPORT.md
+docs/STEP04_CHANGED_FILES.txt
+docs/STEP04_CODE_AUDIT.md
+docs/STEP04_REPORT.md
+docs/STEP04_SIGNING_POLICY.md
 docs/TEST_REPORT.md
 docs/branding/creatorflow-icon.svg
 docs/evidence/step01/TEST-com.jimin.creatorflow.NavigationContractTest.xml
@@ -276,6 +288,42 @@ docs/evidence/step03/requirements-counts.json
 docs/evidence/step03/security-summary.json
 docs/evidence/step03/testDebugUnitTest.log
 docs/evidence/step03/verification-summary.json
+docs/evidence/step04/apk-badging.log
+docs/evidence/step04/apk-metadata.json
+docs/evidence/step04/apk-permissions.log
+docs/evidence/step04/apk-signature.log
+docs/evidence/step04/artifact-signature.log
+docs/evidence/step04/assembleDebug.log
+docs/evidence/step04/assembleDebugAndroidTest.log
+docs/evidence/step04/commands.json
+docs/evidence/step04/device-capability.log
+docs/evidence/step04/initial-assembleDebug.log
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.CoreRulesTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.DesignContrastTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.GrowthActualDataTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.PublishingRulesTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.ReminderPolicyTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.SafeFilesTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.Step04RegressionTest.xml
+docs/evidence/step04/lint-final.txt
+docs/evidence/step04/lint-final.xml
+docs/evidence/step04/lint-first-failed.txt
+docs/evidence/step04/lintDebug.log
+docs/evidence/step04/remote-refs-readonly.log
+docs/evidence/step04/security-scan.json
+docs/evidence/step04/source-revision.json
+docs/evidence/step04/sqlite-ddl.log
+docs/evidence/step04/test-summary.json
+docs/evidence/step04/testDebugUnitTest.log
+docs/evidence/step04/validation-final-success.log
+docs/evidence/step04/validation-first-failed.log
+docs/evidence/step04/validation-second-success.log
 docs/prompts/COMMON_GUIDELINES.md
 docs/prompts/OCR_STEP05_PRIORITY.md
 docs/prompts/STEP01.md
@@ -285,6 +333,7 @@ docs/prompts/STEP02R.md
 docs/prompts/STEP02R_PUBLICATION_QA_APPROVAL.md
 docs/prompts/STEP03.md
 docs/prompts/STEP03_PUBLICATION_APPROVAL.md
+docs/prompts/STEP04_REQUEST_SUMMARY.md
 docs/requirements/OCR_STEP05_STATUS.json
 gradle.properties
 gradle/libs.versions.toml

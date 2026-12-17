@@ -143,3 +143,15 @@ STEP04 기존 오류 해결 범위를 유지하고 STEP05 P0를 ML Kit Text Reco
 OCR_STEP05_PRIORITY.md는 설계이고 실제 Kotlin/XML/라이브러리/Room v1/배포 APK는 변경하지 않았다.
 실제 통계 캡처 세트 미제공, Android 엔진/정확도/새 migration은 NOT RUN/NOT STARTED다.
 가상 결과/가짜 오류/새 테스트 PASS를 만들지 않았고 원문은 비공개 보존했다. 원격 Push/PR/main Merge는 하지 않는다.
+
+## STEP04 — 2026-12-17 (Asia/Seoul)
+
+- 사용자 승인 범위에서 feature/step04-fixes를3800207에서 생성했다. 원격 작업/STEP05는 하지 않는다.
+- 사용자 보고 UI8개를 수정하고 별도 정적 감사 잠재 결함 A01~A09를 보강했다. 상세는 STEP04_CODE_AUDIT.md.
+- 성과 revision 확인·삭제 transaction, 발행 상태 안전성, 알림 claim rollback, lifecycle ticker, 가져오기 취소/편집 방어, 중복 상세 진입을 수정했다.
+- 기존114 JVM 테스트 유지, 새15개 추가. Android43개는 컴파일만 하며 실제 실행0.
+- 첫 Lint 실패5건은 사용하지 않는 리소스/중복 namespace였다. 제거 후 오류·경고0. 실패/성공 로그 보존.
+- 기존 키 부재로 추가 승인된 .review 별도 키/패키지 APK 생성. 원본STEP03 APK SHA 그대로 보존. 기존 앱 업데이트 미지원.
+- Room6테이블/v1 JSON은 기준 커밋과 바이트 동일. 데이터 삭제/마이그레이션/가상 OCR 미실행.
+- OCR 우선순위 문서 SHA와3800207 유지. 원문2개 비공개 보존, 공개본은 요청 요약만 기록.
+- 기기 QA는 STEP06 연기 유지. 이번 UI 실기기 재검수·디자인 최종 승인 아님.

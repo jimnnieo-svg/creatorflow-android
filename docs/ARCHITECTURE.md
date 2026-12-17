@@ -69,3 +69,13 @@ ExifInterface1.3.7은 카메라 사진의 EXIF 방향/반전을 바로잡기 위
 Room testing2.7.2는 DB와 같은 버전의 계측 테스트 지원이다. 차트 라이브러리·DI·네트워크 라이브러리는 추가하지 않았다.
 AAR 메타데이터·KSP·JVM target17·최종 빌드/Lint로 호환을 확인했다. Android 실행은 NOT RUN이다.
 버전2/0.3.0은 기존 Debug versionCode1 위 업데이트 조건을 유지하기 위한 앱 버전 변경이다.
+
+## STEP04 안정성 변경
+
+Room v1 Entity/스키마는 동일하다. MetricRecord에 PK/revision을 노출하고 Repository가
+MetricWriteResult(Saved/Conflict)와 MetricRevision으로 확인 시점의 변경만 저장한다. 삭제도 revision transaction.
+UI는 관리형 MetricEditorDialog→WorkspaceViewModel.write→Repository 순서, Fragment의 직접 DB 접근 없음.
+날짜는 MaterialDatePicker UTC day→LocalDate, 회전 draft Bundle 보존.
+MainActivity가 system/IME inset을 단독 소유하며 WeekCalendarLayout/StatPairLayout이 폭/글꼴에 대응한다.
+미디어 결과 전달 취소의 보상 정리, 알림 권한 race의 조건부 claim 해제, resume/pause ticker를 추가했다.
+Debug review suffix/서명 정책은 STEP04_SIGNING_POLICY.md. 새 라이브러리·버전 변경·OCR 구현 없음.

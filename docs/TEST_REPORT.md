@@ -294,3 +294,26 @@ v1→확장 스키마 migration 구현/실행 NOT STARTED/NOT RUN이다.
 실제 통계 캡처 세트가 없고 기존 UI 시안은 엔진 자료가 아니다.
 기존114/DDL10/Lint0/0/계측34 컴파일은 과거 STEP03 증거이며 OCR 성공 증거가 아니다.
 문서/로컬 상태·비공개 원문 제외·앱 빌드 입력 불변만 확인한다. Gradle/Android 테스트는 재실행하지 않는다.
+
+## STEP04 — 2026-12-17 Asia/Seoul
+
+최종 소스 `992fd117b4f81604127696f34f45d7fb9d9b24fa`의 `./gradlew assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest` 종료0.
+개별 네 명령도 실제 실행해 로그 보존, UP-TO-DATE 실행을 추가 테스트로 집계하지 않았다.
+
+| 검증 | 결과 | 증거 |
+|---|---|---|
+| JVM testDebugUnitTest | PASS 129 / fail0 error0 skipped0 | evidence/step04/junit, test-summary.json |
+| 기존/신규 JVM | 기존114 유지 + 신규15 | Step04RegressionTest15개 |
+| Lint | PASS 0 errors / 0 warnings | lint-final.xml/txt |
+| 앱 APK | PASS 서명/Manifest 확인 | apk-metadata.json, apk-signature.log, apk-permissions.log |
+| 계측 APK | PASS 43개 컴파일 | assembleDebugAndroidTest.log |
+| 실제 계측 실행 | NOT RUN 0개 | DEVICE_QA_STEP04.md |
+| 호스트 SQLite DDL | PASS 10개 | sqlite-ddl.log; Android 검증 아님 |
+| 실제 UI/설치/알림·재생·공유/Room | NOT RUN | STEP06 로컬 QA |
+
+신규 JVM15: 캘린더4, 성과 확인 snapshot6, 발행 상태5. 기존114개 테스트 파일/검증 유지.
+계측34→43: 기존 테스트를 새 Material 피커/MetricWriteResult로 이전했고 Room5/UI측정3/Dialog회전1 추가.
+최초 Lint5오류 실패 원문과 성공 원문을 보존했다. 룰 비활성화/테스트 삭제로 통과시키지 않았다.
+실제 Android43개를 실행했다고 보고하지 않는다. ADB 시작은 read-only 홈으로 실패했으며 기기 조회 성공이 아니다.
+최종 APK `d60c45267720fcfdb4947ea6136849921b68bd4b5979281864a203ac99255305` / 12,151,146 bytes / `.review` 새 서명. 기존 앱 업데이트 미지원.
+새 앱과 동시 설치/스마트폰 UI 개선은 구성/코드 기준이며 실제 설치·디자인 검증 NOT RUN.

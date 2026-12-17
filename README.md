@@ -3,6 +3,23 @@
 콘텐츠를 준비하는 순간부터, 발행하는 순간까지.
 크리에이터를 위한 오프라인 콘텐츠 발행 워크스페이스. STEP03에서 STEP02-R의6개 화면/4개 탭을 실제 Room·미디어·발행 지원·알림·수동 성과 기록에 연결했다.
 
+## 현재 검토본 — STEP04
+
+사용자 보고 UI8개 및 정적 감사 잠재 결함9개를 수정했다. [상세 보고](docs/STEP04_REPORT.md),
+[UI/코드 감사](docs/STEP04_CODE_AUDIT.md), [검토 APK 서명](docs/STEP04_SIGNING_POLICY.md)을 참고한다.
+JVM129개(기존114+신규15)·호스트 SQLite10개 통과, Lint0/0, 앱/계측 APK 빌드 성공.
+Android 계측43개는 컴파일만 했으며 실기기 실행·UI 최종 검수는 NOT RUN(STEP06).
+
+Debug는 `com.jimin.creatorflow.review`, `CreatorFlow 검토`, `0.4.0-review`(code3)다.
+새 키/별도 패키지로 기존 앱과 동시 설치 가능한 구성이고 **기존 앱 업데이트는 지원하지 않는다**.
+기존 앱과 데이터를 삭제하지 않는다. 실제 동시 설치 NOT RUN. 키/비밀번호는 외부 환경에서만 읽는다.
+Windows에서 외부 서명 환경이 없으면 PC 기본 Debug 키를 사용하므로 클라우드 검토본과 서명이 다를 수 있다.
+
+STEP04 APK 12,151,146 bytes / SHA-256 `d60c45267720fcfdb4947ea6136849921b68bd4b5979281864a203ac99255305`.
+클라우드 검토 산출물은 저장소 외부 creatorflow-artifacts/step04에 보존했다. 이번 원격 배포는 미승인/미실행.
+OCR_STEP05_PRIORITY.md/3800207은 보존했으며 OCR 구현·STEP05 착수·원격 Push/PR/Merge를 하지 않았다.
+아래 STEP03 검증/다운로드 기록은 당시의 원본 APK에 대한 이력이다.
+
 ## 현재 동작
 
 홈의 제작 상태/지연·주간 캘린더·채널별 수량, 보관함의 복합 검색, 등록/수정/삭제,

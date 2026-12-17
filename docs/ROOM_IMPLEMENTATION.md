@@ -47,3 +47,10 @@ createdAt을 보존하고 updatedAt을 갱신하며 OCR 행을 생성하지 않�
 검증: KSP/스키마 컴파일 PASS. export DDL 호스트 SQLite10개 PASS.
 RoomRepositoryTest26개를 작성/컴파일했으며 Android Room/SQLite·재개방·실제 transaction 실행은 NOT RUN이다.
 호스트 DDL 테스트는 Android Room 실행 증거가 아니다.
+
+## STEP04
+
+Entity/v1 export JSON은3800207과 바이트 동일, Migration/초기화 없음.
+MetricRecord PK/updatedAt과 MetricRevision으로 성과 overwrite/deletion 경합을 DB transaction 안에서 재검사한다.
+알림 releaseReminderClaim은 id/예약시각/claim시각이 모두 같은 경우만 deliveredAt을 null로 돌린다.
+RoomRepositoryTest26→31개(신규5). 컴파일만 성공했고 실제 Android Room 실행은 NOT RUN.

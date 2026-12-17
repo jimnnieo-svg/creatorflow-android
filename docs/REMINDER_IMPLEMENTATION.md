@@ -33,3 +33,11 @@ NotificationChannel/NotificationCompat는 제목·채널·예정 시각·남은 
 시간대·후보/오래된 알림·Long 식별 규칙은 JVM에서 검증했다.
 DB claim/시각 변경/비활성 보존의 Room 계측은 작성·컴파일만 했다.
 실제 AlarmManager 호출·권한 거부/허용·전달/클릭·재부팅/절전은 NOT RUN/STEP06이다.
+
+## STEP04
+
+notify 직전 권한이 거부되는 SecurityException에서 같은 claim을 조건부 rollback한다.
+새 claim/변경된 예약의 deliveredAt을 지우지 않는다. Room 회귀 테스트를 추가했으며 실행은 NOT RUN.
+같은 콘텐츠 알림을 여러 번 탭해도 같은 상세를 쌓지 않도록 했다.
+프로세스가 claim 후 종료되는 경우 전달을 보장하지 않으며 exactly-once/정확 수신을 주장하지 않는다.
+실제 OS 알림/권한/부팅/Doze QA는 STEP06에서 진행한다.

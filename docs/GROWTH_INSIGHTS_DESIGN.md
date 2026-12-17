@@ -57,3 +57,10 @@ Path/Paint를 재사용하고 shader는 onSizeChanged에서 준비해 onDraw 객
 현재 채널·지표·7/30일 필터, 기록 없음/예시 복원 UI를 제공한다.
 OCR 카드는 구현 예정으로 표시하며 이미지 선택이나 인식은 하지 않는다.
 STEP03에서 날짜별 수동 기록을 연결하고 STEP05에서 OCR 후보 확인→사용자 승인→저장을 검토한다.
+
+## STEP04
+
+통계 카드 동일 높이/값 영역, 좁은 화면·큰 글자 세로 전환. 수동 기록 창은 커스텀 Material DialogFragment로
+여백/필드/버튼/날짜 피커/회전 복원을 정리했다. 중복 기록은 확인 snapshot의 revision이 일치할 때만 덮어쓴다.
+ML Kit/OCR 카드/추가 지표/스키마 확장은 아직 구현하지 않았다. 기존 OCR_STEP05_PRIORITY.md를 보존한다.
+실제 UI와 실제 통계 스크린샷 기반 OCR 정확도 검증은 이번 단계 NOT RUN.
