@@ -1,0 +1,34 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/ocr_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/screen_margin" android:paddingEnd="@dimen/space_8" android:baselineAligned="false">
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" style="@style/TextAppearance.CreatorFlow.Section" android:text="@string/ocr_workspace" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/close_ocr" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ocr_close" />
+  </LinearLayout>
+  <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="false" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/TextAppearance.CreatorFlow.Caption" android:text="@string/ocr_local_note" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/pick_images" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_pick" />
+      <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/ocr_progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+      <TextView android:id="@+id/ocr_status" style="@style/TextAppearance.CreatorFlow.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12" android:accessibilityLiveRegion="polite" />
+      <TextView android:id="@+id/ocr_message" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/cancel_processing" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_cancel" />
+      <LinearLayout android:id="@+id/image_controls" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+          <com.google.android.material.button.MaterialButton android:id="@+id/previous_image" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ocr_previous" />
+          <TextView android:id="@+id/image_number" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/next_image" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ocr_next" />
+        </LinearLayout>
+        <com.jimin.creatorflow.ocr.CropPreviewView android:id="@+id/crop_preview" android:layout_width="match_parent" android:layout_height="@dimen/ocr_preview_height" android:contentDescription="@string/ocr_preview" android:importantForAccessibility="yes" android:focusable="true" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/center_crop" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_center" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+          <com.google.android.material.button.MaterialButton android:id="@+id/rotate_image" style="@style/Widget.CreatorFlow.OutlineButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/ocr_rotate" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/crop_image" style="@style/Widget.CreatorFlow.OutlineButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="@dimen/space_8" android:text="@string/ocr_crop" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/reset_image" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_reset" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/retry_ocr" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_analyze" />
+      </LinearLayout>
+      <LinearLayout android:id="@+id/result_cards" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/manual_fallback" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_manual" />
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+  <com.google.android.material.button.MaterialButton android:id="@+id/save_ocr" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/screen_margin" android:text="@string/ocr_save" />
+</LinearLayout>

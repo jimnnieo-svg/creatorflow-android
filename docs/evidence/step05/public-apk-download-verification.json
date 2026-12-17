@@ -1,0 +1,17 @@
+{
+  "artifact_branch": "artifacts/step05-review",
+  "artifact_commit": "d0260b97465654b778125686ad84562d3342de39",
+  "download_url": "https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/d0260b97465654b778125686ad84562d3342de39/CreatorFlow-step05-review-debug.apk",
+  "package": "com.jimin.creatorflow.review",
+  "version_name": "0.5.0-review",
+  "version_code": 4,
+  "bytes": 56356918,
+  "sha256": "63cec316fa22b5103df9ad522088b1ef13a11916e25f7ab1552e4b759b223e97",
+  "public_download_sha256_matches_local_build": true,
+  "full_byte_comparison": "identical (cmp exit 0)",
+  "apksigner_verify_public": "PASS",
+  "apksigner_verify_local": "PASS",
+  "certificate_sha256": "0b3104b7ad80fda56fc22c993d68e43cb98a8c6c534a986246249a9a38fca1be",
+  "same_certificate_as_step04_review": true,
+  "actual_install_or_update_test": "NOT RUN"
+}

@@ -10,8 +10,8 @@ android {
         applicationId = "com.jimin.creatorflow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.4.0"
+        versionCode = 4
+        versionName = "0.5.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     // Optional external credentials keep Windows/local Debug builds usable without private files.
@@ -28,6 +28,7 @@ android {
         resValue("string", "app_name", "CreatorFlow 검토")
         if (reviewStore != null) signingConfig = signingConfigs.getByName("review")
     }
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     buildFeatures { viewBinding = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -55,10 +56,13 @@ dependencies {
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui)
     implementation(libs.exif)
+    implementation(libs.mlkit.latin)
+    implementation(libs.mlkit.korean)
     testImplementation(libs.junit)
     androidTestImplementation(libs.room.testing)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.runner)
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.espresso.core)
+
 }

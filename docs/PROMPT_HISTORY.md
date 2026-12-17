@@ -111,3 +111,13 @@ STEP04_REVIEW_SIGNING_APPROVAL_original.txt와 저장소 외부 비공개 백업
 목적: 최종 검토/회귀·충돌·보안 확인 후 feature Push·PR·main Merge·검토 APK 배포.
 원문은 docs/private/STEP04_PUBLICATION_APPROVAL_original.txt 및 별도 비공개 백업에 보존했다.
 공개 기록 prompts/STEP04_PUBLICATION_APPROVAL.md는 요약이다. STEP05 미착수/기존 APK·데이터 보존/실기기 NOT RUN을 유지한다.
+
+## STEP05 OCR 구현 실제 요청 — 2026-12-17
+
+목적: 수동 입력 중심 성장 UX를 온디바이스 캡처 인식·확인·실제 저장 중심으로 구현한다.
+추가 조건: bundled ko/Latin, 현재 .review 서명 유지, API 수집 계층 분리/실제 인증 제외,
+기존129개/데이터/키/APK 보존·명시적 Migration·실제 엔진과 parser 검증 구분.
+실제 입력 원문은 docs/private/STEP05_OCR_IMPLEMENTATION_original.txt와 비공개 외부 백업에 보존.
+공개 요약 prompts/STEP05_REQUEST_SUMMARY.md는 원문이 아니다.
+AI 실제 결과/선정 이유/발생 오류·수정/검증/추가 확인은 STEP05_REPORT.md/ERROR_LOG.md/TEST_REPORT.md에 기록.
+원격 작업 및 STEP06은 승인받지 않았고 진행하지 않는다.

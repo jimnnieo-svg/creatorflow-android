@@ -1,6 +1,7 @@
 package com.jimin.creatorflow.data
 
 import androidx.room.*
+import com.jimin.creatorflow.ocr.*
 import com.jimin.creatorflow.ui.preview.*
 
 @Entity(tableName = "channels", indices = [Index(value = ["type"], unique = true)])
@@ -53,13 +54,31 @@ data class ReminderEntity(
 )
 @Entity(tableName = "channel_metrics", foreignKeys = [ForeignKey(entity = ChannelEntity::class,
     parentColumns = ["id"], childColumns = ["channelId"], onDelete = ForeignKey.RESTRICT)],
-    indices = [Index("channelId"), Index(value = ["channelId", "recordedDate", "metricType"], unique = true),
+    indices = [Index("channelId"), Index(value = ["channelId", "metricType", "measurementKey"], unique = true),
         Index(value = ["recordedDate", "metricType"])])
 data class MetricEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0, val channelId: Long, val recordedDate: String,
     val metricType: GrowthMetric, val metricValue: Long, val source: MetricSource = MetricSource.MANUAL,
     val createdAt: Long, val updatedAt: Long,
+    @ColumnInfo(defaultValue = "'CUMULATIVE_SNAPSHOT'") val measurementKind: MeasurementKind = Measurement.defaultKind(metricType),
+    @ColumnInfo(defaultValue = "'COUNT'") val unit: MetricUnit = MetricUnit.COUNT,
+    val periodStart: String? = null, val periodEnd: String? = null,
+    @ColumnInfo(defaultValue = "''") val measurementKey: String = Measurement.key(measurementKind,recordedDate,periodStart,periodEnd),
+    @ColumnInfo(defaultValue = "0") val isEstimated: Boolean = false,
+    @ColumnInfo(defaultValue = "''") val rawNumberText: String = "",
+    val collectionRef: String? = null,
 )
+@Entity(tableName = "ocr_imports", foreignKeys = [ForeignKey(entity = ChannelEntity::class,parentColumns = ["id"],childColumns = ["channelId"],onDelete = ForeignKey.RESTRICT)],
+    indices = [Index(value = ["screenshotSha256"],unique = true),Index("channelId")])
+data class OcrImportEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val screenshotSha256: String,
+    val channelId: Long, val confirmedAt: Long, val engineVersion: String)
+@Entity(tableName = "ocr_import_metrics", foreignKeys = [
+    ForeignKey(entity = OcrImportEntity::class,parentColumns = ["id"],childColumns = ["importId"],onDelete = ForeignKey.CASCADE),
+    ForeignKey(entity = MetricEntity::class,parentColumns = ["id"],childColumns = ["metricId"],onDelete = ForeignKey.CASCADE)],
+    indices = [Index(value = ["importId","metricId"],unique = true),Index("metricId")])
+data class OcrEvidenceEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val importId: Long, val metricId: Long,
+    val rawLabel: String, val rawNumberText: String, val bounds: String, val editedFields: String,
+    @ColumnInfo(defaultValue = "''") val annotations: String = "")
 data class ContentBundle(
     @Embedded val content: ContentEntity,
     @Relation(parentColumn = "channelId", entityColumn = "id") val channel: ChannelEntity,
@@ -68,6 +87,10 @@ data class ContentBundle(
     @Relation(parentColumn = "id", entityColumn = "contentId") val reminders: List<ReminderEntity>,
 )
 class Converters {
+    @TypeConverter fun kind(value: String): MeasurementKind = MeasurementKind.valueOf(value)
+    @TypeConverter fun kind(value: MeasurementKind): String = value.name
+    @TypeConverter fun unit(value: String): MetricUnit = MetricUnit.valueOf(value)
+    @TypeConverter fun unit(value: MetricUnit): String = value.name
     @TypeConverter fun channel(value: String): PreviewChannel = PreviewChannel.valueOf(value)
     @TypeConverter fun channel(value: PreviewChannel): String = value.name
     @TypeConverter fun type(value: String): PreviewType = PreviewType.valueOf(value)

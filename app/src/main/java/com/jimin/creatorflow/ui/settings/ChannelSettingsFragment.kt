@@ -39,7 +39,7 @@ class ChannelSettingsFragment : BindingFragment<FragmentChannelSettingsBinding>(
                 channels.submitList(PreviewChannel.entries.map { channel ->
                     val items = data.filter { it.channel == channel }
                     val row = rows.find { it.type == channel }
-                    val latest = state.metrics.filter { it.channel == channel && it.metric == GrowthMetric.VIEWS }.maxByOrNull { it.date }
+                    val latest = state.metrics.filter { it.channel == channel && it.metric == GrowthMetric.VIEWS && it.kind == com.jimin.creatorflow.ocr.MeasurementKind.CUMULATIVE_SNAPSHOT }.maxByOrNull { it.date }
                     ChannelSummary(channel, items.size, items.count { it.status == PreviewStatus.PUBLISHED }, latest?.value ?: 0, row?.name.orEmpty(), row?.accountName.orEmpty())
                 })
                 footer.render { f ->

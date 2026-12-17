@@ -1,0 +1,14 @@
+{
+  "source_commit": "8d4844e988f0c24c1b2cf9b3cc3851857bcea167",
+  "base_main": "9e1676c46ecbc20e564db72d311c936aafa0b453",
+  "branch": "feature/step05-ocr",
+  "room_version": 2,
+  "schema1_sha256": "18e24c40fa6f3f91191f04b8fa5004d0567661a86fcff83ec869889da02fa618",
+  "schema2_sha256": "707e3fcb0e0541f9b131df44a09141e2c1ccfaf4f2adb028bd99899d9e6ea751",
+  "OCR_engine_executions": 0,
+  "actual_capture_dataset": 0,
+  "remote_push": "NOT PERFORMED",
+  "PR": "NOT PERFORMED",
+  "main_merge": "NOT PERFORMED",
+  "STEP06": "NOT STARTED"
+}

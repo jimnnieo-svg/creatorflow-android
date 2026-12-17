@@ -3,6 +3,9 @@ package com.jimin.creatorflow
 import android.graphics.Color
 import android.os.Bundle
 import android.content.Intent
+import android.net.Uri
+import androidx.core.content.IntentCompat
+import com.jimin.creatorflow.ocr.*
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.Lifecycle
@@ -29,6 +32,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private var isTopLevel = true
     private val model: WorkspaceViewModel by viewModels()
+    private val ocr: OcrSessionViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
@@ -46,7 +50,7 @@ class MainActivity : AppCompatActivity() {
         }
         binding.bottomNavigation.setupWithNavController(controller)
         applyInsets()
-        if (savedInstanceState == null) binding.root.post { openContent(intent) }
+        if (savedInstanceState == null) binding.root.post { if (!openSharedImages(intent)) openContent(intent) }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) {
             model.error.collect { message -> if (message != null) { Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).show(); model.error.value = null } }
         } }
@@ -60,7 +64,24 @@ class MainActivity : AppCompatActivity() {
             ViewCompat.requestApplyInsets(binding.root)
         }
     }
-    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); openContent(intent) }
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); if (!openSharedImages(intent)) openContent(intent) }
+    private fun openSharedImages(intent: Intent?): Boolean {
+        if(intent?.action !in setOf(Intent.ACTION_SEND,Intent.ACTION_SEND_MULTIPLE))return false
+        if(intent?.type?.startsWith("image/")!=true) { Snackbar.make(binding.root,R.string.ocr_invalid_share,Snackbar.LENGTH_LONG).show();return true }
+        val uris=runCatching {
+            val streams=if(intent.action==Intent.ACTION_SEND_MULTIPLE) IntentCompat.getParcelableArrayListExtra(intent,Intent.EXTRA_STREAM,Uri::class.java).orEmpty()
+                else listOfNotNull(IntentCompat.getParcelableExtra(intent,Intent.EXTRA_STREAM,Uri::class.java))
+            val clip=intent.clipData
+            (streams+if(clip!=null)(0 until minOf(clip.itemCount,9)).mapNotNull { clip.getItemAt(it).uri }else emptyList()).distinct()
+                .filter { it.scheme=="content" && it.authority!=packageName+".media" }
+        }.getOrDefault(emptyList())
+        intent.removeExtra(Intent.EXTRA_STREAM);intent.clipData=null;intent.action=Intent.ACTION_MAIN
+        if(uris.isEmpty()) { Snackbar.make(binding.root,R.string.ocr_invalid_share,Snackbar.LENGTH_LONG).show();return true }
+        val controller=(supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment).navController
+        if(controller.currentDestination?.id!=R.id.growthInsightsFragment)controller.navigate(R.id.growthInsightsFragment)
+        showOcr();ocr.add(uris)
+        return true
+    }
     private fun openContent(intent: Intent?) {
         val id = intent?.getLongExtra("contentId", -1) ?: -1
         if (id > 0) {

@@ -1,0 +1,74 @@
+{
+  "base": "9e1676c46ecbc20e564db72d311c936aafa0b453",
+  "unchanged_files": [
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/CoreRulesTest.kt",
+      "sha256": "5d141861a252fafcda780d50e58ac09741d76d2d59034efff3afec70091fc67b"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/DesignContrastTest.kt",
+      "sha256": "faf87197fbc4ba1b59d49b3e113545ddaf7d8d61c91ab520b6424ed38bb74073"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/GrowthActualDataTest.kt",
+      "sha256": "4f40219ae273cd93c1cd9f284f4e94d751be520eca5d6f37e0329514b0542603"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/GrowthCalculatorTest.kt",
+      "sha256": "5825202ba49c7d5d13d79821eaf74ba1e302beb0adaa0d0bfc9f026850f2fca0"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/NavigationContractTest.kt",
+      "sha256": "9eb31aef1a3985c809e95cb95bf6cb64b9b9282c7fa98bcbfd8748f54a8d421a"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/NavigationDestinationsTest.kt",
+      "sha256": "5bea57254e61c8c389acd7b9e00450fe299bc15e002e7f6d716b55bf8c245bb8"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/PreviewRulesTest.kt",
+      "sha256": "32e4bd9b92775dfd7075e669ece31246d43de37c6cad53d2e9069cf5fa9f612f"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/PreviewSourceTest.kt",
+      "sha256": "73b922752af55e1ff1f05b627e43a10f8a9ebc77114c7dc9e99a9b13a2f895e6"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/PublishingRulesTest.kt",
+      "sha256": "f85eca38ebb7af506afca3a8388122c5f6347ffc475496c4fdb6339b1dbbf2e8"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/ReminderPolicyTest.kt",
+      "sha256": "e277824348028f8ca4419a95ec6a8e40629e1be2691724b260c804c9e70165d6"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/SafeFilesTest.kt",
+      "sha256": "89ca8043586ccad7393fb8255da82a1b8ba2b2f1134eaeb5e1f191e089b940bd"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/ScreenStructureTest.kt",
+      "sha256": "0d223fdcd65b0720008bf0a480c9b471cce69bf922514c840ac5954183d50f45"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/Step04RegressionTest.kt",
+      "sha256": "de01b690a006738a12b744e32fb7ba7caf488fbdada3d65f9017af6a086cf17f"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/ui/preview/GrowthFixtures.kt",
+      "sha256": "ec975bffd7522eb3323062a0e0a1d92ed81e0463101aabd3fed1bfbaffe37247"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/ui/preview/MediaExamples.kt",
+      "sha256": "cbe8066be3483d1e544f0de2590ed59952ce4b4cd39f4cc6b93c84a06bee1e9c"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/ui/preview/PreviewFixtures.kt",
+      "sha256": "4162bb6abc90e3938938c3ea2ad726855fccb75a8ba0d3eb76f0ba4b8171728e"
+    },
+    {
+      "file": "app/src/test/java/com/jimin/creatorflow/ui/preview/PreviewSource.kt",
+      "sha256": "8df9525faf51dfabc8188ee7eb24eab7ce8137c901c58e2527f00cd5816995c5"
+    }
+  ],
+  "existing_tests_passed": 129
+}

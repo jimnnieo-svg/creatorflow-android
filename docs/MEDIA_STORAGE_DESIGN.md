@@ -60,3 +60,11 @@ FileProvider는 export=false, grantUriPermissions=true 및 미디어 전용 하�
 ClipboardManager 복사는 사용자 명시 동작으로만 수행한다.
 SNS 실행·공유 시작/복귀를 게시 성공으로 판단하지 않는다. 직접 게시 확인을 별도로 받는다.
 현재 Manifest에는 파일 공유·알림을 위한 추가 구성과 권한을 넣지 않았다.
+
+## STEP05 통계 이미지 분리
+
+발행용 media와 별도 앱 전용 ocr_work. content URI 선택분만 streaming 복사, 원본 SHA/EXIF·크기/
+파생 crop/rotation trace 유지,2048px bounded decode. 최대8장/각25MB. FileProvider 공유 대상 아님.
+성공/취소/VM 해제 시 정리, process kill 고아는 다음 시작24시간 경과 항목 정리. 원본 갤러리 보존.
+Room에는 바이너리/전체 인식문/계정명을 넣지 않고 hash·최소 evidence·정정 이력만 보존한다.
+실제 파일/메모리/동시 취소 QA는 NOT RUN. OCR_IMPLEMENTATION.md 참고.

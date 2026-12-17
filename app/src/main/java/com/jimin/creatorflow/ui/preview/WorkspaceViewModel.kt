@@ -97,7 +97,8 @@ class WorkspaceViewModel(application: Application) : AndroidViewModel(applicatio
     fun setChannel(value: PreviewChannel?) { filter.update { it.copy(channel = value) } }
     fun setStatus(value: PreviewStatus?) { filter.update { it.copy(status = value) } }
     fun clearFilters() { filter.value = PreviewFilter() }
-    fun setGrowthChannel(value: PreviewChannel?) { growthFilter.update { it.copy(channel = value).normalized() } }
-    fun setGrowthMetric(value: GrowthMetric) { growthFilter.update { it.copy(metric = value).normalized() } }
+    fun setGrowthChannel(value: PreviewChannel?) { growthFilter.update { it.copy(channel = value, kind = null, windowDays = null).normalized() } }
+    fun setGrowthMetric(value: GrowthMetric) { growthFilter.update { it.copy(metric = value, kind = null, windowDays = null).normalized() } }
+    fun setGrowthSeries(kind: com.jimin.creatorflow.ocr.MeasurementKind, days: Int?) { growthFilter.update { it.copy(kind=kind,windowDays=days) } }
     fun setGrowthDays(value: Int) { growthFilter.update { it.copy(days = value).normalized() } }
 }

@@ -1,9 +1,33 @@
 # CreatorFlow
 
 콘텐츠를 준비하는 순간부터, 발행하는 순간까지.
-크리에이터를 위한 오프라인 콘텐츠 발행 워크스페이스. STEP03에서 STEP02-R의6개 화면/4개 탭을 실제 Room·미디어·발행 지원·알림·수동 성과 기록에 연결했다.
+크리에이터를 위한 오프라인 콘텐츠 발행 워크스페이스. 콘텐츠 제작/미디어·일정·발행 지원과 캡처 기반 성과 확인 저장을 연결한다.
 
-## 현재 검토본 — STEP04
+## 현재 검토본 — STEP05 OCR
+
+[STEP05 구현 보고](docs/STEP05_REPORT.md) · [원격 반영·APK 검증 기록](docs/STEP05_PUBLICATION_REPORT.md) · [OCR 계층/안전성](docs/OCR_IMPLEMENTATION.md) · [Migration](docs/ROOM_MIGRATION_STEP05.md).
+성장 화면은 **캡처 이미지로 성과 자동 등록**을 주 동선으로 사용한다. bundled ko/Latin ML Kit16.0.1,
+복수 선택/이미지 공유·미리보기/회전/크롭·카드 확인·실제 Room v2 저장을 연결했다. 수동 입력은 보조다.
+누적/보유 수/기간 합계/순증감/시간/추정·백분율을 구분하며 기존 기록·출처·중복/수정 revision을 보호한다.
+
+JVM **189개(기존129 그대로+신규60) 통과**, 호스트 DDL10+Migration10 통과, Lint0/0, 앱/계측APK 빌드 성공.
+Android **61개는 컴파일만**, 실제 엔진·SNS 통계 캡처 정확도·기기 UI·업데이트 설치·Room Migration 실행은 **NOT RUN**.
+실제 기기 검증은 [STEP06 QA 계획](docs/DEVICE_QA_STEP05.md)에 남겼고 STEP06을 시작하지 않았다.
+
+- com.jimin.creatorflow.review / CreatorFlow 검토 / 0.5.0-review(code4).
+- APK 56,356,918 bytes / SHA-256 `63cec316fa22b5103df9ad522088b1ef13a11916e25f7ab1552e4b759b223e97`.
+- STEP04 review와 동일 인증서, code3→4 업데이트 조건 충족. 실제 업데이트/사용자 데이터 이관 검증 NOT RUN.
+- 원래 com.jimin.creatorflow 앱과 별도 패키지이며 해당 원래 앱 업데이트는 미지원. 기존 앱/데이터를 삭제하지 않는다.
+- 앱 내부 ocr_work는 발행 media와 분리. 이미지/전체 OCR 텍스트 외부 전송 코드와 INTERNET/광범위 파일 권한 없음.
+- [STEP05 검토 APK 직접 다운로드](https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/d0260b97465654b778125686ad84562d3342de39/CreatorFlow-step05-review-debug.apk). 공개 다운로드본과 로컬 빌드본의 전체 바이트·SHA·서명 인증서를 대조했다.
+- STEP05 소스와 로컬 Codex 인계 안내는 이 저장소에 보존한다. STEP06 기기 검증은 별도 승인 전 시작하지 않는다.
+- 클라우드 검토 APK는 저장소 외부 산출물 폴더에 보존, 재빌드 출력은 app/build/outputs/apk/debug/app-debug.apk.
+
+Windows 빌드 시 같은 review 키가 없으면 PC 기본 Debug 키를 사용하므로 클라우드 앱 업데이트를 보장하지 않는다.
+동일 키의 안전한 이전/장기 백업은 STEP06에서 확정한다. 키/암호/개인 SDK 경로는 Git에 포함하지 않는다.
+아래 STEP04/03 다운로드·검증은 해당 버전의 보존 이력이다.
+
+## 이전 검토본 — STEP04 (보존 이력)
 
 사용자 보고 UI8개 및 정적 감사 잠재 결함9개를 수정했다. [상세 보고](docs/STEP04_REPORT.md),
 [UI/코드 감사](docs/STEP04_CODE_AUDIT.md), [검토 APK 서명](docs/STEP04_SIGNING_POLICY.md)을 참고한다.
@@ -33,15 +57,8 @@ SAF로 선택한 영상/사진/썸네일을 앱 내부에 복사하며 교체·�
 
 첫 실행은 기본 채널3개만 생성한다. 콘텐츠·성과는 비어 있고 가상 성과를 자동 생성하지 않는다.
 설정에서 명시적으로 생성한 샘플만 isSample로 구분하며 직접 수정하면 사용자 콘텐츠로 보존한다.
-현재 OCR·다시 알림·알림 썸네일·백업/복원·템플릿·태그 프리셋·공간 분석은 구현 예정이다.
+OCR 구현/검증 경계는 위 STEP05 보고를 따른다. 다시 알림·알림 썸네일·백업/복원·템플릿·태그 프리셋·공간 분석은 미구현이다.
 SNS 실제 게시와 네트워크 연결은 사용자가 선택한 SNS 앱에서 담당한다. 공유 실행은 게시 성공이 아니다.
-
-## STEP05 우선순위 변경 — 아직 미구현
-
-사용자 실제 앱 검토 후 성과 등록의 기본 UX를 통계 캡처 기반 온디바이스 OCR로 변경했다.
-STEP04는 기존 오류 해결 범위를 유지하고 STEP05에서 ML Kit v2 한국어/영어 인식·카드 확인·실제 저장을 최우선 구현한다.
-수동 입력은 보조로 전환한다. 누적/기간·단위/추정값·중복/Migration 정책은 [OCR 요구·설계](docs/OCR_STEP05_PRIORITY.md)를 따른다.
-현재 배포된0.3.0에는 OCR이 없고 실제 엔진 정확도는 NOT RUN이다. 이 문서 변경을 기능 구현 완료로 표시하지 않는다.
 
 ## Windows Android Studio
 
@@ -115,3 +132,6 @@ PR #1 병합 커밋은 `10adb36d1891211d7b9e9791074edf046b9c979c`. feature/step0
 실제 설치/Android 실행은 NOT RUN이며 STEP06 검수 대상이다.
 
 사용자 재확인에 따라 개발은 클라우드에서 계속하고, 실제 ADB 종합 QA·디버깅은 STEP06에서 로컬 Codex를 활용한다. 실행하지 않은 검증은 NOT RUN이다.
+## STEP 06 로컬 검증 인계
+
+Windows Android Studio와 실제 스마트폰에서 이어서 검증할 때는 [로컬 Codex 인계 안내](docs/STEP06_LOCAL_CODEX_HANDOFF.md)를 먼저 읽으세요. STEP05의 실제 OCR 엔진 실행, Room Migration, 앱 설치/업데이트 및 기기 UI 검증은 아직 수행하지 않았으며, 사용자 승인 후에만 STEP06을 시작합니다.

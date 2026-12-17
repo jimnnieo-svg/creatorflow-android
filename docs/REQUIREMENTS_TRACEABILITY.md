@@ -176,18 +176,18 @@ U/R 행은 이전 UI 단계 기록이며 S 행은 현재 실제 기능과 검증
 
 | ID | 요구사항 | 대응 기능/문서 | 단계 | 관련 소스 | 검증 방법 | 실제 검증 결과 | 증빙 | 상태 |
 |---|---|---|---|---|---|---|---|---|
-| O01 | ML Kit v2 한국어/영어 온디바이스 실제 OCR | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O02 | YouTube/Instagram/Blog 플랫폼·채널·요구11지표 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O03 | 갤러리·복수·공유 진입·이미지 회전/크롭/재시도 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O04 | 축약/소수/퍼센트/시간·단위·추정/불확실 표시 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O05 | 누적/시점/7·28·30일 기간·날짜 무추정 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O06 | 통계 카드·불확실 필드만 확인·수동 보조 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O07 | 원본 hash·측정 key·기존 값 변경 확인·트랜잭션 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O08 | 실제 OCR/MANUAL 출처·정정 구분·선택 이미지 보호 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O09 | 기존6테이블 보존·확장 Entity/schema·명시적 Migration | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O10 | 홈/차트 기준·단위·기간 시리즈 분리 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O11 | 파서 JVM과 실제 엔진 정확도 증거 분리 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT STARTED |
-| O12 | 실제 한국어/영어 통계 캡처 엔진·migration 실행 | OCR 최우선 | 5 | OCR_STEP05_PRIORITY.md (설계) | JVM/엔진/실제 캡처/Room 구분 | 설계만 기록, 실제 구현·실행 미완료 | OCR_STEP05_PRIORITY.md | NOT RUN |
+| O01 | ML Kit v2 한국어/영어 온디바이스 실제 OCR | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O02 | YouTube/Instagram/Blog 플랫폼·채널·요구11지표 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O03 | 갤러리·복수·공유 진입·이미지 회전/크롭/재시도 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O04 | 축약/소수/퍼센트/시간·단위·추정/불확실 표시 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O05 | 누적/시점/7·28·30일 기간·날짜 무추정 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O06 | 통계 카드·불확실 필드만 확인·수동 보조 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O07 | 원본 hash·측정 key·기존 값 변경 확인·트랜잭션 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O08 | 실제 OCR/MANUAL 출처·정정 구분·선택 이미지 보호 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O09 | 기존6테이블 보존·확장 Entity/schema·명시적 Migration | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O10 | 홈/차트 기준·단위·기간 시리즈 분리 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | IMPLEMENTED |
+| O11 | 파서 JVM과 실제 엔진 정확도 증거 분리 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 코드·빌드, JVM189/호스트10+10 PASS; Android NOT RUN | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | VERIFIED |
+| O12 | 실제 한국어/영어 통계 캡처 엔진·migration 실행 | OCR 최우선 | 5 | ocr/, data/Migrations.kt, schemas/2.json | JVM/호스트 SQL/컴파일/실제 Android 구분 | 실제 통계 캡처0/엔진0/Android migration0 | STEP05_REPORT, OCR_IMPLEMENTATION, evidence/step05 | NOT RUN |
 
 ## STEP04 추가 추적 — 2026-12-17
 
@@ -205,3 +205,12 @@ U/R 행은 이전 UI 단계 기록이며 S 행은 현재 실제 기능과 검증
 
 교수님 과제 Native/6화면/Navigation/RecyclerView/Room6테이블/프롬프트·실제 오류 기록 대응은 유지한다.
 실기기 시연·최종 PDF·미제공 중간 기획안 대조는 이번 단계에서 충족 완료로 바꾸지 않는다.
+
+## STEP05 현재 완료/검증 경계
+
+위 이전 단계 집계는 작성 당시 이력이다. O01~O12를 현재 STEP05 근거로 갱신했다.
+OCR 구현10개 IMPLEMENTED, 증거 구분 O11 VERIFIED(기록/JVM 범위), 실제 엔진·캡처·Android Migration O12 NOT RUN.
+신규 parser/숫자16·통계25·의미/집계12·충돌7=60 + 기존129 =189 JVM 실행 PASS.
+호스트 v1DDL10 + 실제 Migration SQL10 PASS. Android61개 컴파일만 성공/실제0.
+Room은 기존6+OCR2의 v2이며 v1 export/기존 행 보존. 서명/패키지·APK 정적 검증과 실제 업데이트 설치를 구분한다.
+실기기/UI/실제 입력 캡처 정확도/미제공 중간 기획안 비교/최종 제출은 완료로 표시하지 않는다.

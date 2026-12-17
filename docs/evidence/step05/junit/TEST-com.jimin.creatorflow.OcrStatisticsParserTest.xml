@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.OcrStatisticsParserTest" tests="25" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:53:14" hostname="d93f3c330d52" time="0.047">
+  <properties/>
+  <testcase name="conflictingRangeAndDurationRequireReview" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.008"/>
+  <testcase name="monthEndAndLeapDaysUseInclusiveRanges" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="explicitPeriodViewsAreNeverCumulative" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.007"/>
+  <testcase name="invalidDatesAreNotNormalized" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="sharedEnglishRangeYearIsReadFromTheImageNotTheClock" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.013"/>
+  <testcase name="threePlatformsSupportKoreanAndEnglishEvidence" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="coordinatesPairAnUnambiguousValueBelowItsLabel" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="ambiguousNearbyValuesRequireReview" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="visibleDatesAreRetainedForAmbiguousAudienceMeaning" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="fullEnglishMonthNameIsRecognized" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.0"/>
+  <testcase name="percentAnnotationIsNotSelectedAsViews" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="contradictoryPlatformsRequireConfirmation" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.0"/>
+  <testcase name="englishDateIsRecognizedWithoutDeviceLocale" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.0"/>
+  <testcase name="totalFollowersArePointInTimeEvenOnPeriodPage" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.0"/>
+  <testcase name="commonViewsLabelDoesNotGuessPlatform" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.0"/>
+  <testcase name="ambiguousAudiencePeriodIsNotAssumedToBeDelta" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="displayedDurationWithoutAnEndDateDoesNotInventDates" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="overviewWordIsNotAMetricLabel" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.0"/>
+  <testcase name="noStatisticLabelsProduceNoInventedCandidates" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="subscriberDeltaIsNotHoldings" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="mixedLifetimeAndPeriodContextRequiresReview" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.0"/>
+  <testcase name="percentageIsRetainedAsAnnotationWithoutChangingCount" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="koreanWatchTimeLabelUnitGivesExplicitDecimalHours" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.002"/>
+  <testcase name="lifetimeViewsAreCumulative" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <testcase name="missingDatesStayMissing" classname="com.jimin.creatorflow.OcrStatisticsParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

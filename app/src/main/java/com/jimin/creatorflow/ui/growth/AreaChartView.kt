@@ -11,9 +11,9 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.jimin.creatorflow.R
 import com.jimin.creatorflow.ui.preview.ChartPoint
-import java.text.NumberFormat
 import java.time.format.DateTimeFormatter
 import kotlin.math.max
+import com.jimin.creatorflow.ocr.*
 
 class AreaChartView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
     private var points: List<ChartPoint> = emptyList()
@@ -33,16 +33,18 @@ class AreaChartView @JvmOverloads constructor(context: Context, attrs: Attribute
     private val white = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ContextCompat.getColor(context, R.color.cf_surface) }
     private val linePath = Path()
     private val areaPath = Path()
-    private val number = NumberFormat.getIntegerInstance()
+    private var unit=MetricUnit.COUNT
+    private fun formatted(value: Long)=context.metricNumber(value,unit)
     private val dateFormat = DateTimeFormatter.ofPattern("M/d")
 
-    fun submit(values: List<ChartPoint>, metricLabel: String) {
+    fun submit(values: List<ChartPoint>, metricLabel: String, discrete: Boolean = false, metricUnit: MetricUnit = MetricUnit.COUNT) {
+        unit=metricUnit
         points = values.toList()
-        segments = ChartRules.segments(points)
+        segments = if(discrete)points.indices.map { it..it }else ChartRules.segments(points)
         contentDescription = if (values.isEmpty()) context.getString(R.string.growth_empty_body) else
             context.getString(R.string.chart_accessibility, metricLabel, values.first().date.toString(),
-                values.last().date.toString(), number.format(values.last().value),
-                values.joinToString { it.date.format(dateFormat) + " " + number.format(it.value) })
+                values.last().date.toString(), formatted(values.last().value),
+                values.joinToString { it.date.format(dateFormat) + " " + formatted(it.value) })
         invalidate()
     }
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -55,7 +57,7 @@ class AreaChartView @JvmOverloads constructor(context: Context, attrs: Attribute
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val density = resources.displayMetrics.density
-        val axisValue = number.format(points.maxOfOrNull { it.value } ?: 0)
+        val axisValue = formatted(points.maxOfOrNull { it.value } ?: 0)
         val left = max(48 * density, label.measureText(axisValue) + 8 * density)
         val right = max(left + 1, width - 12 * density)
         val top = max(28 * density, label.textSize + 12 * density)
@@ -66,12 +68,13 @@ class AreaChartView @JvmOverloads constructor(context: Context, attrs: Attribute
             return
         }
         val maximum = max(1L, points.maxOf { it.value }).toDouble()
+        val minimum = minOf(0L,points.minOf { it.value }).toDouble()
         fun x(index: Int) = left + (right - left) * ChartRules.fraction(points, index)
-        fun y(value: Long) = bottom - ((bottom - top) * value / maximum).toFloat()
+        fun y(value: Long) = bottom - ((bottom - top) * (value-minimum) / (maximum-minimum)).toFloat()
         for (step in 0..2) {
             val yy = top + (bottom - top) * step / 2
             canvas.drawLine(left, yy, right, yy, grid)
-            canvas.drawText(number.format((maximum * (2 - step) / 2).toLong()), 0f, yy + label.textSize / 3, label)
+            canvas.drawText(formatted((minimum+(maximum-minimum)*(2-step)/2).toLong()), 0f, yy + label.textSize / 3, label)
         }
         for (segment in segments) {
             val start = segment.first
@@ -82,7 +85,7 @@ class AreaChartView @JvmOverloads constructor(context: Context, attrs: Attribute
                 linePath.cubicTo(mid, y(points[index - 1].value), mid, y(points[index].value), x(index), y(points[index].value))
             }
             if (end > start) {
-                areaPath.set(linePath); areaPath.lineTo(x(end), bottom); areaPath.lineTo(x(start), bottom); areaPath.close()
+                areaPath.set(linePath); areaPath.lineTo(x(end), y(0)); areaPath.lineTo(x(start), y(0)); areaPath.close()
                 canvas.drawPath(areaPath, fill); canvas.drawPath(linePath, line)
             }
         }
@@ -94,7 +97,7 @@ class AreaChartView @JvmOverloads constructor(context: Context, attrs: Attribute
             val text = points[index].date.format(dateFormat)
             canvas.drawText(text, (x(index) - label.measureText(text) / 2).coerceIn(left, max(left, right - label.measureText(text))), height - 8 * density, label)
         }
-        val last = number.format(points.last().value)
+        val last = if(points.last().estimated)context.getString(R.string.ocr_estimated_value,formatted(points.last().value))else formatted(points.last().value)
         canvas.drawText(last, (right - label.measureText(last)).coerceAtLeast(left), top - 8 * density, label)
     }
 }

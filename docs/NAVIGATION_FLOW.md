@@ -44,3 +44,11 @@ flowchart TD
 6개 Fragment/4탭/기존 graph는 유지했다. 같은 contentId의 알림 재진입은 현재 상세에 머문다.
 성과 입력은 FragmentManager가 복원하는 DialogFragment/자식 MaterialDatePicker이며 별도 앱 화면을 추가하지 않았다.
 키보드 표시 시 하단 탭을 숨기고 root에서 IME/system inset을 적용한다. 실제 이동/키보드 검증 NOT RUN.
+
+## STEP05
+
+기존 main_navigation 6개 목적지/4탭 유지. 성장→OcrDialog→후보 편집→명시적 저장.
+외부 SEND/SEND_MULTIPLE image content URI→MainActivity→성장→같은 OCR Dialog.
+같은 image Intent를 재실행하지 않도록 extra/clip/action을 소비하고 잘못된 공유는 안전 거절한다.
+저장 성공 시 해당 채널/지표/측정 기준 series를 선택하고 Room Flow로 홈/차트를 갱신한다.
+수동 fallback은 기존 MetricEditor. 실제 이동/공유 진입/회전은 계측 컴파일만, 실행 NOT RUN.

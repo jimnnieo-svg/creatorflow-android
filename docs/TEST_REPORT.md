@@ -324,3 +324,24 @@ v1→확장 스키마 migration 구현/실행 NOT STARTED/NOT RUN이다.
 계측43개는 컴파일만 했으며 Android 실행0/설치·충돌·ANR·UI QA는 NOT RUN이다.
 공개 APK 재다운로드/승인본/빌드본 전체 바이트·SHA·인증서 일치를 확인했다.
 증거 evidence/step04-publication, 상세 STEP04_PUBLICATION_REPORT.md.
+
+## STEP05 실제 검증 — 소스 8d4844e988f0c24c1b2cf9b3cc3851857bcea167
+
+최종 명령 `./gradlew assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest` 종료0.
+최종 delivery-validation.log/실제 JUnit XML/Lint XML/txt/evidence JSON 보존.
+
+| 검증 | 실제 결과 |
+|---|---|
+| JVM | 189실행 PASS, 실패0/오류0/skip0; 기존129 파일 바이트 그대로+신규60 |
+| 신규 parser/정책 | 숫자16/통계25/측정12/충돌7; 합성 line/box, 실제 OCR 아님 |
+| Lint | 0 errors / 0 warnings |
+| 앱/test APK | 빌드 PASS, Android61개 컴파일/실제0 |
+| v1 호스트 DDL | 10 PASS |
+| 실제 Migration SQL 호스트 | 10 PASS, 기존6테이블 데이터/새 v2 구조 보존 검사 |
+| Android engine2/Migration2/Repo10/Image1/UI3 신규 | 컴파일만, 실행 NOT RUN |
+| 실제 SNS 통계 캡처/정확도/설치·UI·Room/공유·오프라인 추론·충돌/ANR | NOT RUN, 실제 캡처0/엔진0 |
+
+APK SHA `63cec316fa22b5103df9ad522088b1ef13a11916e25f7ab1552e4b759b223e97`, 56,356,918 bytes, STEP04 review와 같은 인증서.
+다운로드용 로컬 산출물과 빌드본 바이트 일치. 공개 업로드 미실행.
+실패2개 신규 테스트 원인/실패 Lint6건의 로그와 수정 후 성공 로그를 모두 보존했다.
+실제 Android 실행/정확도를 parser/호스트/컴파일로 대체하지 않는다.

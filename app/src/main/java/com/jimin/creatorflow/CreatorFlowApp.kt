@@ -15,6 +15,8 @@ class AppGraph(app: Application) {
     val database = AppDatabase.get(app)
     val media = MediaStore(app)
     val repository = WorkspaceRepository(database, media)
+    val ocrImages = com.jimin.creatorflow.ocr.OcrImageStore(app)
+    val ocrRepository = com.jimin.creatorflow.ocr.OcrRepository(database)
     val reminders = ReminderCoordinator(app, database)
     val settings = app.getSharedPreferences("creatorflow_preferences", Application.MODE_PRIVATE)
     suspend fun awaitReady() {
@@ -24,6 +26,7 @@ class AppGraph(app: Application) {
     val ready = scope.async {
         repository.afterWrite = { reminders.reconcile() }
         repository.initialize()
+        ocrImages.cleanup()
         runCatching { reminders.reconcile() }
     }
 }

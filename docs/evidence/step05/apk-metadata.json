@@ -1,0 +1,19 @@
+{
+  "applicationId": "com.jimin.creatorflow.review",
+  "versionName": "0.5.0-review",
+  "versionCode": 4,
+  "minSdk": 26,
+  "compileSdk": 35,
+  "targetSdk": 35,
+  "bytes": 56356918,
+  "sha256": "63cec316fa22b5103df9ad522088b1ef13a11916e25f7ab1552e4b759b223e97",
+  "certificate_sha256": "0b3104b7ad80fda56fc22c993d68e43cb98a8c6c534a986246249a9a38fca1be",
+  "signature_matches_STEP04_review": true,
+  "review_update_conditions_met": true,
+  "actual_update_install": "NOT RUN",
+  "original_app_update_supported": false,
+  "artifact_bytes_match_build": true,
+  "public_upload": "NOT PERFORMED",
+  "STEP04_APK_preserved": true,
+  "Room_v1_schema_preserved": true
+}

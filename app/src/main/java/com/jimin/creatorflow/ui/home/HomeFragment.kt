@@ -15,6 +15,7 @@ import com.jimin.creatorflow.databinding.*
 import com.jimin.creatorflow.ui.adapter.*
 import com.jimin.creatorflow.ui.common.*
 import com.jimin.creatorflow.ui.preview.*
+import com.jimin.creatorflow.ocr.*
 import java.time.LocalDate
 import java.time.DayOfWeek
 import java.time.format.DateTimeFormatter
@@ -43,12 +44,19 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                     .sortedBy { it.scheduledDateTime.atZone(java.time.ZoneId.of(it.timeZoneId)).toInstant() }.take(3) else emptyList()
                 header.render { h ->
                     h.today.text = LocalDate.now().format(DateTimeFormatter.ofPattern("M월 d일 EEEE", Locale.KOREAN))
-                    val summary = GrowthCalculator.summary(if (ready) state.metrics else emptyList(), GrowthFilter(), LocalDate.now())
+                    val latestMetric = if(ready) state.metrics.filter { it.metric==GrowthMetric.VIEWS }.maxByOrNull { it.chartDate }
+                        ?:state.metrics.maxByOrNull { it.chartDate } else null
+                    val metricFilter = latestMetric?.let { GrowthFilter(it.channel,it.metric,kind=it.kind,windowDays=Measurement.days(it.periodStart,it.periodEnd)) }?:GrowthFilter()
+                    val summary = GrowthCalculator.summary(if(ready)state.metrics else emptyList(),metricFilter,LocalDate.now())
+                    h.heroLabel.text = if(latestMetric==null)getString(R.string.hero_label)else getString(R.string.hero_recorded_metric,
+                        getString(latestMetric.channel.label),getString(latestMetric.metric.label),getString(latestMetric.kind.label()),latestMetric.chartDate.toString())
                     h.heroCard.setOnClickListener {
-                        model.setGrowthChannel(null); model.setGrowthMetric(GrowthMetric.VIEWS)
+                        model.setGrowthChannel(latestMetric?.channel); model.setGrowthMetric(latestMetric?.metric?:GrowthMetric.VIEWS)
+                        model.setGrowthSeries(metricFilter.resolvedKind,metricFilter.windowDays)
                         findNavController().navigate(R.id.action_home_to_growth)
                     }
-                    h.heroViews.text = requireContext().previewNumber(summary.latest)
+                    h.heroViews.text = requireContext().metricNumber(latestMetric?.value?:summary.latest,latestMetric?.unit?:MetricUnit.COUNT)
+                    if(latestMetric?.estimated==true)h.heroViews.text=getString(R.string.ocr_estimated_value,h.heroViews.text)
                     h.heroChange.text = requireContext().growthChange(summary, 7)
                     h.heroCounts.text = if (ready) getString(R.string.hero_counts_format, items.size,
                         items.count { it.status == PreviewStatus.PLANNING }, items.count { it.status == PreviewStatus.PRODUCING },
