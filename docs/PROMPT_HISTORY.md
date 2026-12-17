@@ -121,3 +121,6 @@ STEP04_REVIEW_SIGNING_APPROVAL_original.txt와 저장소 외부 비공개 백업
 공개 요약 prompts/STEP05_REQUEST_SUMMARY.md는 원문이 아니다.
 AI 실제 결과/선정 이유/발생 오류·수정/검증/추가 확인은 STEP05_REPORT.md/ERROR_LOG.md/TEST_REPORT.md에 기록.
 원격 작업 및 STEP06은 승인받지 않았고 진행하지 않는다.
+
+## STEP06 로컬 최종 검증 요청 — 2026-12-17
+사용자 요청 요약(원문은 이 Codex 대화): Windows 로컬 도구/저장소 확인, 별도 feature/step06-final-qa, 첨부 원본 아이콘 적용, 안전한 검토 APK/서명 관리, 승인된 Galaxy S25+ ADB 기반 기능·OCR·UI 종합 검증과 오류 수정, 테스트/보고 및 제출자료 준비. 사용자 데이터 삭제/앱 제거/영구 서명 정책 변경/원격 Push·Merge는 별도 승인 없이 금지. 실기기 검증은 실제 캡처·계정·기기 연결이 확보될 때만 수행하며 임의 결과를 기록하지 않는다.

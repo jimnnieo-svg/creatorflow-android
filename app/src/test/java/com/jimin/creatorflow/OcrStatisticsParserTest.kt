@@ -56,6 +56,19 @@ class OcrStatisticsParserTest {
         val d=OcrDocument(listOf(OcrLine("조회수",OcrBox(100,100,300,150)),OcrLine("1,234",OcrBox(100,170,300,230)),OcrLine("999",OcrBox(700,170,900,230))),1000,2000)
         assertEquals(1234L,StatisticsParser.parse(d,"hash").single().number!!.value)
     }
+    @Test fun distantContentViewCountIsNotAssignedToCommentLabel() {
+        val d=OcrDocument(listOf(OcrLine("조회수",OcrBox(100,100,300,150)),OcrLine("518",OcrBox(100,170,300,230)),
+            OcrLine("댓글",OcrBox(100,300,300,350))),1000,2400)
+        val candidates=StatisticsParser.parse(d,"hash")
+        val candidate=candidates.first { it.metric==GrowthMetric.VIEWS }
+        assertEquals(GrowthMetric.VIEWS,candidate.metric)
+        assertEquals(518L,candidate.number!!.value)
+        assertNull(candidates.first { it.metric==GrowthMetric.COMMENTS }.number)
+        val farComment=OcrDocument(listOf(OcrLine("YouTube",OcrBox(0,0,300,60)),OcrLine("조회수",OcrBox(100,100,300,150)),
+            OcrLine("518",OcrBox(100,170,300,230)),OcrLine("댓글",OcrBox(100,800,300,850))),1000,2400)
+        val comments=StatisticsParser.parse(farComment,"hash").first { it.metric==GrowthMetric.COMMENTS }
+        assertNull(comments.number)
+    }
     @Test fun noStatisticLabelsProduceNoInventedCandidates() { assertTrue(StatisticsParser.parse(document("개인 사진", "2020-01-01"),"hash").isEmpty()) }
 
     @Test fun sharedEnglishRangeYearIsReadFromTheImageNotTheClock() {

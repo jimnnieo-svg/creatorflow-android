@@ -14,6 +14,7 @@ android {
         versionName = "0.5.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    testBuildType = "step06"
     // Optional external credentials keep Windows/local Debug builds usable without private files.
     val reviewStore = providers.environmentVariable("CREATORFLOW_REVIEW_KEYSTORE").orNull
     if (reviewStore != null) signingConfigs.create("review") {
@@ -27,6 +28,12 @@ android {
         versionNameSuffix = "-review"
         resValue("string", "app_name", "CreatorFlow 검토")
         if (reviewStore != null) signingConfig = signingConfigs.getByName("review")
+    }
+    // A separate package lets local STEP06 QA run without replacing a cloud-signed .review install.
+    buildTypes.create("step06") {
+        initWith(buildTypes.getByName("debug"))
+        applicationIdSuffix = ".review.step06"
+        versionNameSuffix = "-step06-qa"
     }
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     buildFeatures { viewBinding = true }

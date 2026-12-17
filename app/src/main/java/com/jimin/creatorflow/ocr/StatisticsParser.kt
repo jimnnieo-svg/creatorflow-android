@@ -83,7 +83,7 @@ object StatisticsParser {
             val same=numbers(tail,metric,line.text)
             val options=if(same.isNotEmpty()) same else {
                 val nearby=document.lines.filter { other -> other !== line && labels.values.none { it.containsMatchIn(other.text) } &&
-                    !fullDate.containsMatchIn(other.text) && abs(other.box.centerY-line.box.centerY) <= maxOf(120,document.height/8) &&
+                    !fullDate.containsMatchIn(other.text) && abs(other.box.centerY-line.box.centerY) <= maxOf(100,document.height/24) &&
                     abs((other.box.left+other.box.right)/2-(line.box.left+line.box.right)/2) <= document.width/5 }
                     .mapNotNull { other -> numbers(other.text,metric,line.text).singleOrNull()?.let { other to it } }
                     .sortedBy { abs(it.first.box.centerY-line.box.centerY) }

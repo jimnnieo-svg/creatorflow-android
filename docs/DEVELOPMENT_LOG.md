@@ -181,3 +181,28 @@ Android61개는 컴파일만 했고 실행0. 실제 캡처 세트/실기기/엔�
 사용자가 STEP05 검증을 승인하고 feature Push, main PR, 별도 검토 APK 배포 및 이상 없을 시 main Merge를 허가했다. 기존 49583c5 커밋, 이전 APK/키/사용자 데이터는 그대로 유지한다.
 Windows 로컬 Codex 설치·ADB·서명 복원·Room Migration·실제 OCR·전체 기기 QA·Logcat·제출 요구사항을 docs/STEP06_LOCAL_CODEX_HANDOFF.md에 정리했다. 비공개 프롬프트 원문과 키/비밀번호는 저장소에서 제외한다.
 실제 ML Kit 엔진/통계 캡처 정확도/Android Migration/실기기 UI 및 업데이트 설치는 STEP06에서 수행할 예정이며 현 시점에 실행하거나 완료로 기록하지 않는다. STEP06 자체는 별도 승인 전 착수하지 않는다.
+
+## STEP06 로컬 환경 인계 및 아이콘 적용 (2026-12-17, 진행 중)
+사용자 승인에 따라 `feature/step06-final-qa`를 최신 `main`(c73a3a6e8fe7717a4b0208104212c5678d1a3290)에서 생성했다. 변경은 아직 로컬에만 있다.
+Windows 10, Android Studio, JDK17.0.12, SDK Platform35, Build Tools35.0.0, Platform Tools/ADB, Git, Gradle Wrapper8.11.1을 확인했다. SDK 경로는 실행 세션 환경변수로만 전달했고 local.properties/개인 경로를 저장소에 쓰지 않았다.
+사용자 원본 1024x1024 RGBA 아이콘을 원본 그대로 보존하고 density mipmap, adaptive icon, API31+ splash icon을 연결했다. Android 빌드 PASS. One UI 홈화면에서 잘림/아이콘 실제 모양 검수는 ADB 연결 불안정으로 NOT RUN.
+AGP를 8.9.3 호환 패치로 갱신해 Gradle8.11.1/API35 빌드 확인. JVM189 PASS. Lint 66건 중 API31 splash/경로/미사용 오류를 수정해 35 errors/0 warnings까지 감소했으나 최신 라이브러리 권고와 monochrome 권고가 남음.
+STEP05 검토 APK 길이/SHA-256/서명 지문 확인. 기존 서명 키는 로컬에서 복원되지 않았으며, com.jimin.creatorflow.review 설치본은 보존. 새 로컬 APK는 독립 `.review.step06` QA 패키지로 생성해 실행했다.
+Galaxy S25+ / Android17 연결 후 STEP05 `.review` APK 설치/실행 및 기존 앱과 공존 확인. 첫 Android 계측 61개 중55 PASS/6 FAIL; Android17 Espresso 호환 업데이트 후 OCR 버튼 단독 UI 테스트 PASS. 후속 오류 분석/수정 후 Samsung Pass 팝업과 반복 USB 끊김으로 현재 QA 재검증 대기. 사용자 YouTube Studio 캡처 1장을 확보했으나 실제 ML Kit 캡처 분석/정확도·저장 아직 NOT RUN.
+
+## STEP06 실기기 재검증 갱신 — 2026-12-18
+
+최종 소스에서 `testDebugUnitTest --rerun-tasks` 189/189 PASS, 호스트 SQLite v1 스키마10 + v1→v2 실제 SQL10 PASS.
+`lintDebug`는 35 errors/0 warnings로 실패: AndroidGradlePluginVersion2, GradleDependency32, MonochromeLauncherIcon1. Lint 비활성화/baseline/Suppress 없음. AGP9.5.3은 고정 Wrapper8.11.1과 비호환, Core1.20은 compileSdk36.1 요구, monochrome 생성은 원본 색상·디자인 유지 조건과 충돌한다.
+최신 QA APK `app/build/outputs/apk/step06/app-step06.apk`: package `com.jimin.creatorflow.review.step06`, versionCode4/versionName0.5.0-step06-qa, SHA-256 `18495A707B4EACC3F4917B237FEBBFD847FF48148D85429050E871E21AC7D9F2`.
+Android 계측 완전 실행은 61개 중60 PASS/1 FAIL. 남은 회전 테스트는 Activity manager가 아니라 NavHost child FragmentManager에서 MetricEditorDialog를 조회해야 했으며, 올바른 관리자로 수정한 단독 테스트 PASS. 최신 전체 실행은 USB가 APK 설치 전에 사라져 0 tests 실행으로 종료했다. 별도 콘텐츠 등록·검색·상세·수정·삭제 및 file:// URI 차단 단독 테스트도 PASS.
+60개 PASS 안에는 Android Room v1→v2 계측 및 합성 한·영 OCR 엔진 검사가 포함된다. 사용자가 제공한 YouTube Studio 이미지의 실제 ML Kit 인식·저장·홈/차트 반영은 NOT RUN; Instagram/Naver 자료 미제공.
+STEP05 `.review` 앱 프로세스는 테스트 중 전면 태스크 간섭을 분리하기 위해 force-stop 했으나 패키지/사용자 데이터는 그대로이며, APK 재설치/실제 사용자 데이터 migration은 수행하지 않았다. One UI 홈화면 아이콘 육안 확인, USB가 유지되는 최종 앱 설치·실행, 실제 캡처 OCR은 기기 연결 복구 후 수행한다.
+
+## STEP06 최종 현장 재검증 — 2026-12-18 (위 중간 기록 갱신)
+
+Galaxy S25+ USB 연결이 유지된 재실행에서 Android 계측61개 PASS/실패0/오류0/건너뜀0. JUnit 전체190개 PASS, SQLite 호스트 검사20개 PASS. Lint는 다시 실행해 35 errors/0 warnings로 남았다.
+
+사용자가 제공한 YouTube Studio 캡처 1장을 Android 공유 Intent의 content URI로 QA 앱에 넣고 bundled ML Kit OCR을 실행했다. 실제 후보4개가 생성됐다. 조회수/시청시간 일부는 화면과 대조됐고, 구독자/댓글 수치와 날짜 정보는 확인 필요로 남았다. 최초 파서가 본문 콘텐츠 조회수를 댓글 후보에 잘못 붙여 이를 저장하지 않고 원인을 수정했다. 인접 숫자와 지표 라벨 연결 범위를 축소하고 회귀 검사를 추가했다. 수정 후 같은 이미지에서 오연결이 없어졌고 전체 JVM/기기 계측을 다시 통과했다. 추출 누락 항목은 임의 입력하지 않았고 OCR/Room 저장은 수행하지 않았다.
+
+최종 SHA-256 `458ECAD494BCE7795B7A5B357C8AF5E22F76F7F9EA896DF13D29434D83852B95`, 54,908,974 bytes APK를 별도 `com.jimin.creatorflow.review.step06`로 실기기 설치·실행했다. `.review` 기존 설치와 데이터는 보존했다. S25+ One UI 앱 서랍에서 Adaptive Icon이 표시되고 마스크 안쪽 주요 심벌 잘림이 없는 것을 육안 확인했다. 홈 화면 배치/스플래시 전체 상태는 NOT RUN. 실기기 확인 후 사용자가 제공한 캡처의 QA 복사본과 UI 계층 임시 파일만 제거했다. 전체 기능·ANR 스트레스, OCR 회전/크롭/다중 이미지·저장, Instagram/Naver OCR은 NOT RUN이다.

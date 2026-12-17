@@ -26,4 +26,5 @@
     <item name="textAppearanceTitleMedium">@style/TextAppearance.CreatorFlow.Card</item>
     <item name="textAppearanceDisplaySmall">@style/TextAppearance.CreatorFlow.Statistic</item>
   </style>
+  <style name="CreatorFlowSplash" parent="@style/Theme.CreatorFlow" />
 </resources>

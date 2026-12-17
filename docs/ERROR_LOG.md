@@ -231,3 +231,66 @@ STEP04 최종 문서 대조에서 `AssertionError: docs/PROJECT_TREE.md` 발생.
 실패 JUnit 요약이 포함된 원본 Gradle 로그와 최종 JUnit XML/Lint XML은 evidence/step05에 보존.
 취소 추론 Mutex/중복 metadata 보호/공통 확인 필드·추정 표시 보강은 정적 검토에서 수행했으며
 폰에서 실제 재현한 오류로 분류하지 않는다.
+
+## STEP06 Windows 로컬 — 2026-12-17 (진행 중)
+
+### STEP06-ENV-01: 기존 사용자 Gradle 캐시 읽기 실패
+- 재현: `gradlew.bat assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest`
+- 최초 오류: Gradle 8.11.1 Kotlin DSL `metadata.bin` workspace metadata를 읽지 못함. 캐시를 삭제하지 않았다.
+- 조치: 임시 `%TEMP%\creatorflow-step06-gradle-home` Gradle 사용자 캐시로 전환하고, 실행에만 JDK17 및 ANDROID_HOME/ANDROID_SDK_ROOT 전달.
+- 재검증: Gradle 실행/의존성 구성 정상화. `local.properties`나 전역 환경 설정은 변경하지 않음.
+
+### STEP06-ICON-01: API 31 스플래시 속성 minSdk 오류
+- 재현: 첫 Android 빌드 후 lintDebug.
+- 최초 오류: `windowSplashScreenBackground` / `windowSplashScreenAnimatedIcon` NewApi(minSdk26).
+- 조치: 속성을 values-v31 splash theme로 이동하고 앱 테마 참조를 분리.
+- 재검증: 이후 assembleDebug 및 assembleDebugAndroidTest 리소스 링크/패키징 PASS.
+
+### STEP06-ICON-02: adaptive icon resource link 오류
+- 재현: 수정한 adaptive/splash XML 빌드.
+- 최초 오류: `mipmap/ic_launcher` 누락 및 점 표기 style 이름 해석 오류.
+- 조치: splash 전용 style 이름으로 변경하고 Android adaptive icon은 mipmap-anydpi-v26로 배치.
+- 재검증: assembleDebug PASS, code4 review APK 생성.
+
+### STEP06-LINT-01: 최신 환경 Lint 버전 권고 및 아이콘 항목
+- 재현: lintDebug.
+- 최초 66 errors/0 warnings. API31 splash 리소스, adaptive icon 링크 경로, 미사용/SDK 항목을 수정 후 현재 35 errors/0 warnings.
+- 남은 진단은 Android Gradle Plugin/AndroidX 최신 버전 권고와 MonochromeLauncherIcon 1건. AGP 8.9.3 호환 패치(Wrapper8.11.1/API35)를 빌드 검증했지만 권고 총수는 35로 남았다.
+- 사용자 원본 색상/디자인 보존과 compileSdk35 제약에 맞지 않는 monochrome·compileSdk36.1 이상 의존성은 임의 도입하지 않았다. `lintDebug` 비활성화나 baseline/Suppress는 적용하지 않았다. 원본/현재 리포트는 app/build/reports/lint-results-debug.txt.
+
+### STEP06-ANDROIDTEST-01: Android17 Espresso InputManager 호환
+- 첫 61개 실행에서 Espresso3.6.1의 `NoSuchMethodException android.hardware.input.InputManager.getInstance`로 테스트 10개 실패.
+- AndroidX JUnit1.3.0 / Runner1.7.0 / Core1.7.0 / Espresso3.7.0으로 갱신. 재실행에서 위 런타임 오류는 사라지고 61개 중 55 PASS/6 FAIL.
+- 실제 실패 6건 중 OCR 다이얼로그 직접 `performClick` 2건은 UI 입력을 통하지 않아 화면 전환 동기화가 안 됨. 테스트를 Espresso `click()`으로 바꾸고 단일 OCR 진입 테스트 Galaxy S25+ PASS.
+- 수동 metric 테스트에서 DateFormat.SHORT가 2016년을 `16. 12. 17.`로 만들어 날짜 피커가 16년으로 파싱. 4자리 연도 입력으로 수정.
+- 빈 제목 저장 테스트에서 오류 안내가 화면 밖에 남음. 검증 실패 시 첫 필드로 포커스/스크롤 추가.
+- 저장 완료 스낵바 동안 하단 탭 클릭이 가려질 수 있어 계측에서 실제 종료까지 기다리도록 보강. ACTION_SEND 테스트의 불필요한 NEW_TASK 플래그를 제거.
+- 후속 등록 흐름은 저장까지 수행됐고, 수동 UI 세션에서 남아 있던 같은 앱 이전 Activity와 현재 Activity의 중복 search ID 때문에 Espresso가 모호하다고 보고. 포커스가 있는 DecorView로 범위를 제한하는 사용자 정의 RootMatcher 추가, 컴파일 PASS/실기기 재검증 대기.
+- 10개 묶음 재실행은 Samsung Pass 전체 화면 credential save overlay가 포커스를 가로채 9개가 RootViewWithoutFocus로 실패. QA 패키지에도 앱별 저장 제안을 차단한 후 USB가 연결 종료되어 전체 재검증하지 못함. 해당 실패는 제품 기능 실패로 집계하지 않는다.
+
+### STEP06-ANDROIDTEST-02: 실제 목록 헤더 변경 중 중복 View와 선택자 모호성
+- Galaxy S25+에서 콘텐츠 등록·검색까지 진행된 뒤 Espresso가 동일 `search` ID를 두 개 발견했다. RecyclerView 계층에서 StateFlow가 목록 헤더를 갱신할 때 change animation이 구 헤더를 잠시 남기는 것이 원인이었다.
+- `ContentListFragment`에서 해당 목록의 SimpleItemAnimator change animation을 끄고, 계측은 검색 입력의 window-focus 및 카드 `content_title` ID를 특정하도록 수정했다.
+- 같은 기기의 등록→검색→상세→체크리스트→편집→삭제 시나리오 1개 재실행 PASS.
+
+### STEP06-ANDROIDTEST-03: 회전 테스트 DialogFragment 관리자 오지정
+- Activity 재생성 후 검증 코드가 `metric-editor`를 Activity supportFragmentManager에서 찾지 못했다. 제품 다이얼로그는 GrowthInsightsFragment의 `parentFragmentManager`, 즉 NavHost childFragmentManager에 등록된다.
+- 앱 동작 결함이 아니라 테스트가 잘못된 FragmentManager를 조회한 문제였다. 테스트를 NavHost childFragmentManager에서 찾고 DialogFragment 창의 metric_value를 읽도록 수정했다.
+- Galaxy S25+ 단일 `metricDraftSurvivesActivityRecreationWithoutWriting` 재검증 PASS; 데이터 저장은 하지 않았다.
+
+### STEP06-ANDROIDTEST-04: 파일 URI Intent 검사 시나리오 종료 문제
+- ActivityScenario에서 ACTION_SEND/`file://` intent의 OCR UI 비표시 확인은 통과했으나 Android17 Activity 종료 단계에서 scenario close가 실패했다. 새 Task/수동 종료도 계측 runner의 RESUMED 상태 관리와 충돌했다.
+- 수신 URI 추출·허용 정책을 `incomingImageUris` 함수로 분리하고 실제 MainActivity와 instrumentation이 같은 함수를 쓰도록 했다. Activity lifecycle을 우회하지 않고 `file://`가 결과 목록에서 제외되는지 확인한다.
+- 새 검증 단일 계측 PASS. 기존 UI 공유 메뉴/사진 Picker의 실기기 end-to-end 검증은 별도 NOT RUN이다.
+
+### STEP06-ADB-02: Samsung USB transport 간헐 종료
+- Galaxy S25+가 `R3CY10R9D7V`로 잠시 연결된 뒤 Gradle 설치/UTP 시작 시 `device not found`로 사라지는 현상이 반복됐다. `adb devices -l`은 연결 때만 PASS한다.
+- 사용자는 USB 우선 재시도를 선택했다. 케이블 재연결/화면 잠금 해제/RSA 허용 후 단일 테스트는 실행됐으나, 최신 61개 전체 실행은 APK 설치 직전 0 tests로 끝났다.
+- 기기 설치·실행, 사용자 데이터 삭제/앱 제거는 하지 않았다. 실제 캡처 OCR, 아이콘 One UI 확인 및 최종 전체 계측은 USB 안정 연결 후 재실행한다.
+
+### STEP06-OCR-01: 본문 조회수가 댓글 후보에 잘못 연결됨
+- 재현: Galaxy S25+의 실제 YouTube Studio 화면 캡처를 공유 Intent로 반입해 bundled ML Kit 및 StatisticsParser 실행.
+- 관측: 파서의 세로 근접 범위가 `max(120, 이미지 높이/8)`여서 본문 콘텐츠의 조회수가 댓글 레이블과 연결될 수 있었다. 결과 확인 화면에서 지표/원문 불일치를 발견했고 저장은 하지 않았다.
+- 수정: 다른 줄에서 값을 찾을 때 허용 세로 거리를 `max(100, 이미지 높이/24)`로 축소. 화면 근거가 없는 먼 수치는 자동 연결하지 않고 확인 필요로 남긴다. 기존 인접 좌표 연결 테스트는 유지하고 원거리 오연결 회귀 테스트를 추가했다.
+- 재검증: `testDebugUnitTest --tests com.jimin.creatorflow.OcrStatisticsParserTest` PASS; 전체 JVM190 PASS; 동일 캡처를 실기기에서 재처리해 해당 지표 오연결이 제거된 것을 확인; Android 계측61 PASS. 대조하지 못한 누락 값은 성공/정확도로 집계하지 않았다.
+- 한계: 댓글·구독자 수치와 날짜 확인/수정·실제 Room 저장은 수행하지 않았다. 더 다양한 한국어/영어 계정 캡처가 필요하다.

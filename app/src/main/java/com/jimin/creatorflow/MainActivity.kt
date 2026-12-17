@@ -28,6 +28,15 @@ import com.google.android.material.button.MaterialButton
 import com.jimin.creatorflow.databinding.ActivityMainBinding
 import com.jimin.creatorflow.ui.common.NavigationDestinations
 
+internal fun incomingImageUris(intent: Intent, packageName: String): List<Uri> = runCatching {
+    val streams = if (intent.action == Intent.ACTION_SEND_MULTIPLE)
+        IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
+    else listOfNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
+    val clip = intent.clipData
+    (streams + if (clip != null) (0 until minOf(clip.itemCount, 9)).mapNotNull { clip.getItemAt(it).uri } else emptyList())
+        .distinct().filter { it.scheme == "content" && it.authority != "$packageName.media" }
+}.getOrDefault(emptyList())
+
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private var isTopLevel = true
@@ -68,14 +77,9 @@ class MainActivity : AppCompatActivity() {
     private fun openSharedImages(intent: Intent?): Boolean {
         if(intent?.action !in setOf(Intent.ACTION_SEND,Intent.ACTION_SEND_MULTIPLE))return false
         if(intent?.type?.startsWith("image/")!=true) { Snackbar.make(binding.root,R.string.ocr_invalid_share,Snackbar.LENGTH_LONG).show();return true }
-        val uris=runCatching {
-            val streams=if(intent.action==Intent.ACTION_SEND_MULTIPLE) IntentCompat.getParcelableArrayListExtra(intent,Intent.EXTRA_STREAM,Uri::class.java).orEmpty()
-                else listOfNotNull(IntentCompat.getParcelableExtra(intent,Intent.EXTRA_STREAM,Uri::class.java))
-            val clip=intent.clipData
-            (streams+if(clip!=null)(0 until minOf(clip.itemCount,9)).mapNotNull { clip.getItemAt(it).uri }else emptyList()).distinct()
-                .filter { it.scheme=="content" && it.authority!=packageName+".media" }
-        }.getOrDefault(emptyList())
-        intent.removeExtra(Intent.EXTRA_STREAM);intent.clipData=null;intent.action=Intent.ACTION_MAIN
+        val uris = incomingImageUris(intent, packageName)
+        // Keep the Activity's recreation state sanitized without mutating the caller's Intent.
+        setIntent(Intent(intent).apply { removeExtra(Intent.EXTRA_STREAM); clipData=null; action=Intent.ACTION_MAIN })
         if(uris.isEmpty()) { Snackbar.make(binding.root,R.string.ocr_invalid_share,Snackbar.LENGTH_LONG).show();return true }
         val controller=(supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment).navController
         if(controller.currentDestination?.id!=R.id.growthInsightsFragment)controller.navigate(R.id.growthInsightsFragment)

@@ -157,7 +157,17 @@ class ContentAddFragment : BindingFragment<FragmentContentAddBinding>(FragmentCo
         binding.titleInputLayout.error=if(PreviewRules.validTitle(draft.title))null else getString(R.string.title_error)
         binding.targetDateLayout.error=if(PreviewRules.validDate(draft.date))null else getString(R.string.date_error)
         binding.targetTimeLayout.error=if(PreviewRules.validTime(draft.time))null else getString(R.string.time_error)
-        if(!PreviewRules.validDraft(draft)) { Snackbar.make(binding.root,R.string.form_error,Snackbar.LENGTH_LONG).show();return }
+        if(!PreviewRules.validDraft(draft)) {
+            val firstInvalid = when {
+                !PreviewRules.validTitle(draft.title) -> binding.titleInput
+                !PreviewRules.validDate(draft.date) -> binding.targetDate
+                else -> binding.targetTime
+            }
+            firstInvalid.requestFocus()
+            firstInvalid.requestRectangleOnScreen(android.graphics.Rect(0,0,firstInvalid.width,firstInvalid.height), true)
+            Snackbar.make(binding.root,R.string.form_error,Snackbar.LENGTH_LONG).show()
+            return
+        }
         val previous=contentId?.let { id->model.items.value.find { it.id==id } }
         fun save() {
             editor.save(model,contentId)

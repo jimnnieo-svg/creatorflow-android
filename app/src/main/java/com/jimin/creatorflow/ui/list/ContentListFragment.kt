@@ -10,6 +10,7 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.SimpleItemAnimator
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.jimin.creatorflow.R
@@ -27,6 +28,9 @@ class ContentListFragment : BindingFragment<FragmentContentListBinding>(Fragment
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.contentList.layoutManager = LinearLayoutManager(requireContext())
+        // StateFlow refreshes the single header while filtering; change animations keep a second
+        // copy attached briefly, which makes repeated header inputs ambiguous to accessibility/UI.
+        (binding.contentList.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
         binding.contentList.adapter = sections(header, content, empty)
         collectStarted {
             model.state.collect { state ->

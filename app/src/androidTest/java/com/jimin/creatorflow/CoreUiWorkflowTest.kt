@@ -16,6 +16,8 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.first
 import org.hamcrest.Matchers.allOf
+import org.hamcrest.Description
+import org.hamcrest.TypeSafeMatcher
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,6 +28,10 @@ import java.util.UUID
 @RunWith(AndroidJUnit4::class)
 class CoreUiWorkflowTest {
     private val app get() = ApplicationProvider.getApplicationContext<CreatorFlowApp>()
+    private fun windowFocusedView() = object : TypeSafeMatcher<View>() {
+        override fun describeTo(description: Description) { description.appendText("view has window focus") }
+        override fun matchesSafely(view: View) = view.hasWindowFocus()
+    }
     private fun waitEnabled(scenario:ActivityScenario<MainActivity>, id:Int) {
         val deadline=SystemClock.uptimeMillis()+5000
         while(SystemClock.uptimeMillis()<deadline) {
@@ -57,9 +63,21 @@ class CoreUiWorkflowTest {
                 })
                 onView(withId(R.id.save)).perform(scrollTo(),click())
                 id=runBlocking { withTimeout(5000) { app.graph.repository.contents.first { rows -> rows.any { it.title==title } }.single { it.title==title }.id } }
+                // The successful-save Snackbar overlays the bottom navigation until it closes.
+                // Wait for its actual dismissal before tapping the next destination.
+                val snackbarDeadline = SystemClock.uptimeMillis() + 5000
+                var snackbarVisible = true
+                while (SystemClock.uptimeMillis() < snackbarDeadline) {
+                    scenario.onActivity { activity ->
+                        snackbarVisible = activity.findViewById<View>(com.google.android.material.R.id.snackbar_text)?.isShown == true
+                    }
+                    if (!snackbarVisible) break
+                    SystemClock.sleep(50)
+                }
+                assertFalse("Save confirmation Snackbar did not dismiss", snackbarVisible)
                 onView(withId(R.id.contentListFragment)).perform(click())
-                onView(withId(R.id.search)).perform(replaceText(title),closeSoftKeyboard())
-                onView(withText(title)).perform(click())
+                onView(allOf(withId(R.id.search),windowFocusedView())).perform(replaceText(title),closeSoftKeyboard())
+                onView(allOf(withId(R.id.content_title),withText(title))).perform(click())
                 scenario.onActivity { it.findViewById<RecyclerView>(R.id.detail_list).scrollToPosition(1) }
                 onView(withText("아이디어 정리")).perform(reveal(),click())
                 runBlocking { withTimeout(5000) { app.graph.repository.contents.first { rows -> rows.any { it.id==id && it.completedCount==1 } } } }
@@ -106,7 +124,7 @@ class CoreUiWorkflowTest {
                 onView(withId(R.id.metric_date)).perform(click())
                 onView(withId(com.google.android.material.R.id.mtrl_picker_header_toggle)).perform(click())
                 onView(allOf(isAssignableFrom(android.widget.EditText::class.java), isDescendantOfA(withId(com.google.android.material.R.id.mtrl_picker_text_input_date)))).perform(replaceText(
-                    java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT,java.util.Locale.getDefault()).format(java.util.Date(date.atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()))),closeSoftKeyboard())
+                java.time.format.DateTimeFormatter.ofPattern("yyyy. M. d.",java.util.Locale.getDefault()).format(date)),closeSoftKeyboard())
                 onView(withId(com.google.android.material.R.id.confirm_button)).perform(click())
                 onView(withId(R.id.metric_value)).perform(replaceText("123"),closeSoftKeyboard())
                 onView(withText(R.string.save_content)).perform(click())
@@ -126,8 +144,16 @@ class CoreUiWorkflowTest {
             onView(withId(R.id.add_metric)).perform(reveal(),click())
             onView(withId(R.id.metric_value)).perform(replaceText("98765"),closeSoftKeyboard())
             scenario.recreate()
-            onView(withId(R.id.metric_value)).check(matches(withText("98765")))
-            onView(withId(R.id.metric_cancel)).perform(click())
+            var restoredValue: String? = null
+            scenario.onActivity { activity ->
+                val navHost = activity.supportFragmentManager.findFragmentById(R.id.nav_host) as androidx.navigation.fragment.NavHostFragment
+                val editor = navHost.childFragmentManager.findFragmentByTag("metric-editor") as? androidx.fragment.app.DialogFragment
+                assertNotNull("Metric editor dialog was not restored",editor?.dialog)
+                val field = editor?.dialog?.findViewById<android.widget.EditText>(R.id.metric_value)
+                assertNotNull("Metric editor value view was not restored",field)
+                restoredValue = field?.text?.toString()
+            }
+            assertEquals("98765",restoredValue)
         }
     }
 }

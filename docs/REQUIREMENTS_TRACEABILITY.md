@@ -214,3 +214,19 @@ OCR 구현10개 IMPLEMENTED, 증거 구분 O11 VERIFIED(기록/JVM 범위), 실�
 호스트 v1DDL10 + 실제 Migration SQL10 PASS. Android61개 컴파일만 성공/실제0.
 Room은 기존6+OCR2의 v2이며 v1 export/기존 행 보존. 서명/패키지·APK 정적 검증과 실제 업데이트 설치를 구분한다.
 실기기/UI/실제 입력 캡처 정확도/미제공 중간 기획안 비교/최종 제출은 완료로 표시하지 않는다.
+
+## STEP06 로컬 검증 추적 — 2026-12-17 (진행 중)
+
+| ID | 요구사항 | 검증 결과 | 상태 |
+|---|---|---|---|
+| S06-ENV | Windows/JDK17/SDK35/BuildTools35/ADB/Git/Gradle8.11.1 재사용 | 실제 설치/버전 확인; ADB daemon 동작 | VERIFIED (환경 한정) |
+| S06-GIT | 최신 main 기반 전용 로컬 브랜치 | 원격 HEAD/요청 SHA 일치, feature/step06-final-qa 생성 | VERIFIED (로컬만) |
+| S06-ICON | 사용자 제공 이미지/Adaptive/Density/Splash | 원본 보존, density 리소스·splash 연결, S25+ One UI 앱 서랍에서 마스크 내 주요 심벌 잘림 없음 확인 | VERIFIED (앱 서랍 외형; 홈/스플래시 조합은 NOT RUN) |
+| S06-BUILD | assembleDebug 및 QA 변형 | `.review.step06` / code4 / 0.5.0-step06-qa, SHA-256 `458ECAD494BCE7795B7A5B357C8AF5E22F76F7F9EA896DF13D29434D83852B95`, 기기 설치·실행 PASS | VERIFIED (빌드/실기기 런치; STEP06 별도 Debug 서명) |
+| S06-JVM | 기존 회귀 유지 | 실제190, 실패0/오류0/skip0; 기존189+회귀1 | VERIFIED (JVM 한정) |
+| S06-LINT | lintDebug | 35 errors/0 warnings: AndroidGradlePluginVersion2, GradleDependency32, MonochromeLauncherIcon1 | BLOCKED (FAIL; 고정 Wrapper/API·원본 아이콘 제약) |
+| S06-ANDROIDTEST | 계측 APK/61개 실기기 실행 | Galaxy S25+ Android17에서 실제61, 실패0/오류0/skip0 | VERIFIED (기기 계측 범위) |
+| S06-DEVICE | 설치·데이터·UI·미디어·예약·충돌/ANR | 별도 QA APK 설치·실행 PASS; 기존 `.review` 보존. 통합 UI/Room Migration 계측 PASS. 전체 기능·ANR/One UI 외형은 미완료 | IN PROGRESS; 전항목 미완료 |
+| S06-OCR | 실제 캡처·오프라인 OCR·Migration·정확도 | YouTube 화면 PNG 1장 공유 Intent 및 기기 내 bundled ML Kit 후보4개. 일부 수치 화면 대조, 잘못된 수치 연결 수정 후 재처리. 인터넷 차단 상태, 실제 저장/중복·회전/크롭/복수/Instagram/Naver NOT RUN | IN PROGRESS |
+| S06-SIGN | 기존 검토 서명키 안전 복원 | CREATORFLOW_REVIEW_KEYSTORE/비밀번호 환경변수 없음, 저장소 내 keystore 없음; 배포 APK 인증서는 확인. `.review.step06` 별도 디버그 서명으로 격리 | BLOCKED (개인키 복원) |
+| S06-SUBMIT | 실물 제출 자료/시연 및 제공 원문 대조 | 기기검증/원문 자료 미확보 | NOT RUN |
