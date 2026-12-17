@@ -31,4 +31,5 @@
     <dimen name="nav_label_gap">2dp</dimen>
     <dimen name="channel_tile_height">92dp</dimen>
     <dimen name="stat_value_height">48dp</dimen>
+    <dimen name="ocr_preview_height">320dp</dimen>
 </resources>

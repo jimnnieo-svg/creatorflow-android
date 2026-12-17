@@ -39,8 +39,14 @@ interface WorkspaceDao {
     @Query("UPDATE content_reminders SET deliveredAt = NULL WHERE id = :id AND scheduledAt = :expected AND deliveredAt = :claimedAt")
     suspend fun releaseReminderClaim(id: Long, expected: Long, claimedAt: Long): Int
     @Query("SELECT * FROM channel_metrics ORDER BY recordedDate DESC, id DESC") fun observeMetrics(): Flow<List<MetricEntity>>
-    @Query("SELECT * FROM channel_metrics WHERE channelId = :channel AND recordedDate = :date AND metricType = :type")
+    @Query("SELECT * FROM channel_metrics WHERE channelId = :channel AND recordedDate = :date AND metricType = :type AND unit = 'COUNT' AND measurementKind IN ('CUMULATIVE_SNAPSHOT','POINT_IN_TIME')")
     suspend fun metric(channel: Long, date: String, type: GrowthMetric): MetricEntity?
+    @Query("SELECT * FROM channel_metrics WHERE channelId = :channel AND metricType = :type AND measurementKey = :key")
+    suspend fun metricByKey(channel: Long, type: GrowthMetric, key: String): MetricEntity?
+    @Query("SELECT * FROM channel_metrics WHERE id = :id") suspend fun metricById(id: Long): MetricEntity?
+    @Query("SELECT * FROM ocr_imports WHERE screenshotSha256 = :hash") suspend fun ocrImport(hash: String): OcrImportEntity?
+    @Insert suspend fun insertOcrImport(row: OcrImportEntity): Long
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertOcrEvidence(row: OcrEvidenceEntity)
     @Insert suspend fun insertMetric(row: MetricEntity): Long
     @Update suspend fun updateMetric(row: MetricEntity): Int
     @Query("DELETE FROM channel_metrics WHERE id = :id") suspend fun deleteMetric(id: Long): Int

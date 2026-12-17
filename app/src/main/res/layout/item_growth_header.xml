@@ -10,9 +10,14 @@
     <com.google.android.material.chip.ChipGroup android:id="@+id/period_filters" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
   </HorizontalScrollView>
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:padding="@dimen/card_padding" android:background="@drawable/bg_navy" android:layout_marginTop="@dimen/space_8">
-    <TextView android:id="@+id/ocr_title" style="@style/TextAppearance.CreatorFlow.WorkspaceTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_title" />
-    <TextView android:id="@+id/ocr_note" style="@style/TextAppearance.CreatorFlow.WorkspaceBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_note" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/open_ocr" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_open" />
+    <TextView android:id="@+id/ocr_title" style="@style/TextAppearance.CreatorFlow.WorkspaceTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_workspace" />
+    <TextView android:id="@+id/ocr_note" style="@style/TextAppearance.CreatorFlow.WorkspaceBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_local_note" />
   </LinearLayout>
+  <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+    <com.google.android.material.chip.ChipGroup android:id="@+id/series_filters" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+  </HorizontalScrollView>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/TextAppearance.CreatorFlow.Micro" android:text="@string/ocr_scope_note" />
   <com.jimin.creatorflow.ui.common.StatPairLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="@dimen/space_8">
     <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false" android:layout_weight="1" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface">
       <TextView android:id="@+id/primary_label" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
@@ -29,7 +34,7 @@
     <TextView android:id="@+id/chart_title" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/chart_title" />
     <com.jimin.creatorflow.ui.growth.AreaChartView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="@dimen/chart_height" android:importantForAccessibility="yes" />
     <TextView android:id="@+id/chart_empty" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/add_metric" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/metric_editor" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/add_metric" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/metric_editor" />
   <com.google.android.material.button.MaterialButton android:id="@+id/manage_metrics" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/manage_metrics" />
   </LinearLayout>
   <TextView android:id="@+id/recent_metrics_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/recent_metrics_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />

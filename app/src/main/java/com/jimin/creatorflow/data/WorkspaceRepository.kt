@@ -17,7 +17,7 @@ class WorkspaceRepository(val database: AppDatabase, private val mediaStore: Med
     val channels = dao.observeChannels()
     val metrics = combine(dao.observeMetrics(), channels) { rows, channels ->
         rows.mapNotNull { row -> channels.find { it.id == row.channelId }?.let {
-            MetricRecord(it.type, LocalDate.parse(row.recordedDate), row.metricType, row.metricValue, row.source, false, row.id, row.updatedAt)
+            MetricRecord(it.type, LocalDate.parse(row.recordedDate), row.metricType, row.metricValue, row.source, false, row.id, row.updatedAt, row.measurementKind, row.unit, row.periodStart, row.periodEnd, row.isEstimated, row.rawNumberText)
         } }
     }
     val contents = dao.observeContents().map { rows -> withContext(Dispatchers.IO) { rows.map(::map) } }
@@ -210,8 +210,8 @@ class WorkspaceRepository(val database: AppDatabase, private val mediaStore: Med
     suspend fun deleteMetric(record: MetricRecord) = writes.withLock {
         database.withTransaction {
             val channel = dao.channels().first { it.type == record.channel }
-            val current = requireNotNull(dao.metric(channel.id, record.date.toString(), record.metric)) { "이미 삭제된 기록입니다." }
-            require(record.id == current.id && record.updatedAt == current.updatedAt) { "다른 작업에서 변경된 기록입니다. 목록을 다시 확인해 주세요." }
+            val current = requireNotNull(dao.metricById(record.id)) { "이미 삭제된 기록입니다." }
+            require(record.id == current.id && record.updatedAt == current.updatedAt && current.channelId == channel.id && current.metricType == record.metric && current.recordedDate == record.date.toString()) { "다른 작업에서 변경된 기록입니다. 목록을 다시 확인해 주세요." }
             dao.deleteMetric(current.id)
         }
         Unit
