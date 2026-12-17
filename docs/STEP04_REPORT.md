@@ -108,7 +108,7 @@ Material1.12의 activeIndicatorLabelPadding을 명시하고 root가 insets를 �
 ## 10. Git 상태 및 변경사항
 
 feature/step04-fixes, 기준3800207을 유지하는 로컬 소스 커밋 `992fd117b4f81604127696f34f45d7fb9d9b24fa`.
-문서/증거는 별도 로컬 docs 커밋으로 보존한다. 최종 두 커밋은 git log와 완료 메시지를 따른다.
+문서/증거와 최종 문서 대조 수정은 별도 로컬 docs 커밋으로 보존한다. 커밋 목록은 git log를 따른다.
 원격 Push/PR 생성·갱신/main Merge 명령을 실행하지 않았다. main과 기존 origin refs를 변경하지 않았다.
 읽기 전용 ls-remote 확인: main10adb36d1891211d7b9e9791074edf046b9c979c,
 feature/step03-core2a2ea518b49e7c9ed55bb5d5c24ae03cbf22b5c9. STEP04 원격 브랜치 없음.
