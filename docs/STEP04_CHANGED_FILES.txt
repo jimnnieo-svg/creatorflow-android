@@ -77,6 +77,7 @@ docs/evidence/step04-publication/lint-final.txt
 docs/evidence/step04-publication/lint-final.xml
 docs/evidence/step04-publication/merge-tree.log
 docs/evidence/step04-publication/original-artifact-refs.txt
+docs/evidence/step04-publication/pr-premerge-snapshot.json
 docs/evidence/step04-publication/public-signature.log
 docs/evidence/step04-publication/regression.log
 docs/evidence/step04-publication/security-scan.json

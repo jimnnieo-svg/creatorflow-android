@@ -18,6 +18,7 @@ Windows에서 외부 서명 환경이 없으면 PC 기본 Debug 키를 사용하
 STEP04 APK 12,151,146 bytes / SHA-256 `d60c45267720fcfdb4947ea6136849921b68bd4b5979281864a203ac99255305`.
 추가 승인 후 [STEP04 검토 APK](https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/0e4a867a7abe29043782fbe7ac1eecfb23ec56c1/CreatorFlow-step04-review-debug.apk)를 별도 공개 배포했다.
 다운로드본/승인본/빌드본 전체 바이트·SHA-256·인증서 일치. [배포/검증 기록](docs/STEP04_PUBLICATION_REPORT.md).
+[STEP04 PR #3](https://github.com/jimnnieo-svg/creatorflow-android/pull/3)의 실제 병합 상태와 최종 결과를 참고한다.
 OCR_STEP05_PRIORITY.md/3800207은 보존했으며 OCR 구현·STEP05 착수는 하지 않았다. STEP04 원격 반영·main 병합은 추가 사용자 승인 범위에서 진행한다.
 아래 STEP03 검증/다운로드 기록은 당시의 원본 APK에 대한 이력이다.
 

@@ -2,7 +2,10 @@
 
 2026-12-17 Asia/Seoul. 추가 사용자 승인 범위: STEP04 최종 확인/회귀·충돌·보안 검사,
 feature/step04-fixes Push, main PR 생성·병합, 별도 검토 APK 공개 배포.
-이 문서는 병합 전 검증/배포 기록이며 최종 병합 상태와 commit은 연결된 GitHub PR의 실제 상태를 따른다.
+[STEP04 PR #3](https://github.com/jimnnieo-svg/creatorflow-android/pull/3)
+
+이 문서는 병합 전 검증/배포 기록이다. 최종 병합 상태/commit은 위 PR과
+[배포 브랜치의 최종 실행 기록](https://github.com/jimnnieo-svg/creatorflow-android/blob/artifacts/step04-review/STEP04_FINAL_RESULT.md)을 따른다.
 STEP05/OCR 구현은 시작하지 않는다.
 
 ## 실제 재검증
@@ -59,3 +62,11 @@ STEP05/OCR 구현은 시작하지 않는다.
 Squash/rebase/강제 Push/브랜치 삭제 없이 merge commit을 사용해 기존 커밋/3800207/개발 기록을 보존한다.
 최신 PR head/base/mergeable/check 상태를 마지막으로 확인하고 동일 head에 한정해 병합한다.
 원격 branch protection/CI를 강제로 우회하지 않는다. 실제 기기 미검증은 계속 NOT RUN이다.
+
+## PR 생성 후 병합 전 확인
+
+PR #3 생성 및 feature/step04-fixes Push 완료. 검사 snapshot head324dd4cae116167adf981e166d71e8f2597807bf,
+base main10adb36d1891211d7b9e9791074edf046b9c979c, MERGEABLE/CLEAN.
+GitHub statusCheckRollup은 빈 배열로 별도 CI 검사가 설정되어 있지 않다. 클라우드 실제129개 회귀/빌드/Lint/DDL 증빙을 PR에 연결했다.
+이후 변경은 PR 링크/문서/증빙뿐이며 병합 직전 최신 head와 base를 다시 확인한다.
+증빙 pr-premerge-snapshot.json은 생성 당시 snapshot이며 이후 최종 head로 오해하지 않는다.

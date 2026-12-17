@@ -161,3 +161,5 @@ OCR_STEP05_PRIORITY.md는 설계이고 실제 Kotlin/XML/라이브러리/Room v1
 검토 APK 별도 배포 후 공개 재다운로드의 전체 바이트/SHA/서명 일치를 확인했다.
 main에는 아직 없는 STEP03 이력도 STEP04 PR에 포함하며 merge commit으로 보존한다.
 STEP04_PUBLICATION_REPORT.md/실제 PR 상태를 따르고 실기기 NOT RUN/STEP05 미착수를 유지한다.
+
+STEP04 PR #3 생성 완료. GitHub MERGEABLE/CLEAN/별도 CI 없음 확인. 링크/증빙 문서 변경만 반영 후 최종 head를 제한해 병합한다. 최종 remote main SHA와 결과는 PR/배포 브랜치 최종 기록에 보존한다.
