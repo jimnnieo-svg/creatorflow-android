@@ -95,11 +95,13 @@ OCR 버튼/빈 상태·Dialog 회전/잘못된 공유 URI 테스트 작성·컴�
 ## 9. APK·서명·제한 사항
 
 - 검토 파일: `/workspace/creatorflow-artifacts/step05/CreatorFlow-step05-review-debug.apk`.
+- [스마트폰 직접 다운로드](https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/d0260b97465654b778125686ad84562d3342de39/CreatorFlow-step05-review-debug.apk), 별도 artifact branch `artifacts/step05-review`에 보존.
 - 빌드 파일: `app/build/outputs/apk/debug/app-debug.apk`, 두 파일 전체 바이트 일치.
 - `com.jimin.creatorflow.review` / `0.5.0-review` / versionCode4.
 - minSdk26 / compileSdk35 / targetSdk35 / 실제 용량 **56,356,918 bytes (53.75 MiB)**.
 - SHA-256 `63cec316fa22b5103df9ad522088b1ef13a11916e25f7ab1552e4b759b223e97`.
 - apksigner verify PASS, 인증서 SHA-256 `0b3104b7ad80fda56fc22c993d68e43cb98a8c6c534a986246249a9a38fca1be`.
+- 공개 URL 재다운로드본 56,356,918 bytes, 로컬 빌드와 SHA-256 동일 및 `cmp` 전체 바이트 일치. 공개/로컬 `apksigner` 인증서 동일. [`공개 다운로드 검증 증빙`](evidence/step05/public-apk-download-verification.json).
 - STEP04 review와 동일 패키지/인증서, code3→4 및 Migration 구현으로 업데이트 조건 충족.
   **실제 업데이트 설치/사용자 DB Migration 성공은 NOT RUN**.
 - 원래 com.jimin.creatorflow 앱과는 다른 패키지/인증서이므로 원래 앱 업데이트 미지원. 기존 앱/데이터 삭제 금지.
@@ -133,3 +135,5 @@ STEP06에서 실제 Galaxy S25+ 설치/데이터 보존/Room/ko·en 실제 캡�
 
 STEP05 기능·클라우드 검증은 완료했다. 배포와 main 반영 결과는 완료 후 별도 기록한다.
 실제 엔진/Android 런타임 검증을 완료로 표시하지 않으며 STEP06은 별도 사용자 승인 전까지 시작하지 않는다.
+
+원격 PR과 APK 배포 이력은 [STEP05 원격 반영 및 배포 기록](STEP05_PUBLICATION_REPORT.md)을 참고한다.

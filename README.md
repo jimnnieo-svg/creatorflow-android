@@ -5,7 +5,7 @@
 
 ## 현재 검토본 — STEP05 OCR
 
-[STEP05 구현 보고](docs/STEP05_REPORT.md) · [OCR 계층/안전성](docs/OCR_IMPLEMENTATION.md) · [Migration](docs/ROOM_MIGRATION_STEP05.md).
+[STEP05 구현 보고](docs/STEP05_REPORT.md) · [원격 반영·APK 검증 기록](docs/STEP05_PUBLICATION_REPORT.md) · [OCR 계층/안전성](docs/OCR_IMPLEMENTATION.md) · [Migration](docs/ROOM_MIGRATION_STEP05.md).
 성장 화면은 **캡처 이미지로 성과 자동 등록**을 주 동선으로 사용한다. bundled ko/Latin ML Kit16.0.1,
 복수 선택/이미지 공유·미리보기/회전/크롭·카드 확인·실제 Room v2 저장을 연결했다. 수동 입력은 보조다.
 누적/보유 수/기간 합계/순증감/시간/추정·백분율을 구분하며 기존 기록·출처·중복/수정 revision을 보호한다.
@@ -19,7 +19,8 @@ Android **61개는 컴파일만**, 실제 엔진·SNS 통계 캡처 정확도·�
 - STEP04 review와 동일 인증서, code3→4 업데이트 조건 충족. 실제 업데이트/사용자 데이터 이관 검증 NOT RUN.
 - 원래 com.jimin.creatorflow 앱과 별도 패키지이며 해당 원래 앱 업데이트는 미지원. 기존 앱/데이터를 삭제하지 않는다.
 - 앱 내부 ocr_work는 발행 media와 분리. 이미지/전체 OCR 텍스트 외부 전송 코드와 INTERNET/광범위 파일 권한 없음.
-- 최신 main9e1676c 기반 feature/step05-ocr 로컬 작업. 원격 Push/PR/Merge/공개 APK 배포는 별도 승인 전 미실행.
+- [STEP05 검토 APK 직접 다운로드](https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/d0260b97465654b778125686ad84562d3342de39/CreatorFlow-step05-review-debug.apk). 공개 다운로드본과 로컬 빌드본의 전체 바이트·SHA·서명 인증서를 대조했다.
+- STEP05 소스와 로컬 Codex 인계 안내는 이 저장소에 보존한다. STEP06 기기 검증은 별도 승인 전 시작하지 않는다.
 - 클라우드 검토 APK는 저장소 외부 산출물 폴더에 보존, 재빌드 출력은 app/build/outputs/apk/debug/app-debug.apk.
 
 Windows 빌드 시 같은 review 키가 없으면 PC 기본 Debug 키를 사용하므로 클라우드 앱 업데이트를 보장하지 않는다.

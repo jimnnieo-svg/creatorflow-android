@@ -209,6 +209,7 @@ docs/STEP04_REPORT.md
 docs/STEP04_SIGNING_POLICY.md
 docs/STEP05_CHANGED_FILES.txt
 docs/STEP05_REPORT.md
+docs/STEP05_PUBLICATION_REPORT.md
 docs/STEP06_LOCAL_CODEX_HANDOFF.md
 docs/TEST_REPORT.md
 docs/branding/creatorflow-icon.svg
@@ -425,6 +426,7 @@ docs/evidence/step05/junit/TEST-com.jimin.creatorflow.Step04RegressionTest.xml
 docs/evidence/step05/lint-results-debug.txt
 docs/evidence/step05/lint-results-debug.xml
 docs/evidence/step05/lint-third-failed.txt
+docs/evidence/step05/public-apk-download-verification.json
 docs/evidence/step05/remote-final-refs.log
 docs/evidence/step05/reviewed-final-validation.log
 docs/evidence/step05/second-validation.log
