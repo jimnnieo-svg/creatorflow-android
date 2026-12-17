@@ -2,6 +2,12 @@
 
 This artifact branch preserves the STEP04 review APK and adds the separate STEP05 review APK. Neither APK is included in the application source PR.
 
+## Source PR result
+
+- [PR #4](https://github.com/jimnnieo-svg/creatorflow-android/pull/4) was merged into `main` on 2026-12-17.
+- Main merge commit: [`c73a3a6e8fe7717a4b0208104212c5678d1a3290`](https://github.com/jimnnieo-svg/creatorflow-android/commit/c73a3a6e8fe7717a4b0208104212c5678d1a3290).
+- The source feature branch and this artifact branch are preserved. STEP06 remains unstarted pending separate user approval.
+
 - STEP05 version: `0.5.0-review`, versionCode 4, `com.jimin.creatorflow.review`.
 - Size: 56,356,918 bytes.
 - SHA-256: `63cec316fa22b5103df9ad522088b1ef13a11916e25f7ab1552e4b759b223e97`.
