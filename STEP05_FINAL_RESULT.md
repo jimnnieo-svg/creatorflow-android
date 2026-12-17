@@ -11,3 +11,11 @@ This artifact branch preserves the STEP04 review APK and adds the separate STEP0
 - The STEP05 APK contains bundled Korean/Latin ML Kit dependencies, but actual engine execution and real SNS statistics screenshot accuracy are NOT RUN.
 
 `SHA256SUMS` contains hashes for both preserved review APKs. Public download verification is recorded after the artifact branch is pushed and the public URL is fetched back.
+
+## Public download verification
+
+- Direct APK: https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/d0260b97465654b778125686ad84562d3342de39/CreatorFlow-step05-review-debug.apk
+- Re-downloaded public file size: 56,356,918 bytes.
+- Public download SHA-256 and local build SHA-256 both equal `63cec316fa22b5103df9ad522088b1ef13a11916e25f7ab1552e4b759b223e97`.
+- Full byte comparison: identical (`cmp` exit 0).
+- `apksigner verify --print-certs` succeeded for both files. Both certificate SHA-256 values equal `0b3104b7ad80fda56fc22c993d68e43cb98a8c6c534a986246249a9a38fca1be`.
