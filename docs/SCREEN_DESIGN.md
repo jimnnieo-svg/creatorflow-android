@@ -1,3 +1,13 @@
+# STEP03 현재 구현 상태
+
+STEP02-R의6개 화면/4탭·토큰/히어로/카드/캘린더/Canvas를 유지하고 저장·반입·실제 성과·권한 UI를 연결했다.
+현재 근거는 [STEP03_REPORT.md](STEP03_REPORT.md) 및 TEST_REPORT.md를 따른다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+
+---
+
+아래는 STEP02-R 당시 설계 기록이다. DESIGN ONLY/후속 구현 문구는 당시 상태다.
+
 # STEP 02-R 화면 설계와 구현
 
 현재 화면은 사용자 제공4개 휴대폰 UI 시안을 참고한 Android XML 구현이다.
@@ -53,3 +63,11 @@ Insets·cutout·IME와 키보드 중 하단 메뉴 숨김, 접근성 제목·체
 기존 Adaptive/round/monochrome 런처 아이콘은 변경하지 않았다.
 사용자가 앱 아이콘 새 디자인을 제공하거나 최종 승인을 했다고 간주하지 않는다.
 앱 내 성장·미디어·시간·알림·공유·전체 화면 아이콘은 기존24dp 선형 Vector 스타일로 맞췄다.
+
+## STEP04 UI 수정 (실기기 확인 전)
+
+사용자 보고8항목의 소스 수정은 STEP04_CODE_AUDIT.md U01~U08과 실제 변경 파일을 따른다.
+캘린더 숨은 가로 스크롤 제거/반응형 줄바꿈, toolbar 끝20dp, root 단일 inset, 목록 끝20dp,
+compact home state, 미니 카드3개, 메뉴 label gap2dp, 동일 높이/반응형 성장 카드, 관리형 성과 창.
+기존 인디고/바이올렛·그라데이션·미디어·6화면/4탭 유지.
+실제 기기 캡처 비교/최종 디자인 검수는 NOT RUN(STEP06). 새로운 가상 스크린샷 없음.

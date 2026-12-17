@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.NavigationContractTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-14T23:03:26" hostname="b658174da2b0" time="0.021">
+  <properties/>
+  <testcase name="bottomMenuContainsExactlyFourTopLevelDestinations" classname="com.jimin.creatorflow.NavigationContractTest" time="0.006"/>
+  <testcase name="graphDeclaresAllSixExpectedFragmentsAndHomeStart" classname="com.jimin.creatorflow.NavigationContractTest" time="0.006"/>
+  <testcase name="addAndDetailHaveRealIncomingNavigationActions" classname="com.jimin.creatorflow.NavigationContractTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

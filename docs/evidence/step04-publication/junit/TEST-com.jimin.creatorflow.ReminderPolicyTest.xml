@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.ReminderPolicyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:00:46" hostname="d93f3c330d52" time="0.001">
+  <properties/>
+  <testcase name="unscheduledAndWrongContentAreRejected" classname="com.jimin.creatorflow.ReminderPolicyTest" time="0.0"/>
+  <testcase name="disabledOrDeliveredCannotNotify" classname="com.jimin.creatorflow.ReminderPolicyTest" time="0.0"/>
+  <testcase name="expectedTimePreventsReplacedPendingIntentDelivery" classname="com.jimin.creatorflow.ReminderPolicyTest" time="0.0"/>
+  <testcase name="publishedContentCannotNotify" classname="com.jimin.creatorflow.ReminderPolicyTest" time="0.0"/>
+  <testcase name="deletedContentCannotNotify" classname="com.jimin.creatorflow.ReminderPolicyTest" time="0.0"/>
+  <testcase name="earlyAlarmAndExpiredBacklogAreSuppressed" classname="com.jimin.creatorflow.ReminderPolicyTest" time="0.0"/>
+  <testcase name="oldAlarmAfterScheduleChangeIsRejected" classname="com.jimin.creatorflow.ReminderPolicyTest" time="0.0"/>
+  <testcase name="currentExpectedUndeliveredScheduleCanDeliver" classname="com.jimin.creatorflow.ReminderPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

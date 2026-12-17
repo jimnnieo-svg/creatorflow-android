@@ -104,7 +104,7 @@ class PublishingRulesTest {
     }
     @Test fun mediaExamplesDistinguishMissingAvailableAndUnavailable() {
         assertNull(item.copy(media = emptyList()).primaryMedia)
-        assertEquals(MediaAccess.EXAMPLE, item.primaryMedia?.access)
+        assertEquals(MediaAccess.AVAILABLE, item.primaryMedia?.access)
         assertEquals(MediaAccess.UNAVAILABLE, item.copy(media = listOf(MediaExamples.video().copy(access = MediaAccess.UNAVAILABLE))).primaryMedia?.access)
     }
     @Test fun manualPublishingRequiresExplicitCommandAndValidUrl() {

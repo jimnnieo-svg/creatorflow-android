@@ -20,7 +20,7 @@ import com.jimin.creatorflow.ui.common.*
 import com.jimin.creatorflow.ui.preview.*
 
 class ContentListFragment : BindingFragment<FragmentContentListBinding>(FragmentContentListBinding::inflate) {
-    private val model: PreviewViewModel by activityViewModels()
+    private val model: WorkspaceViewModel by activityViewModels()
     private val header = SingleBindingAdapter(ItemLibraryHeaderBinding::inflate)
     private val content = ContentAdapter { id -> findNavController().navigate(R.id.action_list_to_detail, bundleOf("contentId" to id)) }
     private val empty = StateAdapter()
@@ -51,7 +51,7 @@ class ContentListFragment : BindingFragment<FragmentContentListBinding>(Fragment
                 }
                 val unavailable = state.mode == PreviewMode.LOADING || state.mode == PreviewMode.ERROR
                 content.submitList(if (unavailable) emptyList() else state.filteredItems)
-                empty.render(previewModeState(state.mode) { model.setMode(PreviewMode.READY) } ?: when {
+                empty.render(previewModeState(state.mode) { model.retry() } ?: when {
                     state.shownItems.isEmpty() -> StateSpec(R.string.empty_title, R.string.empty_body, R.string.new_content, onAction = ::openAdd)
                     state.filteredItems.isEmpty() -> StateSpec(R.string.no_results_title, R.string.no_results_body, R.string.clear_filters, onAction = model::clearFilters)
                     else -> null

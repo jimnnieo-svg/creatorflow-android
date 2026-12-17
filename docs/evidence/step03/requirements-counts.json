@@ -1,0 +1,11 @@
+{
+  "total": 152,
+  "statuses": {
+    "VERIFIED": 24,
+    "IMPLEMENTED": 106,
+    "IN PROGRESS": 8,
+    "BLOCKED": 1,
+    "NOT RUN": 4,
+    "NOT STARTED": 9
+  }
+}

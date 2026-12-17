@@ -1,3 +1,13 @@
+# STEP03 현재 구현 상태
+
+기존9개 경로와6개 Fragment/4탭을 유지했다. 명시적 알림 Activity intent는 올바른 contentId로 상세를 연다.
+현재 근거는 [STEP03_REPORT.md](STEP03_REPORT.md) 및 TEST_REPORT.md를 따른다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+
+---
+
+아래는 STEP02-R 당시 설계 기록이다. DESIGN ONLY/후속 구현 문구는 당시 상태다.
+
 # STEP 02-R Navigation
 
 총6개 Fragment, 최상위4개 탭(홈·보관함·성장·설정), 보조 등록/수정·상세로 구성한다.
@@ -28,3 +38,9 @@ flowchart TD
 툴바와 시스템 Back은 같은 OnBackPressedDispatcher 흐름을 사용하고 미저장 입력은 확인한다.
 상세 누락 ID는 오류 상태와 이전 화면으로 복구한다.
 실제 알림 PendingIntent의 냉시작 상세 이동은 REMINDER_DESIGN의 후속 설계이며 현재 시스템 예약은 없다.
+
+## STEP04
+
+6개 Fragment/4탭/기존 graph는 유지했다. 같은 contentId의 알림 재진입은 현재 상세에 머문다.
+성과 입력은 FragmentManager가 복원하는 DialogFragment/자식 MaterialDatePicker이며 별도 앱 화면을 추가하지 않았다.
+키보드 표시 시 하단 탭을 숨기고 root에서 IME/system inset을 적용한다. 실제 이동/키보드 검증 NOT RUN.

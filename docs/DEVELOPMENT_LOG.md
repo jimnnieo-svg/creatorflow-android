@@ -98,3 +98,68 @@ APK·SHA·README만 게시했다. 공개 새 APK와 로컬 빌드의 SHA 및 전
 공개 APK 서명 검증도 성공했다. 기존 공개STEP02 APK를 다시 받아 원래 해시 유지도 확인했다.
 상세 URL/해시는 STEP02R_PUBLICATION_REPORT.md와 공개 다운로드 검증 JSON에 보존한다.
 후속 문서 커밋을 같은 feature 브랜치에 반영하고 기존 PR #1 본문을 갱신한다.
+
+## STEP03 A~G 실제 구현 — 2026-12-15T08:04:20+09:00
+PR #1 base main/head faffb9f1fd7b0d69eef48822eda36290b7884274를 확인하고 merge 방식으로 병합했다.
+원격 merge `10adb36d1891211d7b9e9791074edf046b9c979c`, 로컬 main fast-forward, feature/step03-core 생성. 기존 커밋은 보존했다.
+A:6 Entity/DAO/DB/Repository, KSP 최초schema1·기본 채널·트랜잭션·제약·샘플 보호.
+B:Room CRUD·복합 검색·상태·체크·준비/지연·날짜/시각·수정 충돌 방어를 기존 UI에 연결.
+C:SAF/내부 스트리밍/실측 메타데이터/썸네일·Media3/사진/교체/순서·실패/중단 보상.
+D:Clipboard·FileProvider/단복수 공유·미설치 대안·직접 게시 확인/URL/조회수.
+E:DB 복수 알림·권한·정확/일반 예약·취소/복구·수신 claim·냉시작/상세.
+F:MANUAL 성과 CRUD·중복 수정 확인·날짜별 지표·실제 차트/홈·누락 구간.
+G:기존68+신규46 JVM114 PASS, 호스트 DDL10 PASS, Lint0/0, 앱/계측 APK 생성.
+계측34개는 작성·컴파일만 했고 Android 실제 실행0/NOT RUN이다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+원문은 비공개 보존했다. 앱 소스 로컬 커밋 `b1d067eb135a755fc46ac796d1c4dd63fcd72b08`.
+이번 단계 원격 Push·새 PR·새 APK 공개 배포·STEP04/05/06 착수는 하지 않았다.
+
+## STEP03 배포 전 확인
+사용자가 feature Push·main 대상 신규 PR #2·STEP03 APK 별도 배포를 승인했다.
+기존 코드/앱 빌드 입력을 변경하지 않았다. 원본114개 XML·Lint0/0·계측34 컴파일 및 host DDL10개 증거를 재확인했다.
+세 단계의 APK 서명/패키지를 다시 검증해 동일 인증서를 확인했고 새 APK와 로컬 빌드의 기대 SHA 및 전체 바이트가 같다.
+기존STEP02/02R 브랜치/파일은 보존한다. 실기기 설치·Android 런타임은 NOT RUN이다.
+
+### STEP03 실제 원격 배포 결과
+feature/step03-core 원격 Push 성공, main 대상 PR #2 생성 성공(https://github.com/jimnnieo-svg/creatorflow-android/pull/2).
+별도 artifacts/step03-core에 APK/해시/README만 게시했다. 공개 다운로드본의 SHA/전체 바이트와 서명이 로컬과 같다.
+기존STEP02/02R 공개 파일도 재다운로드해 원래 해시/서명 및 refs 불변을 확인했다.
+전체 내용/제약/실제 증거를 PR과 STEP03_PUBLICATION_REPORT.md에 보존한다. main Merge/STEP04는 미실행이다.
+
+## STEP03 배포 재확인 및 로컬 Codex QA 정책
+사용자가 동일 STEP03 배포 요청과 STEP06 로컬 Codex QA 정책을 재확인했다.
+이미 OPEN인 main 대상 PR #2와 원격 feature를 확인했고 기존 PR을 갱신한다.
+이번 클라우드 작업 폴더는 main 상태로 다시 열렸으며 이전 비추적 도구/빌드/비공개 자료가 남아 있지 않았다.
+원격 feature와 artifact Git blob의 원본 서명 APK를 복원했다. 앱을 새로 빌드하지 않았다.
+새 공개 다운로드본은 복원한 원본과 전체 바이트/SHA/유효 인증서/패키지/버전/용량이 일치했다.
+이전 환경에서 원본 로컬 빌드와 직접 비교한 증빙은 그대로 보존하며 이번 복원 비교와 구분한다.
+현재 클라우드에서 실기기 테스트나 STEP04 작업을 시작하지 않았다.
+
+## OCR 중심 성과 등록으로 우선순위 변경 — 사용자 요구 반영
+사용자는 실제 앱 확인 후 수동 성과 입력이 핵심 UX와 다르다고 전달했다. 이는 제품 요구 변경이다.
+STEP04 기존 오류 해결 범위를 유지하고 STEP05 P0를 ML Kit Text Recognition v2 한국어/영어 온디바이스 OCR로 지정했다.
+현행4지표/Long/날짜 유일 키가 시간·추정·기간/누적·다중 캡처를 표현하기 부족함을 소스에서 확인했다.
+새 지표/단위/기간 의미·원본 hash/측정 key 중복·카드 확인·8테이블 후보/명시적 v1 Migration 정책을 기록했다.
+OCR_STEP05_PRIORITY.md는 설계이고 실제 Kotlin/XML/라이브러리/Room v1/배포 APK는 변경하지 않았다.
+실제 통계 캡처 세트 미제공, Android 엔진/정확도/새 migration은 NOT RUN/NOT STARTED다.
+가상 결과/가짜 오류/새 테스트 PASS를 만들지 않았고 원문은 비공개 보존했다. 원격 Push/PR/main Merge는 하지 않는다.
+
+## STEP04 — 2026-12-17 (Asia/Seoul)
+
+- 사용자 승인 범위에서 feature/step04-fixes를3800207에서 생성했다. 원격 작업/STEP05는 하지 않는다.
+- 사용자 보고 UI8개를 수정하고 별도 정적 감사 잠재 결함 A01~A09를 보강했다. 상세는 STEP04_CODE_AUDIT.md.
+- 성과 revision 확인·삭제 transaction, 발행 상태 안전성, 알림 claim rollback, lifecycle ticker, 가져오기 취소/편집 방어, 중복 상세 진입을 수정했다.
+- 기존114 JVM 테스트 유지, 새15개 추가. Android43개는 컴파일만 하며 실제 실행0.
+- 첫 Lint 실패5건은 사용하지 않는 리소스/중복 namespace였다. 제거 후 오류·경고0. 실패/성공 로그 보존.
+- 기존 키 부재로 추가 승인된 .review 별도 키/패키지 APK 생성. 원본STEP03 APK SHA 그대로 보존. 기존 앱 업데이트 미지원.
+- Room6테이블/v1 JSON은 기준 커밋과 바이트 동일. 데이터 삭제/마이그레이션/가상 OCR 미실행.
+- OCR 우선순위 문서 SHA와3800207 유지. 원문2개 비공개 보존, 공개본은 요청 요약만 기록.
+- 기기 QA는 STEP06 연기 유지. 이번 UI 실기기 재검수·디자인 최종 승인 아님.
+
+## STEP04 최종 반영 승인
+추가 사용자 승인에 따라 최종 회귀129개·DDL10개·Lint0/0·빌드/계측43개 컴파일을 재검증했다.
+검토 APK 별도 배포 후 공개 재다운로드의 전체 바이트/SHA/서명 일치를 확인했다.
+main에는 아직 없는 STEP03 이력도 STEP04 PR에 포함하며 merge commit으로 보존한다.
+STEP04_PUBLICATION_REPORT.md/실제 PR 상태를 따르고 실기기 NOT RUN/STEP05 미착수를 유지한다.
+
+STEP04 PR #3 생성 완료. GitHub MERGEABLE/CLEAN/별도 CI 없음 확인. 링크/증빙 문서 변경만 반영 후 최종 head를 제한해 병합한다. 최종 remote main SHA와 결과는 PR/배포 브랜치 최종 기록에 보존한다.

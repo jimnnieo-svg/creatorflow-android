@@ -65,3 +65,49 @@ main Merge·STEP03·새 PR 생성은 금지다.
 추가 사용자 메시지 원문 `디버깅 연결 완료`. 연결 방식 확인 질문에 대한 실제 답변은
 `내 PC에 USB로 연결함`이었다. 클라우드 ADB를 다시 조회했으나 기기/mDNS 목록은 비어 있었다.
 로컬 PC USB와 클라우드 실행 환경의 차이를 안내하고 미실행 상태를 유지했다.
+
+## STEP03 실제 사용자 요청 — 2026-12-15
+목적: 미리보기 UI를 실제 오프라인 콘텐츠 발행 워크스페이스에 연결.
+실제 원문41080 bytes를 docs/private/STEP03_original.txt와 비공개 외부 백업에 보존했다.
+SHA-256 4b44ce58e2baf3247141014c42732aed0f82a268deec29383dc63da64026ab50.
+공개 파일 prompts/STEP03.md는 원문이 아닌 명시적인 요청 요약이다. 비공개 원문을 Git에 넣지 않는다.
+승인: 지정 PR #1 병합·main 동기화·feature/step03-core·A~G 구현/수정/검증·로컬 커밋.
+금지: STEP03 Push/새 PR/main Merge·후속 단계·개인정보 공개.
+실기기 UI/ADB 종합 검수는 사용자 결정으로 STEP06에 연기했고 디자인 최종 승인으로 기록하지 않는다.
+결과/결정/실제 오류/테스트/추가 검수는 STEP03_REPORT, ARCHITECTURE, ERROR_LOG, TEST_REPORT, DEVICE_QA_STEP03에 대응한다.
+앱 소스 로컬 커밋 `b1d067eb135a755fc46ac796d1c4dd63fcd72b08`. STEP04 작업 자체는 시작하지 않았다.
+
+## STEP03 원격 반영/PR/APK 배포 추가 승인
+실제 사용자 원문은 docs/private/STEP03_PUBLICATION_APPROVAL_original.txt와 비공개 외부 백업에 별도 보존한다.
+공개 기록은 prompts/STEP03_PUBLICATION_APPROVAL.md의 명시적인 요약이다.
+feature/step03-core Push·main 대상 PR #2·별도 APK 배포 승인이다. 기존 APK 보존과 공개 roundtrip 검증을 요구했다.
+STEP03 main Merge·STEP04는 계속 금지이며 실제 기기 검증 연기는 유지한다.
+
+## STEP03 배포/실기기 QA 정책 재확인
+실제 새 사용자 원문은 비공개 docs/private/STEP03_PUBLICATION_RECONFIRMATION_original.txt와 별도 비공개 백업에 보존했다.
+기존 완료된 Push/PR #2/APK 배포를 재확인하고 STEP06은 로컬 Codex의 ADB 종합 QA·디버깅으로 명시했다.
+원문 전사본 SHA-256 31d08621c5e44aadfd6579a420ac44e71d06aa7820eabd47e9341760535d3107
+이전 환경의 비추적 비공개 원문은 현재 체크아웃에 없으며 Git으로 복원됐다고 주장하지 않는다.
+기존 공개 기록은 유지하고 새 원문을 공개하지 않는다.
+
+## STEP05 OCR 우선순위 변경 실제 사용자 요청
+목적: 성과 입력의 주 동선을 통계 캡처 인식으로 바꾸고 수동 입력을 보조로 전환.
+실제 원문은 docs/private/OCR_STEP05_PRIORITY_original.txt와 별도 비공개 백업에 보존했다.
+원문 전사본 SHA-256 0592ae393f68e8d85f0cba681a7e21787f3dd30ca64b7880cec8b50bb8665985. 공개 파일 prompts/OCR_STEP05_PRIORITY.md는 명시적인 요약이다.
+사용자가 지정한 시점은 STEP05 최우선 실제 구현이며 현재 STEP04 오류 해결 범위는 유지한다.
+이번 결과는 요구/사전 설계/추적 갱신이다. 기능 코드/Migration/엔진 실행은 하지 않았고 완료로 보고하지 않는다.
+실제 캡처 정확도·파서 JVM·Android 엔진·Room migration·종합 실기기 QA를 구분해 기록하도록 기준을 추가했다.
+
+## STEP04 실제 요청 — 2026-12-17
+
+목적: 기존 오류 해결/감사에 사용자 보고 UI8개를 반영하고 회귀·APK까지 검증한다.
+추가 승인: 새 Debug 키와 별도 review package, 기존 앱/데이터 보존, 업데이트 호환 미지원.
+실제 수신 원문은 Git 제외 docs/private/STEP04_FIXES_original.txt 및
+STEP04_REVIEW_SIGNING_APPROVAL_original.txt와 저장소 외부 비공개 백업에 보존했다.
+[공개 요약](prompts/STEP04_REQUEST_SUMMARY.md)은 원문이 아니며 OCR 원문/3800207은 변경하지 않았다.
+작업 결과·기술 결정·실제 Lint 오류·테스트·남은 기기 확인은 STEP04_REPORT.md/STEP04_CODE_AUDIT.md/TEST_REPORT.md 참조.
+
+## STEP04 마무리 승인 — 2026-12-17
+목적: 최종 검토/회귀·충돌·보안 확인 후 feature Push·PR·main Merge·검토 APK 배포.
+원문은 docs/private/STEP04_PUBLICATION_APPROVAL_original.txt 및 별도 비공개 백업에 보존했다.
+공개 기록 prompts/STEP04_PUBLICATION_APPROVAL.md는 요약이다. STEP05 미착수/기존 APK·데이터 보존/실기기 NOT RUN을 유지한다.

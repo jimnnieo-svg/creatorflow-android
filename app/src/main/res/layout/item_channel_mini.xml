@@ -1,0 +1,7 @@
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/channel_tile_height" android:clickable="true" android:focusable="true" app:cardBackgroundColor="@color/cf_surface" app:cardCornerRadius="@dimen/space_12" app:cardElevation="0dp" app:strokeWidth="@dimen/border_width" app:strokeColor="@color/cf_border">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_12">
+    <TextView android:id="@+id/channel_name" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/channel_count" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_4" />
+    <TextView android:id="@+id/channel_week" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_4" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

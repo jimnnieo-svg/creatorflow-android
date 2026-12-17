@@ -1,3 +1,23 @@
+# STEP05 우선순위 변경 — 성과 등록 UX
+
+[OCR_STEP05_PRIORITY.md](OCR_STEP05_PRIORITY.md)를 현재 사용자 요구로 우선한다.
+캡처 자동 등록을 주 동선으로 하고 수동 입력은 보조로 전환한다.
+단위·누적/시점/기간·추정값·중복/실제 출처 및 기존 데이터 보존 Migration을 별도로 설계했다.
+현재는 요구/사전 설계이며 OCR 코드/DB v2/엔진 실행은 미구현·미실행이다. STEP04 범위를 확대하지 않는다.
+아래 내용의 STEP03 수동 입력/STEP02-R OCR 검토 문구는 당시 구현과 이력이며 이 신규 요구를 대체하지 않는다.
+
+---
+
+# STEP03 현재 구현 상태
+
+channel_metrics의 실제 MANUAL 기록·확인 후 수정·삭제와 홈/차트를 연결했다. 날짜 간격과 누락 구간을 분리한다.
+현재 근거는 [STEP03_REPORT.md](STEP03_REPORT.md) 및 TEST_REPORT.md를 따른다.
+실기기 UI·Android Room/SQLite·설치/재실행·재생·외부 공유·실제 알림 수신·재부팅/Doze·접근성·Windows 빌드는 NOT RUN이다. 사용자 결정으로 기기 QA는 STEP06으로 연기했으며 디자인 최종 승인/실기기 검증 완료를 의미하지 않는다.
+
+---
+
+아래는 STEP02-R 당시 설계 기록이다. DESIGN ONLY/후속 구현 문구는 당시 상태다.
+
 # 성장 인사이트 설계와 구현
 
 현재 GrowthInsightsFragment, GrowthModels, AreaChartView는 UI 예시를 표시한다.
@@ -37,3 +57,10 @@ Path/Paint를 재사용하고 shader는 onSizeChanged에서 준비해 onDraw 객
 현재 채널·지표·7/30일 필터, 기록 없음/예시 복원 UI를 제공한다.
 OCR 카드는 구현 예정으로 표시하며 이미지 선택이나 인식은 하지 않는다.
 STEP03에서 날짜별 수동 기록을 연결하고 STEP05에서 OCR 후보 확인→사용자 승인→저장을 검토한다.
+
+## STEP04
+
+통계 카드 동일 높이/값 영역, 좁은 화면·큰 글자 세로 전환. 수동 기록 창은 커스텀 Material DialogFragment로
+여백/필드/버튼/날짜 피커/회전 복원을 정리했다. 중복 기록은 확인 snapshot의 revision이 일치할 때만 덮어쓴다.
+ML Kit/OCR 카드/추가 지표/스키마 확장은 아직 구현하지 않았다. 기존 OCR_STEP05_PRIORITY.md를 보존한다.
+실제 UI와 실제 통계 스크린샷 기반 OCR 정확도 검증은 이번 단계 NOT RUN.

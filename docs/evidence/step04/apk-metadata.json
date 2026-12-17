@@ -1,0 +1,19 @@
+{
+  "applicationId": "com.jimin.creatorflow.review",
+  "versionCode": 3,
+  "versionName": "0.4.0-review",
+  "minSdk": 26,
+  "compileSdk": 35,
+  "targetSdk": 35,
+  "bytes": 12151146,
+  "sha256": "d60c45267720fcfdb4947ea6136849921b68bd4b5979281864a203ac99255305",
+  "certificate_sha256": "0b3104b7ad80fda56fc22c993d68e43cb98a8c6c534a986246249a9a38fca1be",
+  "original_certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+  "same_certificate_as_original": false,
+  "original_update_compatible": false,
+  "coinstall_supported_by_package": true,
+  "actual_install_runtime": "NOT RUN",
+  "original_step03_preserved": true,
+  "artifact_matches_build_bytes": true,
+  "artifact_signature_matches_build": true
+}

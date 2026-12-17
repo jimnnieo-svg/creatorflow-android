@@ -1,0 +1,24 @@
+$ adb version
+Android Debug Bridge version 1.0.41
+Version 37.0.3-16887417
+Installed as /workspace/.creatorflow/android-sdk/platform-tools/adb
+Running on Linux 6.18.64 (x86_64)
+exit_code=0
+$ adb devices -l
+* daemon not running; starting now at tcp:5037
+ADB server didn't ACK
+Full server startup log: /tmp/adb.1000.log
+Server had pid: 4057
+--- adb starting (pid 4057) ---
+12-17 01:23:13.044  4057  4057 I adb     : main.cpp:65 Android Debug Bridge version 1.0.41
+12-17 01:23:13.044  4057  4057 I adb     : main.cpp:65 Version 37.0.3-16887417
+12-17 01:23:13.044  4057  4057 I adb     : main.cpp:65 Installed as /workspace/.creatorflow/android-sdk/platform-tools/adb
+12-17 01:23:13.044  4057  4057 I adb     : main.cpp:65 Running on Linux 6.18.64 (x86_64)
+12-17 01:23:13.044  4057  4057 I adb     : main.cpp:65 
+12-17 01:23:13.045  4057  4057 F adb     : adb_utils.cpp:315 Cannot mkdir '/home/agent/.android': Read-only file system
+
+* failed to start daemon
+adb: failed to check server version: cannot connect to daemon
+exit_code=1
+/dev/kvm=False
+connectedDebugAndroidTest: NOT RUN. STEP06 local device QA deferred by user.

@@ -13,6 +13,7 @@
     <com.google.android.material.button.MaterialButton android:id="@+id/apply_views" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/apply_views" />
   </LinearLayout>
   <com.google.android.material.button.MaterialButton android:id="@+id/open_growth" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_growth" />
+  <com.google.android.material.button.MaterialButton android:id="@+id/open_published_url" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_published_url" />
   <com.google.android.material.button.MaterialButton android:id="@+id/edit" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/edit_content" />
   <com.google.android.material.button.MaterialButton android:id="@+id/delete" style="@style/Widget.CreatorFlow.DangerButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/delete_content" />
 </LinearLayout>

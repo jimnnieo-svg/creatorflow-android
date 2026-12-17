@@ -1,0 +1,5 @@
+$ git ls-remote origin refs/heads/main refs/heads/feature/step03-core refs/heads/feature/step04-fixes
+2a2ea518b49e7c9ed55bb5d5c24ae03cbf22b5c9	refs/heads/feature/step03-core
+10adb36d1891211d7b9e9791074edf046b9c979c	refs/heads/main
+exit_code=0
+No STEP04 remote branch; no remote write performed.

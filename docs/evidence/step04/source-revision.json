@@ -1,0 +1,11 @@
+{
+  "source_commit": "992fd117b4f81604127696f34f45d7fb9d9b24fa",
+  "branch": "feature/step04-fixes",
+  "base_commit": "38002075502da3d581d44969d40e343547ddd4ca",
+  "OCR_priority_sha256": "66e5a88e2259621a6c38cb5c7649d5896977b9c5822e647679c270cf49a1be08",
+  "schema_sha256": "18e24c40fa6f3f91191f04b8fa5004d0567661a86fcff83ec869889da02fa618",
+  "remote_push": "NOT PERFORMED",
+  "PR_create_or_update": "NOT PERFORMED",
+  "main_merge": "NOT PERFORMED",
+  "STEP05": "NOT STARTED"
+}

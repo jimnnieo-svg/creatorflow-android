@@ -1,0 +1,133 @@
+{
+  "recorded_at_kst": "2026-12-15T08:04:20+09:00",
+  "applicationId": "com.jimin.creatorflow",
+  "versionCode": 2,
+  "versionName": "0.3.0",
+  "minSdk": 26,
+  "compileSdk": 35,
+  "targetSdk": 35,
+  "apk_bytes": 12129196,
+  "apk_sha256": "2d567e2dbdd022d2815eee91eda4f0542bc95116ee21773820a5326c8dae725e",
+  "certificate_sha256": "ee14ca9e1fd5a36c65a5b9de5cd65209e89a01d9d81f95ff55b549775bc8056d",
+  "same_certificate_as_step02_and_step02r": true,
+  "signature_valid": true,
+  "junit": {
+    "tests": 114,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_classes": [
+    {
+      "class": "com.jimin.creatorflow.SafeFilesTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.PreviewRulesTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.PublishingRulesTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.ScreenStructureTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.CoreRulesTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.NavigationDestinationsTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.DesignContrastTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.ReminderPolicyTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.NavigationContractTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.GrowthActualDataTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.PreviewSourceTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.jimin.creatorflow.GrowthCalculatorTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "instrumentation_methods": 34,
+  "instrumentation_execution": "NOT RUN; user deferred device QA to STEP06",
+  "lint_errors": 0,
+  "lint_warnings": 0,
+  "room_schema_version": 1,
+  "room_identity_hash": "81a3e8ef1e7e338821ac8238b8bd8b6e",
+  "tables": [
+    "channels",
+    "contents",
+    "checklists",
+    "content_media",
+    "content_reminders",
+    "channel_metrics"
+  ],
+  "host_sqlite_checks": 10,
+  "android_room_runtime": "NOT RUN",
+  "manifest_permissions": [
+    "uses-permission: name='android.permission.POST_NOTIFICATIONS'",
+    "uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'",
+    "uses-permission: name='android.permission.SCHEDULE_EXACT_ALARM'",
+    "uses-permission: name='com.jimin.creatorflow.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+  ],
+  "final_command": "./gradlew assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest",
+  "final_command_exit_code": 0,
+  "final_command_log": "final-reviewed.log",
+  "test_fixtures_absent_from_dex": true,
+  "app_source_commit": "b1d067eb135a755fc46ac796d1c4dd63fcd72b08"
+}

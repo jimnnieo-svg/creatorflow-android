@@ -1,256 +1,373 @@
-# 실제 프로젝트 구조 — STEP02-R
+# 실제 프로젝트 파일
 
-Git/생성 build/캐시/비공개 원문 폴더는 제외했다. 실제Room 코드는 아직 없다.
+STEP04 소스/증빙/공개 배포 기록과 STEP05 OCR 요구 설계. OCR 미구현. private·SDK·캐시·APK는 제외한다.
 
 ```text
-creatorflow-android/
-  .gitignore
-  AGENTS.md
-  README.md
-  build.gradle.kts
-  gradle.properties
-  gradlew
-  gradlew.bat
-  settings.gradle.kts
-  app/
-    build.gradle.kts
-    src/
-      androidTest/
-        java/
-          com/
-            jimin/
-              creatorflow/
-                NavigationSmokeTest.kt
-      main/
-        AndroidManifest.xml
-        java/
-          com/
-            jimin/
-              creatorflow/
-                MainActivity.kt
-                ui/
-                  adapter/
-                    ChannelAdapter.kt
-                    ChecklistAdapter.kt
-                    ContentAdapter.kt
-                    SingleBindingAdapter.kt
-                    StateAdapter.kt
-                  add/
-                    ContentAddFragment.kt
-                    EditorViewModel.kt
-                  common/
-                    Accessibility.kt
-                    BindingFragment.kt
-                    NavigationDestinations.kt
-                    PublishingPresentation.kt
-                    RecyclerSections.kt
-                    UiFormatting.kt
-                  detail/
-                    ContentDetailFragment.kt
-                  growth/
-                    AreaChartView.kt
-                    GrowthInsightsFragment.kt
-                  home/
-                    HomeFragment.kt
-                  list/
-                    ContentListFragment.kt
-                  preview/
-                    GrowthModels.kt
-                    PreviewFixtures.kt
-                    PreviewModels.kt
-                    PreviewSource.kt
-                    PreviewViewModel.kt
-                    PublishingModels.kt
-                  settings/
-                    ChannelSettingsFragment.kt
-        res/
-          color/
-            filter_background.xml
-            filter_text.xml
-            navigation_item.xml
-          drawable/
-            bg_badge.xml
-            bg_hero.xml
-            bg_media.xml
-            bg_navy.xml
-            bg_surface.xml
-            ic_add.xml
-            ic_bell.xml
-            ic_blog.xml
-            ic_calendar.xml
-            ic_clock.xml
-            ic_fullscreen.xml
-            ic_growth.xml
-            ic_home.xml
-            ic_instagram.xml
-            ic_launcher_foreground.xml
-            ic_library.xml
-            ic_photo.xml
-            ic_search.xml
-            ic_settings.xml
-            ic_share.xml
-            ic_video.xml
-            ic_youtube.xml
-          layout/
-            activity_main.xml
-            dialog_published.xml
-            dialog_task.xml
-            fragment_channel_settings.xml
-            fragment_content_add.xml
-            fragment_content_detail.xml
-            fragment_content_list.xml
-            fragment_growth_insights.xml
-            fragment_home.xml
-            item_channel.xml
-            item_checklist.xml
-            item_content.xml
-            item_detail_footer.xml
-            item_detail_header.xml
-            item_growth_header.xml
-            item_home_header.xml
-            item_library_header.xml
-            item_media_attachment.xml
-            item_settings_footer.xml
-            item_settings_header.xml
-            item_week_day.xml
-            view_state.xml
-            view_toolbar_add.xml
-          menu/
-            bottom_navigation.xml
-            toolbar_actions.xml
-          mipmap-anydpi/
-            ic_launcher.xml
-            ic_launcher_round.xml
-          navigation/
-            main_navigation.xml
-          values/
-            attrs.xml
-            colors.xml
-            dimens.xml
-            strings.xml
-            styles.xml
-            themes.xml
-          values-sw600dp/
-            dimens.xml
-          xml/
-            backup_rules.xml
-            data_extraction_rules.xml
-      test/
-        java/
-          com/
-            jimin/
-              creatorflow/
-                DesignContrastTest.kt
-                GrowthCalculatorTest.kt
-                NavigationContractTest.kt
-                NavigationDestinationsTest.kt
-                PreviewRulesTest.kt
-                PreviewSourceTest.kt
-                PublishingRulesTest.kt
-                ScreenStructureTest.kt
-  docs/
-    ARCHITECTURE.md
-    DATABASE_DESIGN.md
-    DEMO_SCRIPT.md
-    DEVELOPMENT_LOG.md
-    ERROR_LOG.md
-    FINAL_REPORT.md
-    GROWTH_INSIGHTS_DESIGN.md
-    MEDIA_STORAGE_DESIGN.md
-    NAVIGATION_FLOW.md
-    PLAN_COMPARISON.md
-    PROJECT_TREE.md
-    PROMPT_HISTORY.md
-    PUBLISHING_FLOW.md
-    REMINDER_DESIGN.md
-    REQUIREMENTS_TRACEABILITY.md
-    SCREEN_DESIGN.md
-    STEP01_REPORT.md
-    STEP02_REDESIGN_REPORT.md
-    STEP02_REPORT.md
-    TEST_REPORT.md
-    SCREENSHOTS/
-      README.md
-    branding/
-      creatorflow-icon.svg
-    evidence/
-      step01/
-        TEST-com.jimin.creatorflow.NavigationContractTest.xml
-        TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
-        apk-final-metadata.log
-        apk-metadata.log
-        assembleDebug-initial-success.log
-        assembleDebug-resource-link-failed.log
-        assembleDebug.log
-        assembleDebugAndroidTest-resource-link-failed.log
-        assembleDebugAndroidTest.log
-        clean-assembleDebug.log
-        environment.log
-        git-final-status.txt
-        lint-initial-failed.txt
-        lint-results-debug.txt
-        lint-results-debug.xml
-        lintDebug-initial-failed.log
-        lintDebug-resource-link-failed.log
-        lintDebug.log
-        testDebugUnitTest-resource-link-failed.log
-        testDebugUnitTest.log
-      step02/
-        TEST-com.jimin.creatorflow.DesignContrastTest.xml
-        TEST-com.jimin.creatorflow.NavigationContractTest.xml
-        TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
-        TEST-com.jimin.creatorflow.PreviewRulesTest.xml
-        TEST-com.jimin.creatorflow.PreviewSourceTest.xml
-        TEST-com.jimin.creatorflow.ScreenStructureTest.xml
-        apk-metadata.log
-        assembleDebug-initial-failed.log
-        assembleDebug-with-deprecation-warnings.log
-        assembleDebug.log
-        assembleDebugAndroidTest.log
-        environment.log
-        git-changes.txt
-        lint-initial-failed.xml
-        lint-results-debug.txt
-        lint-results-debug.xml
-        lintDebug-initial-failed.log
-        lintDebug.log
-        testDebugUnitTest.log
-      step02r/
-        TEST-com.jimin.creatorflow.DesignContrastTest.xml
-        TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
-        TEST-com.jimin.creatorflow.NavigationContractTest.xml
-        TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
-        TEST-com.jimin.creatorflow.PreviewRulesTest.xml
-        TEST-com.jimin.creatorflow.PreviewSourceTest.xml
-        TEST-com.jimin.creatorflow.PublishingRulesTest.xml
-        TEST-com.jimin.creatorflow.ScreenStructureTest.xml
-        apk-metadata.log
-        assembleDebug.log
-        assembleDebugAndroidTest-initial-failed.log
-        assembleDebugAndroidTest.log
-        environment.log
-        lint-initial-failed.xml
-        lint-nested-weights-failed.xml
-        lint-results-debug.txt
-        lint-results-debug.xml
-        lint-review-failed.xml
-        lintDebug-initial-failed.log
-        lintDebug-nested-weights-failed.log
-        lintDebug-review-failed.log
-        lintDebug.log
-        signature-comparison.json
-        testDebugUnitTest.log
-    prompts/
-      COMMON_GUIDELINES.md
-      STEP01.md
-      STEP01_GIT_APPROVAL.md
-      STEP02.md
-      STEP02R.md
-  gradle/
-    libs.versions.toml
-    wrapper/
-      gradle-wrapper.jar
-      gradle-wrapper.properties
+.gitignore
+AGENTS.md
+README.md
+app/build.gradle.kts
+app/schemas/com.jimin.creatorflow.data.AppDatabase/1.json
+app/src/androidTest/java/com/jimin/creatorflow/CoreUiWorkflowTest.kt
+app/src/androidTest/java/com/jimin/creatorflow/MediaAndroidTest.kt
+app/src/androidTest/java/com/jimin/creatorflow/NavigationSmokeTest.kt
+app/src/androidTest/java/com/jimin/creatorflow/RoomRepositoryTest.kt
+app/src/androidTest/java/com/jimin/creatorflow/Step04UiRegressionTest.kt
+app/src/main/AndroidManifest.xml
+app/src/main/java/com/jimin/creatorflow/CreatorFlowApp.kt
+app/src/main/java/com/jimin/creatorflow/MainActivity.kt
+app/src/main/java/com/jimin/creatorflow/data/AppDatabase.kt
+app/src/main/java/com/jimin/creatorflow/data/CoreRules.kt
+app/src/main/java/com/jimin/creatorflow/data/Entities.kt
+app/src/main/java/com/jimin/creatorflow/data/MetricWriteResult.kt
+app/src/main/java/com/jimin/creatorflow/data/WorkspaceDao.kt
+app/src/main/java/com/jimin/creatorflow/data/WorkspaceRepository.kt
+app/src/main/java/com/jimin/creatorflow/media/MediaStore.kt
+app/src/main/java/com/jimin/creatorflow/media/SafeFiles.kt
+app/src/main/java/com/jimin/creatorflow/reminders/ReminderCoordinator.kt
+app/src/main/java/com/jimin/creatorflow/reminders/ReminderReceiver.kt
+app/src/main/java/com/jimin/creatorflow/ui/adapter/ChannelAdapter.kt
+app/src/main/java/com/jimin/creatorflow/ui/adapter/ChecklistAdapter.kt
+app/src/main/java/com/jimin/creatorflow/ui/adapter/ContentAdapter.kt
+app/src/main/java/com/jimin/creatorflow/ui/adapter/SingleBindingAdapter.kt
+app/src/main/java/com/jimin/creatorflow/ui/adapter/StateAdapter.kt
+app/src/main/java/com/jimin/creatorflow/ui/add/ContentAddFragment.kt
+app/src/main/java/com/jimin/creatorflow/ui/add/EditorViewModel.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/Accessibility.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/BindingFragment.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/CalendarLayoutPolicy.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/MediaDialog.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/MediaImages.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/NavigationDestinations.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/PublishingActions.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/PublishingPresentation.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/RecyclerSections.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/StatPairLayout.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/UiFormatting.kt
+app/src/main/java/com/jimin/creatorflow/ui/common/WeekCalendarLayout.kt
+app/src/main/java/com/jimin/creatorflow/ui/detail/ContentDetailFragment.kt
+app/src/main/java/com/jimin/creatorflow/ui/growth/AreaChartView.kt
+app/src/main/java/com/jimin/creatorflow/ui/growth/ChartRules.kt
+app/src/main/java/com/jimin/creatorflow/ui/growth/GrowthInsightsFragment.kt
+app/src/main/java/com/jimin/creatorflow/ui/growth/MetricEditor.kt
+app/src/main/java/com/jimin/creatorflow/ui/home/HomeFragment.kt
+app/src/main/java/com/jimin/creatorflow/ui/list/ContentListFragment.kt
+app/src/main/java/com/jimin/creatorflow/ui/preview/GrowthModels.kt
+app/src/main/java/com/jimin/creatorflow/ui/preview/PreviewModels.kt
+app/src/main/java/com/jimin/creatorflow/ui/preview/PublishingModels.kt
+app/src/main/java/com/jimin/creatorflow/ui/preview/WorkspaceViewModel.kt
+app/src/main/java/com/jimin/creatorflow/ui/settings/ChannelSettingsFragment.kt
+app/src/main/res/color/filter_background.xml
+app/src/main/res/color/filter_text.xml
+app/src/main/res/color/navigation_item.xml
+app/src/main/res/drawable/bg_badge.xml
+app/src/main/res/drawable/bg_hero.xml
+app/src/main/res/drawable/bg_media.xml
+app/src/main/res/drawable/bg_navy.xml
+app/src/main/res/drawable/bg_surface.xml
+app/src/main/res/drawable/ic_add.xml
+app/src/main/res/drawable/ic_bell.xml
+app/src/main/res/drawable/ic_blog.xml
+app/src/main/res/drawable/ic_calendar.xml
+app/src/main/res/drawable/ic_clock.xml
+app/src/main/res/drawable/ic_fullscreen.xml
+app/src/main/res/drawable/ic_growth.xml
+app/src/main/res/drawable/ic_home.xml
+app/src/main/res/drawable/ic_instagram.xml
+app/src/main/res/drawable/ic_launcher_foreground.xml
+app/src/main/res/drawable/ic_library.xml
+app/src/main/res/drawable/ic_photo.xml
+app/src/main/res/drawable/ic_search.xml
+app/src/main/res/drawable/ic_settings.xml
+app/src/main/res/drawable/ic_share.xml
+app/src/main/res/drawable/ic_video.xml
+app/src/main/res/drawable/ic_youtube.xml
+app/src/main/res/layout/activity_main.xml
+app/src/main/res/layout/dialog_channel.xml
+app/src/main/res/layout/dialog_metric.xml
+app/src/main/res/layout/dialog_published.xml
+app/src/main/res/layout/dialog_task.xml
+app/src/main/res/layout/fragment_channel_settings.xml
+app/src/main/res/layout/fragment_content_add.xml
+app/src/main/res/layout/fragment_content_detail.xml
+app/src/main/res/layout/fragment_content_list.xml
+app/src/main/res/layout/fragment_growth_insights.xml
+app/src/main/res/layout/fragment_home.xml
+app/src/main/res/layout/item_channel.xml
+app/src/main/res/layout/item_channel_mini.xml
+app/src/main/res/layout/item_checklist.xml
+app/src/main/res/layout/item_content.xml
+app/src/main/res/layout/item_detail_footer.xml
+app/src/main/res/layout/item_detail_header.xml
+app/src/main/res/layout/item_growth_header.xml
+app/src/main/res/layout/item_home_header.xml
+app/src/main/res/layout/item_library_header.xml
+app/src/main/res/layout/item_media_attachment.xml
+app/src/main/res/layout/item_settings_footer.xml
+app/src/main/res/layout/item_settings_header.xml
+app/src/main/res/layout/item_week_day.xml
+app/src/main/res/layout/view_state.xml
+app/src/main/res/layout/view_toolbar_add.xml
+app/src/main/res/menu/bottom_navigation.xml
+app/src/main/res/menu/toolbar_actions.xml
+app/src/main/res/mipmap-anydpi/ic_launcher.xml
+app/src/main/res/mipmap-anydpi/ic_launcher_round.xml
+app/src/main/res/navigation/main_navigation.xml
+app/src/main/res/values-sw600dp/dimens.xml
+app/src/main/res/values/attrs.xml
+app/src/main/res/values/colors.xml
+app/src/main/res/values/dimens.xml
+app/src/main/res/values/media_ids.xml
+app/src/main/res/values/strings.xml
+app/src/main/res/values/styles.xml
+app/src/main/res/values/themes.xml
+app/src/main/res/xml/backup_rules.xml
+app/src/main/res/xml/data_extraction_rules.xml
+app/src/main/res/xml/media_paths.xml
+app/src/test/java/com/jimin/creatorflow/CoreRulesTest.kt
+app/src/test/java/com/jimin/creatorflow/DesignContrastTest.kt
+app/src/test/java/com/jimin/creatorflow/GrowthActualDataTest.kt
+app/src/test/java/com/jimin/creatorflow/GrowthCalculatorTest.kt
+app/src/test/java/com/jimin/creatorflow/NavigationContractTest.kt
+app/src/test/java/com/jimin/creatorflow/NavigationDestinationsTest.kt
+app/src/test/java/com/jimin/creatorflow/PreviewRulesTest.kt
+app/src/test/java/com/jimin/creatorflow/PreviewSourceTest.kt
+app/src/test/java/com/jimin/creatorflow/PublishingRulesTest.kt
+app/src/test/java/com/jimin/creatorflow/ReminderPolicyTest.kt
+app/src/test/java/com/jimin/creatorflow/SafeFilesTest.kt
+app/src/test/java/com/jimin/creatorflow/ScreenStructureTest.kt
+app/src/test/java/com/jimin/creatorflow/Step04RegressionTest.kt
+app/src/test/java/com/jimin/creatorflow/ui/preview/GrowthFixtures.kt
+app/src/test/java/com/jimin/creatorflow/ui/preview/MediaExamples.kt
+app/src/test/java/com/jimin/creatorflow/ui/preview/PreviewFixtures.kt
+app/src/test/java/com/jimin/creatorflow/ui/preview/PreviewSource.kt
+build.gradle.kts
+docs/ARCHITECTURE.md
+docs/DATABASE_DESIGN.md
+docs/DEMO_SCRIPT.md
+docs/DEVELOPMENT_LOG.md
+docs/DEVICE_QA_STEP02R.md
+docs/DEVICE_QA_STEP03.md
+docs/DEVICE_QA_STEP04.md
+docs/ERROR_LOG.md
+docs/FINAL_REPORT.md
+docs/GROWTH_INSIGHTS_DESIGN.md
+docs/MEDIA_IMPLEMENTATION.md
+docs/MEDIA_STORAGE_DESIGN.md
+docs/NAVIGATION_FLOW.md
+docs/OCR_STEP05_PRIORITY.md
+docs/PLAN_COMPARISON.md
+docs/PROJECT_TREE.md
+docs/PROMPT_HISTORY.md
+docs/PUBLISHING_FLOW.md
+docs/REMINDER_DESIGN.md
+docs/REMINDER_IMPLEMENTATION.md
+docs/REQUIREMENTS_TRACEABILITY.md
+docs/ROOM_IMPLEMENTATION.md
+docs/SCREENSHOTS/README.md
+docs/SCREEN_DESIGN.md
+docs/STEP01_REPORT.md
+docs/STEP02R_PUBLICATION_REPORT.md
+docs/STEP02_REDESIGN_REPORT.md
+docs/STEP02_REPORT.md
+docs/STEP03_PUBLICATION_REPORT.md
+docs/STEP03_REPORT.md
+docs/STEP04_CHANGED_FILES.txt
+docs/STEP04_CODE_AUDIT.md
+docs/STEP04_PUBLICATION_REPORT.md
+docs/STEP04_REPORT.md
+docs/STEP04_SIGNING_POLICY.md
+docs/TEST_REPORT.md
+docs/branding/creatorflow-icon.svg
+docs/evidence/step01/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+docs/evidence/step01/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+docs/evidence/step01/apk-final-metadata.log
+docs/evidence/step01/apk-metadata.log
+docs/evidence/step01/assembleDebug-initial-success.log
+docs/evidence/step01/assembleDebug-resource-link-failed.log
+docs/evidence/step01/assembleDebug.log
+docs/evidence/step01/assembleDebugAndroidTest-resource-link-failed.log
+docs/evidence/step01/assembleDebugAndroidTest.log
+docs/evidence/step01/clean-assembleDebug.log
+docs/evidence/step01/environment.log
+docs/evidence/step01/git-final-status.txt
+docs/evidence/step01/lint-initial-failed.txt
+docs/evidence/step01/lint-results-debug.txt
+docs/evidence/step01/lint-results-debug.xml
+docs/evidence/step01/lintDebug-initial-failed.log
+docs/evidence/step01/lintDebug-resource-link-failed.log
+docs/evidence/step01/lintDebug.log
+docs/evidence/step01/testDebugUnitTest-resource-link-failed.log
+docs/evidence/step01/testDebugUnitTest.log
+docs/evidence/step02/TEST-com.jimin.creatorflow.DesignContrastTest.xml
+docs/evidence/step02/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+docs/evidence/step02/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+docs/evidence/step02/TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+docs/evidence/step02/TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+docs/evidence/step02/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+docs/evidence/step02/apk-metadata.log
+docs/evidence/step02/assembleDebug-initial-failed.log
+docs/evidence/step02/assembleDebug-with-deprecation-warnings.log
+docs/evidence/step02/assembleDebug.log
+docs/evidence/step02/assembleDebugAndroidTest.log
+docs/evidence/step02/environment.log
+docs/evidence/step02/git-changes.txt
+docs/evidence/step02/lint-initial-failed.xml
+docs/evidence/step02/lint-results-debug.txt
+docs/evidence/step02/lint-results-debug.xml
+docs/evidence/step02/lintDebug-initial-failed.log
+docs/evidence/step02/lintDebug.log
+docs/evidence/step02/testDebugUnitTest.log
+docs/evidence/step02r-publication/adb-availability.log
+docs/evidence/step02r-publication/public-download-verification.json
+docs/evidence/step02r-publication/security-summary.json
+docs/evidence/step02r-publication/signature-recheck.json
+docs/evidence/step02r/TEST-com.jimin.creatorflow.DesignContrastTest.xml
+docs/evidence/step02r/TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
+docs/evidence/step02r/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+docs/evidence/step02r/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+docs/evidence/step02r/TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+docs/evidence/step02r/TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+docs/evidence/step02r/TEST-com.jimin.creatorflow.PublishingRulesTest.xml
+docs/evidence/step02r/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+docs/evidence/step02r/apk-metadata.log
+docs/evidence/step02r/assembleDebug.log
+docs/evidence/step02r/assembleDebugAndroidTest-initial-failed.log
+docs/evidence/step02r/assembleDebugAndroidTest.log
+docs/evidence/step02r/environment.log
+docs/evidence/step02r/git-changes.txt
+docs/evidence/step02r/lint-initial-failed.xml
+docs/evidence/step02r/lint-nested-weights-failed.xml
+docs/evidence/step02r/lint-results-debug.txt
+docs/evidence/step02r/lint-results-debug.xml
+docs/evidence/step02r/lint-review-failed.xml
+docs/evidence/step02r/lintDebug-initial-failed.log
+docs/evidence/step02r/lintDebug-nested-weights-failed.log
+docs/evidence/step02r/lintDebug-review-failed.log
+docs/evidence/step02r/lintDebug.log
+docs/evidence/step02r/signature-comparison.json
+docs/evidence/step02r/testDebugUnitTest.log
+docs/evidence/step03-publication/apk-signature-recheck.json
+docs/evidence/step03-publication/download-reconfirmation.json
+docs/evidence/step03-publication/pr2-created.json
+docs/evidence/step03-publication/public-download-verification.json
+docs/evidence/step03-publication/security-reconfirmation.json
+docs/evidence/step03-publication/security-summary.json
+docs/evidence/step03/TEST-com.jimin.creatorflow.CoreRulesTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.DesignContrastTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.GrowthActualDataTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.PublishingRulesTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.ReminderPolicyTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.SafeFilesTest.xml
+docs/evidence/step03/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+docs/evidence/step03/apk-metadata.log
+docs/evidence/step03/assembleDebug-initial.log
+docs/evidence/step03/assembleDebug.log
+docs/evidence/step03/assembleDebugAndroidTest.log
+docs/evidence/step03/build-unit-review.log
+docs/evidence/step03/combined-review.log
+docs/evidence/step03/command-results.json
+docs/evidence/step03/final-permissions.log
+docs/evidence/step03/final-review.log
+docs/evidence/step03/final-reviewed.log
+docs/evidence/step03/git-changes.txt
+docs/evidence/step03/host-sqlite.log
+docs/evidence/step03/integration-review.log
+docs/evidence/step03/lint-initial-failed.xml
+docs/evidence/step03/lint-instrumentation-initial.log
+docs/evidence/step03/lint-instrumentation-review.log
+docs/evidence/step03/lint-results-debug.txt
+docs/evidence/step03/lint-results-debug.xml
+docs/evidence/step03/lintDebug.log
+docs/evidence/step03/pr1-merge.json
+docs/evidence/step03/requirements-counts.json
+docs/evidence/step03/security-summary.json
+docs/evidence/step03/testDebugUnitTest.log
+docs/evidence/step03/verification-summary.json
+docs/evidence/step04-publication/build-lint.log
+docs/evidence/step04-publication/download-verification.json
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.CoreRulesTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.DesignContrastTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.GrowthActualDataTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.PublishingRulesTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.ReminderPolicyTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.SafeFilesTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.Step04RegressionTest.xml
+docs/evidence/step04-publication/lint-final.txt
+docs/evidence/step04-publication/lint-final.xml
+docs/evidence/step04-publication/merge-tree.log
+docs/evidence/step04-publication/original-artifact-refs.txt
+docs/evidence/step04-publication/pr-premerge-snapshot.json
+docs/evidence/step04-publication/public-signature.log
+docs/evidence/step04-publication/regression.log
+docs/evidence/step04-publication/security-scan.json
+docs/evidence/step04-publication/signature.log
+docs/evidence/step04-publication/sqlite-ddl.log
+docs/evidence/step04/apk-badging.log
+docs/evidence/step04/apk-metadata.json
+docs/evidence/step04/apk-permissions.log
+docs/evidence/step04/apk-signature.log
+docs/evidence/step04/artifact-signature.log
+docs/evidence/step04/assembleDebug.log
+docs/evidence/step04/assembleDebugAndroidTest.log
+docs/evidence/step04/commands.json
+docs/evidence/step04/device-capability.log
+docs/evidence/step04/initial-assembleDebug.log
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.CoreRulesTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.DesignContrastTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.GrowthActualDataTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.PublishingRulesTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.ReminderPolicyTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.SafeFilesTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+docs/evidence/step04/junit/TEST-com.jimin.creatorflow.Step04RegressionTest.xml
+docs/evidence/step04/lint-final.txt
+docs/evidence/step04/lint-final.xml
+docs/evidence/step04/lint-first-failed.txt
+docs/evidence/step04/lintDebug.log
+docs/evidence/step04/remote-refs-readonly.log
+docs/evidence/step04/security-scan.json
+docs/evidence/step04/source-revision.json
+docs/evidence/step04/sqlite-ddl.log
+docs/evidence/step04/test-summary.json
+docs/evidence/step04/testDebugUnitTest.log
+docs/evidence/step04/validation-final-success.log
+docs/evidence/step04/validation-first-failed.log
+docs/evidence/step04/validation-second-success.log
+docs/prompts/COMMON_GUIDELINES.md
+docs/prompts/OCR_STEP05_PRIORITY.md
+docs/prompts/STEP01.md
+docs/prompts/STEP01_GIT_APPROVAL.md
+docs/prompts/STEP02.md
+docs/prompts/STEP02R.md
+docs/prompts/STEP02R_PUBLICATION_QA_APPROVAL.md
+docs/prompts/STEP03.md
+docs/prompts/STEP03_PUBLICATION_APPROVAL.md
+docs/prompts/STEP04_PUBLICATION_APPROVAL.md
+docs/prompts/STEP04_REQUEST_SUMMARY.md
+docs/requirements/OCR_STEP05_STATUS.json
+gradle.properties
+gradle/libs.versions.toml
+gradle/wrapper/gradle-wrapper.jar
+gradle/wrapper/gradle-wrapper.properties
+gradlew
+gradlew.bat
+scripts/verify_room_schema.py
+settings.gradle.kts
 ```
-
-새 APK는 프로젝트 build 산출물과 체크아웃 밖 creatorflow-artifacts/step02r에 로컬 보존한다.

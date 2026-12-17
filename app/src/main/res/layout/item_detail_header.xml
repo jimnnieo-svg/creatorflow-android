@@ -9,7 +9,8 @@
   </com.google.android.material.textfield.TextInputLayout>
   <TextView android:id="@+id/detail_media_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/detail_media_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />
   <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/media_stage_height" android:background="@drawable/bg_media">
-    <ImageView android:id="@+id/media_image" android:layout_width="@dimen/media_icon_large" android:layout_height="@dimen/media_icon_large" android:layout_gravity="center" android:scaleType="fitCenter" android:importantForAccessibility="no" android:contentDescription="@null" />
+    <ImageView android:id="@+id/media_image" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center" android:scaleType="fitCenter" android:importantForAccessibility="no" android:contentDescription="@null" />
+    <androidx.media3.ui.PlayerView android:id="@+id/player_view" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" app:resize_mode="fit" />
     <TextView android:id="@+id/media_stage_label" style="@style/TextAppearance.CreatorFlow.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:gravity="center" android:padding="@dimen/space_12" />
   </FrameLayout>
   <TextView android:id="@+id/file_info" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
@@ -30,6 +31,7 @@
     <com.google.android.material.button.MaterialButton android:id="@+id/copy_hashtags" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/copy_hashtags" />
     <com.google.android.material.button.MaterialButton android:id="@+id/copy_all" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/copy_all" />
   </LinearLayout>
+  <com.google.android.material.button.MaterialButton android:id="@+id/copy_description" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/copy_description" />
   <TextView android:id="@+id/copy_preview_note" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/copy_preview_note" android:layout_marginTop="@dimen/space_8" />
   <TextView android:id="@+id/publish_schedule_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/publish_schedule_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />
   <TextView android:id="@+id/target_date" style="@style/TextAppearance.CreatorFlow.Card" android:layout_width="match_parent" android:layout_height="wrap_content" />

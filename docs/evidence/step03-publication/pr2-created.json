@@ -1,0 +1,11 @@
+{
+  "number": 2,
+  "html_url": "https://github.com/jimnnieo-svg/creatorflow-android/pull/2",
+  "title": "feat: implement CreatorFlow core features and persistence",
+  "state": "open",
+  "base": "main",
+  "head_branch": "feature/step03-core",
+  "head_sha_at_creation": "7cccc3c43ed0df0bd0d3dd91c662279a527e8f9b",
+  "merged": false,
+  "auto_merge": null
+}

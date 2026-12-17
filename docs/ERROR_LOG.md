@@ -142,3 +142,69 @@ UI 실제 렌더링 및 미디어/알림/Room 실행은 아직 검증하지 않�
 작업용 Python에서 set을 이중 중괄호로 작성한 오타로 트리 생성이 중단됐다.
 중괄호를 바로잡고 문서 생성·실제 파일 목록·Git 변경 목록을 다시 확인했다.
 앱 소스/테스트의 오류가 아니며 기존 빌드 결과는 변경하지 않았다.
+
+## STEP03 E11 — 등록 Fragment 비동기 초기화 편집 오류
+실제 assembleDebug FAIL. ContentAddFragment의 renderDraft unresolved 및 private/override local function,
+Expecting '}'가 발생했다. 초기화 블록 편집 중 중괄호 경계를 잘못 제거한 것이 원인이다.
+초기화/리스너/collector 범위를 명확히 다시 구성하고 loaded/busy/importing 상태로 입력/저장을 제어했다.
+원문 evidence/step03/assembleDebug-initial.log. 이후 앱/114개 JVM/계측 컴파일·Lint PASS.
+
+## STEP03 E12 — 계측 pressBack import 충돌
+실제 compileDebugAndroidTestKotlin FAIL. Espresso.pressBack():Unit과 ViewActions.pressBack():ViewAction의
+별표 import가 충돌해 Overload resolution ambiguity가 발생했다. Espresso.pressBack을 명시해 해결했다.
+테스트를 삭제하지 않았고 Navigation3개를 실제 DB/누락 ID 시나리오로 이전했다.
+원문 lint-instrumentation-initial.log. 후속 계측34개 컴파일/테스트 APK 생성 PASS, 실행은 NOT RUN.
+
+## STEP03 E13 — 첫 Lint 40건
+실제 lintDebug FAIL,40 errors/0 warnings, warningsAsErrors=true 유지.
+NewApi2: MediaMetadataRetriever.use의 AutoCloseable API29 요구를 try/finally release로 교체했다.
+UnsafeProtectedBroadcastReceiver1: 허용 action 검사와 앱 전용 명시적 DELIVER action을 추가했다.
+UnusedResources27: 삭제된 가상 기능 리소스를 실제 제거했다. 사용 중인 기준/검사를 지우지 않았다.
+UseKtx6/ApplySharedPref1: URI와 명시적인 IO durable KTX preferences edit를 적용했다.
+UsableSpace1: JVM 파일 경계의 주입 가능한 용량 검사와 Android StorageManager/StatFs를 분리했다.
+SetTextI18n2: 숫자 입력 문자열을 Locale.ROOT 포맷으로 통일했다.
+원문 lint-initial-failed.xml, lint-instrumentation-review.log. 최종 Lint 0/0.
+검사 비활성화·baseline은 사용하지 않았다.
+
+## STEP03 정적 코드/산출물 검토 보완
+실기기 관측 결함이 아니다. StateFlow 동일 값 억제로 분 단위 ticker가 UI를 갱신하지 않는 경로를
+clockTick 상태 필드로 보완했다. 첫 bind의 image가 attach 전 lifecycle owner를 못 찾는 경로는 doOnAttach로 처리했다.
+저장 실패 시 체크박스가 미저장 상태로 남지 않도록 확정 Room 상태를 다시 표시한다.
+기본 알림의 빠른 연속 선택은 즉시 상태 변경+직렬 IO 저장으로 처리했다.
+배경 복귀 전체 화면 player 재생성·다른 파일 재생 위치 초기화·player 위 label 겹침도 검토했다.
+Media3가 병합한 ACCESS_NETWORK_STATE를 실제 APK에서 발견해 불필요한 권한을 제거했다.
+최종 APK는 INTERNET/네트워크 상태/전체 갤러리 권한이 없다.
+
+## STEP03 도구/환경 기록
+origin의 fetch refspec이 HEAD만 추적해 git fetch origin main 후 origin/main이 갱신되지 않았다.
+명시적인 refs/heads/main:refs/remotes/origin/main fetch와 ff-only로 main/feature를 정확한 merge commit에 맞췄다.
+초기 SDK analytics.settings의 쓰기 경고는 환경 도구 경고였고 앱/Lint 오류와 구분했다. PC 환경을 삭제/변경하지 않았다.
+공개 전 원문 hash 비교는 기존 main에 이미 공개 승인된3개 프롬프트 사본도 중복으로 검출했다.
+main과 바이트가 동일한 기존 공개 사본만 별도로 확인하고 새STEP03/개인정보 원문은 비공개로 유지했다.
+실제 보안정보 노출 발견으로 기록하지 않는다. 실패를 의도적으로 만든 제출용 사례/가짜 로그는 없다.
+
+## STEP04 실제 검증 오류 — 2026-12-17
+
+1. 통합 검증 validation-first-failed.log: Lint5 errors/0 warnings로 종료1.
+   channel_tile_format, metric_overwrite_body, Widget.CreatorFlow.ChannelTile이 UI 교체 후 미사용.
+   dialog_metric.xml에 루트와 자식 android namespace가 중복(RedundantNamespace/UnusedNamespace).
+   미사용3리소스/중복 선언 제거 후 재검증, Lint0. 규칙 비활성화/새 baseline 없음.
+   원본 Lint 진단은 evidence/step04/lint-first-failed.txt에 보존했다.
+2. 최초 compile의 SOFT_INPUT_ADJUST_RESIZE deprecated 경고: Dialog Kotlin setter를
+   전용 theme overlay의 windowSoftInputMode=adjustResize로 이동. API26 지원 정책 유지, 경고 숨김 없음.
+3. 환경 복원: JDK 다운로드 첫 두 endpoint HTTP403, 공식 Temurin GitHub 배포로 해결.
+   SDK manager 최초 TLS/proxy 설정 누락으로 platform35 조회 실패. 외부 개발 도구 설정에
+   시스템 CA/proxy를 적용해 Platform35/Build Tools35.0.0/Platform Tools를 설치·빌드 성공.
+   환경 설정/원본 로그는 비공개 개발 영역에 보존하며 앱 오류 사례와 구분한다.
+4. AGP analytics가 읽기 전용 홈에 설정을 만들 수 없다는 부가 경고가 환경 로그에 존재한다.
+   앱 Lint 진단과 별개이며 빌드 성공/앱 기능 검증 완료로 혼동하지 않는다.
+5. adb devices -l: Cannot mkdir '/home/agent/.android': Read-only file system으로 server 시작 실패.
+   연결된 폰을 확인하거나 테스트했다고 보고하지 않는다. device-capability.log, STEP06 로컬 QA 예정.
+
+사용자 보고 U01~U08 및 정적 감사 잠재 결함 A01~A09는 STEP04_CODE_AUDIT.md에 별도 분류했다.
+이들을 실제 Logcat/기기 재현 오류로 꾸미지 않았다. 수정 후 Android 실행 검증은 NOT RUN이다.
+
+STEP04 최종 문서 대조에서 `AssertionError: docs/PROJECT_TREE.md` 발생.
+원인: 변경 목록을 만든 뒤 프로젝트 트리 문서를 갱신하여 목록에서 트리 문서가 누락됐다.
+전체 변경 경로를 다시 생성해 자기 자신/트리 문서를 포함하고 최종 대조를 재실행한다.
+앱 소스/테스트/APK에는 변경 없음.

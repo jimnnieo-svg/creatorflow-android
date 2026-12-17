@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.Step04RegressionTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:00:46" hostname="d93f3c330d52" time="0.002">
+  <properties/>
+  <testcase name="narrowCalendarWrapsSundayInsteadOfHidingIt" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.001"/>
+  <testcase name="largeFontUsesMoreRowsAndPreservesTargets" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="newMetricNeedsNoOverwriteConsent" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="validUnpublishedContentCanBecomeReady" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="deletedRowCannotBeResurrectedByStaleConsent" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="reopeningToProductionIsAllowedForRescheduling" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="incompleteContentCannotBeMarkedReady" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="recreatedRowInvalidatesConsent" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="publishedReadyTransitionCannotReuseOldSchedule" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="exactSnapshotCanBeUpdated" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="genericStatusActionCannotBypassPublishConfirmation" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="existingMetricRequiresConsent" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="splitScreenCalendarKeepsAllSevenDaysInBounds" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="newerWriteInvalidatesConsentEvenWhenValueIsEqual" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <testcase name="wideCalendarFitsSevenAccessibleTargets" classname="com.jimin.creatorflow.Step04RegressionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

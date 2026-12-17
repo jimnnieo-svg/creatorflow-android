@@ -4,17 +4,20 @@
 docs/PROMPT_HISTORY.md 및 docs/prompts/COMMON_GUIDELINES.md를 먼저 읽는다.
 
 ## 현재 승인 범위
-STEP 02-R 리디자인 및 UI 모델 확장이 승인됨. feature/step02-ui와 기존 PR #1을 보존한다.
-6개 Fragment·4개 탭, 미디어/발행/알림/성장 UI와 미리보기 모델, 6개 테이블 설계를 구현한다.
-실제 Room, 파일 가져오기/저장, 재생, Clipboard/SNS 공유, 예약 알림, OCR은 후속 단계다.
-로컬 커밋, STEP02-R feature/step02-ui Push, 기존 PR #1 갱신, 별도 APK 배포가 승인됨.
-새 PR 생성·main Merge·STEP03 착수는 금지한다. 이전 STEP02 APK를 보존한다.
-Galaxy S25+의 CreatorFlow 앱에 한정한 ADB 설치/업데이트·실행·화면/로그·계측 QA와
-현재 단계 오류 수정은 승인됨. 개인 미디어/다른 앱 데이터 접근, 초기화·데이터 삭제·
-다른 앱 설치/제거·보안 설정 임의 변경은 금지한다. 민감한 QA 증빙은 공개하지 않는다.
-실제 데이터·파일·계정 연결처럼 표시하지 않고 작고 명확한 미리보기/예시 안내를 유지한다.
-기존 체크리스트·입력 보호·검색·필터·샘플 보호·테스트를 보존한다.
-각 작업은 격리된 기존 체크아웃을 사용하고 사용자 요청 없이 Git worktree를 생성하지 않는다.
+현재 STEP04 오류 해결·코드 감사·보고된 UI8개 수정·안정성 강화·회귀 테스트·빌드·문서·APK·로컬 커밋이 승인됐다.
+작업 브랜치는 feature/step04-fixes이며 3800207에서 분기했다. 기존 Git 이력/APK/사용자 데이터를 보존한다.
+추가 승인: STEP04 최종 검토·회귀/보안/충돌 확인 후 feature/step04-fixes Push·main 대상 PR 생성·해당 PR 병합·검토 APK 별도 공개 배포를 진행한다.
+main에 아직 없는 선행 STEP03 이력도 STEP04 PR에 포함된다. squash/rebase 없이 merge commit으로 기존 이력을 보존한다.
+기존 PR #2를 별도로 병합하지 않는다. STEP05는 미승인이며 STEP04 완료 후 작업을 종료한다.
+실기기 종합 QA·디버깅은 사용자 결정으로 STEP06 로컬 Codex에서 진행한다.
+사용자 보고 UI 문제와 정적 감사 잠재 결함을 구분하고 이번 기기 실행/캡처/디자인 최종 승인을 주장하지 않는다.
+6개 주요 Fragment·4개 탭·인디고/바이올렛·콘텐츠 발행 방향을 유지한다.
+OCR_STEP05_PRIORITY.md와 커밋3800207을 보존한다. ML Kit OCR은 STEP05 최우선이며 이번 단계는 미착수다.
+STEP04 추가 승인: 이전 서명 키가 없는 클라우드에서 별도 새 Debug 키와 .review applicationIdSuffix를 사용한다.
+검토 APK는 기존 com.jimin.creatorflow와 동시 설치하며 기존 앱 업데이트/데이터 이전을 지원하지 않는다.
+키스토어·비밀번호는 저장소 외부 비공개 경로/환경변수로만 관리한다. STEP05도 같은 정책을 유지한다.
+STEP06에서 장기 서명 키를 확정/안전 백업한다. 기존 앱 삭제/사용자 데이터 초기화는 금지한다.
+격리된 기존 체크아웃을 사용하고 사용자 요청 없이 worktree를 만들지 않는다.
 
 ## 고정 기술
 com.jimin.creatorflow / Kotlin / JDK 17 / Gradle 8.11.1 / minSdk 26 / compileSdk·targetSdk 35.
@@ -31,13 +34,13 @@ Version Catalog 및 Wrapper를 유지하고 버전 변경 이유와 실제 검�
 Edge-to-Edge와 systemBars·displayCutout·IME Insets를 적용하고 각 기기에서 검증한다.
 색상만으로 상태를 표현하지 않는다. 로딩·빈 상태·오류·성공을 명확하게 구분한다.
 
-## 데이터 원칙 (구현은 3단계)
-channels, contents, checklists를 유지하며 content_media, content_reminders, channel_metrics로 6개 연관 테이블을 설계한다. 실제 구현은 STEP03이다.
+## 데이터 원칙 (STEP03 실제 구현)
+channels, contents, checklists, content_media, content_reminders, channel_metrics의 Room v1을 유지한다. 스키마는 app/schemas에 보존한다.
 FK·인덱스, 콘텐츠+체크리스트 단일 트랜잭션, Room Singleton과 Repository를 적용한다.
 Fragment는 DB에 접근하지 않는다. ViewModel StateFlow와 repeatOnLifecycle을 사용한다.
 ViewBinding은 onDestroyView에서 해제한다. allowMainThreadQueries를 사용하지 않는다.
 무분별한 destructive migration을 금지한다. 샘플 식별과 사용자 데이터 보호를 보장한다.
-조회수는 수동 입력이며 오프라인으로 동작한다. 비밀·인증정보·불필요한 권한은 넣지 않는다.
+현재 STEP03 조회수는 수동 입력이다. STEP05는 실제 OCR 후보 확인 저장을 우선하고 수동 입력을 보조로 유지한다. 오프라인 정책을 유지한다. 비밀·인증정보·불필요한 권한은 넣지 않는다.
 
 ## 단계와 검증
 1 초기 개발 / 2 화면 / 3 기능 / 4 실제 오류 해결 기록 / 5 승인된 개선 / 6 최종 검증.
@@ -52,7 +55,7 @@ Windows Android Studio 빌드 방법을 문서화한다.
 
 ## 기록과 과제
 docs의 개발·프롬프트·오류·테스트·설계·요구사항 추적 기록을 각 단계 갱신한다.
-요구사항 상태는 NOT STARTED / IN PROGRESS / IMPLEMENTED / VERIFIED / BLOCKED.
+요구사항 상태는 NOT STARTED / IN PROGRESS / IMPLEMENTED / VERIFIED / NOT RUN / BLOCKED.
 중간 기획안은 사용자 제공 전 작성하지 않는다. 최종 보고서 소감도 임의 작성하지 않는다.
 프롬프트 원문은 실제 확인한 것만 보존하며 개인정보 포함 원문은 docs/private에 두고
 공개 기록에는 비식별 사본을 사용한다. 실물 제출용 개인정보·ZIP은 Git에 포함하지 않는다.
