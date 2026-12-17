@@ -125,3 +125,9 @@ STEP06 로컬 Codex에서 장기 키/안전 백업과 실제 스마트폰 종합
 
 원격 Push, PR 생성/갱신, main Merge, STEP05 착수는 별도 승인 대기다.
 현재 단계 안의 코드·검증·문서·로컬 APK 생성은 완료했다. 추가 시스템/서비스 변경이나 원격 배포는 하지 않았다.
+
+## 추가 승인 및 공개 배포 기록
+
+위10~12절은 구현 완료 당시 승인 대기 이력이다. 이후 사용자가 STEP04 최종 확인·Push·PR·main Merge·검토 APK 별도 배포를 승인했다.
+현재 공개 다운로드/최종 재검증/PR 검토 기록은 [STEP04_PUBLICATION_REPORT.md](STEP04_PUBLICATION_REPORT.md)를 따른다.
+실기기 NOT RUN과 STEP05 미착수는 유지한다. main에는 선행 STEP03 커밋도 포함되며 merge commit으로 이력을 보존한다.

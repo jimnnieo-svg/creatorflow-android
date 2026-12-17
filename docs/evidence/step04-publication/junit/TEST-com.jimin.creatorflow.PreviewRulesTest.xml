@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jimin.creatorflow.PreviewRulesTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-17T02:00:46" hostname="d93f3c330d52" time="0.017">
+  <properties/>
+  <testcase name="deadlineDistinguishesTodayFutureAndOverdue" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.0"/>
+  <testcase name="dateRequiresRealIsoCalendarDate" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.001"/>
+  <testcase name="noMatchingCombinationReturnsEmpty" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.001"/>
+  <testcase name="querySearchesCaptionAndHashtags" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.001"/>
+  <testcase name="queryTrimsWhitespaceAndIgnoresLatinCase" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.0"/>
+  <testcase name="stressExamplesHaveStableUniqueIdsAndLongKoreanText" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.009"/>
+  <testcase name="viewsRejectNegativeDecimalOverflowAndLetters" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.001"/>
+  <testcase name="draftBoundsIncludeLongTextAndDateValidation" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.003"/>
+  <testcase name="progressHandlesEmptyAndMixedChecklists" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.0"/>
+  <testcase name="channelTypesNeverMix" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.001"/>
+  <testcase name="filtersCombineQueryChannelAndStatus" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.0"/>
+  <testcase name="blankAndOverlongTitlesAreRejected" classname="com.jimin.creatorflow.PreviewRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

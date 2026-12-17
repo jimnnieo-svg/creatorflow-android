@@ -27,5 +27,5 @@ Windows Android Studio/JDK17에서 별도 서명 환경이 없으면 표준 개�
 같은 review 앱을 업데이트하려면 안전하게 보존한 같은 키가 필요하다.
 데이터가 있는 앱을 서명 불일치 해결 목적으로 삭제하지 않는다.
 
-이번 단계는 로컬 APK 생성까지다. 원격 배포/Push/PR/main Merge는 하지 않는다.
+추가 승인 후 STEP04 검토 APK를 별도 artifact 브랜치에 배포한다. STEP04 원격 반영/PR/main Merge는 추가 승인 범위이며 STEP05는 미착수다.
 최종 인증서·SHA-256·APK 크기는 evidence/step04/apk-metadata.json 및 STEP04_REPORT.md를 따른다.

@@ -1,6 +1,6 @@
 # 실제 프로젝트 파일
 
-STEP04 소스/실제 증빙과 STEP05 OCR 요구·사전 설계만 포함한다. OCR은 미구현. private·SDK·캐시·APK는 제외한다.
+STEP04 소스/증빙/공개 배포 기록과 STEP05 OCR 요구 설계. OCR 미구현. private·SDK·캐시·APK는 제외한다.
 
 ```text
 .gitignore
@@ -174,6 +174,7 @@ docs/STEP03_PUBLICATION_REPORT.md
 docs/STEP03_REPORT.md
 docs/STEP04_CHANGED_FILES.txt
 docs/STEP04_CODE_AUDIT.md
+docs/STEP04_PUBLICATION_REPORT.md
 docs/STEP04_REPORT.md
 docs/STEP04_SIGNING_POLICY.md
 docs/TEST_REPORT.md
@@ -288,6 +289,30 @@ docs/evidence/step03/requirements-counts.json
 docs/evidence/step03/security-summary.json
 docs/evidence/step03/testDebugUnitTest.log
 docs/evidence/step03/verification-summary.json
+docs/evidence/step04-publication/build-lint.log
+docs/evidence/step04-publication/download-verification.json
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.CoreRulesTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.DesignContrastTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.GrowthActualDataTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.GrowthCalculatorTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.NavigationContractTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.NavigationDestinationsTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.PreviewRulesTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.PreviewSourceTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.PublishingRulesTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.ReminderPolicyTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.SafeFilesTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.ScreenStructureTest.xml
+docs/evidence/step04-publication/junit/TEST-com.jimin.creatorflow.Step04RegressionTest.xml
+docs/evidence/step04-publication/lint-final.txt
+docs/evidence/step04-publication/lint-final.xml
+docs/evidence/step04-publication/merge-tree.log
+docs/evidence/step04-publication/original-artifact-refs.txt
+docs/evidence/step04-publication/public-signature.log
+docs/evidence/step04-publication/regression.log
+docs/evidence/step04-publication/security-scan.json
+docs/evidence/step04-publication/signature.log
+docs/evidence/step04-publication/sqlite-ddl.log
 docs/evidence/step04/apk-badging.log
 docs/evidence/step04/apk-metadata.json
 docs/evidence/step04/apk-permissions.log
@@ -333,6 +358,7 @@ docs/prompts/STEP02R.md
 docs/prompts/STEP02R_PUBLICATION_QA_APPROVAL.md
 docs/prompts/STEP03.md
 docs/prompts/STEP03_PUBLICATION_APPROVAL.md
+docs/prompts/STEP04_PUBLICATION_APPROVAL.md
 docs/prompts/STEP04_REQUEST_SUMMARY.md
 docs/requirements/OCR_STEP05_STATUS.json
 gradle.properties

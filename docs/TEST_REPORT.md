@@ -317,3 +317,10 @@ v1→확장 스키마 migration 구현/실행 NOT STARTED/NOT RUN이다.
 실제 Android43개를 실행했다고 보고하지 않는다. ADB 시작은 read-only 홈으로 실패했으며 기기 조회 성공이 아니다.
 최종 APK `d60c45267720fcfdb4947ea6136849921b68bd4b5979281864a203ac99255305` / 12,151,146 bytes / `.review` 새 서명. 기존 앱 업데이트 미지원.
 새 앱과 동시 설치/스마트폰 UI 개선은 구성/코드 기준이며 실제 설치·디자인 검증 NOT RUN.
+
+## STEP04 공개/병합 전 재검증
+`./gradlew testDebugUnitTest --rerun-tasks` 실제129개 모두 통과(실패0/오류0/skip0).
+앱/계측APK·Lint 결합 태스크도 종료0, Lint0/0. SQLite 호스트10개 통과.
+계측43개는 컴파일만 했으며 Android 실행0/설치·충돌·ANR·UI QA는 NOT RUN이다.
+공개 APK 재다운로드/승인본/빌드본 전체 바이트·SHA·인증서 일치를 확인했다.
+증거 evidence/step04-publication, 상세 STEP04_PUBLICATION_REPORT.md.

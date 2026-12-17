@@ -6,7 +6,9 @@ docs/PROMPT_HISTORY.md 및 docs/prompts/COMMON_GUIDELINES.md를 먼저 읽는다
 ## 현재 승인 범위
 현재 STEP04 오류 해결·코드 감사·보고된 UI8개 수정·안정성 강화·회귀 테스트·빌드·문서·APK·로컬 커밋이 승인됐다.
 작업 브랜치는 feature/step04-fixes이며 3800207에서 분기했다. 기존 Git 이력/APK/사용자 데이터를 보존한다.
-원격 Push·PR 생성·main Merge·STEP05 착수는 별도 승인 전 금지한다. PR #2는 병합하지 않는다.
+추가 승인: STEP04 최종 검토·회귀/보안/충돌 확인 후 feature/step04-fixes Push·main 대상 PR 생성·해당 PR 병합·검토 APK 별도 공개 배포를 진행한다.
+main에 아직 없는 선행 STEP03 이력도 STEP04 PR에 포함된다. squash/rebase 없이 merge commit으로 기존 이력을 보존한다.
+기존 PR #2를 별도로 병합하지 않는다. STEP05는 미승인이며 STEP04 완료 후 작업을 종료한다.
 실기기 종합 QA·디버깅은 사용자 결정으로 STEP06 로컬 Codex에서 진행한다.
 사용자 보고 UI 문제와 정적 감사 잠재 결함을 구분하고 이번 기기 실행/캡처/디자인 최종 승인을 주장하지 않는다.
 6개 주요 Fragment·4개 탭·인디고/바이올렛·콘텐츠 발행 방향을 유지한다.

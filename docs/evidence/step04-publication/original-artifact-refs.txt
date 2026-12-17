@@ -1,0 +1,3 @@
+dbe39e362b00ae8683683fa1c050c85384d93083	refs/heads/artifacts/step02-ui
+1f31064ad73e035af1ec98633d4d1d93e9b61652	refs/heads/artifacts/step02r-ui
+886b488be7edf2ca85766884064c157a7ce91888	refs/heads/artifacts/step03-core

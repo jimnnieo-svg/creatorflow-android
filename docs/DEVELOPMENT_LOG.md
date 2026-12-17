@@ -155,3 +155,9 @@ OCR_STEP05_PRIORITY.md는 설계이고 실제 Kotlin/XML/라이브러리/Room v1
 - Room6테이블/v1 JSON은 기준 커밋과 바이트 동일. 데이터 삭제/마이그레이션/가상 OCR 미실행.
 - OCR 우선순위 문서 SHA와3800207 유지. 원문2개 비공개 보존, 공개본은 요청 요약만 기록.
 - 기기 QA는 STEP06 연기 유지. 이번 UI 실기기 재검수·디자인 최종 승인 아님.
+
+## STEP04 최종 반영 승인
+추가 사용자 승인에 따라 최종 회귀129개·DDL10개·Lint0/0·빌드/계측43개 컴파일을 재검증했다.
+검토 APK 별도 배포 후 공개 재다운로드의 전체 바이트/SHA/서명 일치를 확인했다.
+main에는 아직 없는 STEP03 이력도 STEP04 PR에 포함하며 merge commit으로 보존한다.
+STEP04_PUBLICATION_REPORT.md/실제 PR 상태를 따르고 실기기 NOT RUN/STEP05 미착수를 유지한다.

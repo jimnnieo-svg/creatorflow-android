@@ -1,0 +1,17 @@
+{
+  "artifact_commit": "0e4a867a7abe29043782fbe7ac1eecfb23ec56c1",
+  "download_url": "https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/0e4a867a7abe29043782fbe7ac1eecfb23ec56c1/CreatorFlow-step04-review-debug.apk",
+  "bytes": 12151146,
+  "sha256": "d60c45267720fcfdb4947ea6136849921b68bd4b5979281864a203ac99255305",
+  "download_matches_approved_and_build_bytes": true,
+  "certificate_sha256": "0b3104b7ad80fda56fc22c993d68e43cb98a8c6c534a986246249a9a38fca1be",
+  "signatures_match": true,
+  "original_artifact_refs_unchanged": true,
+  "device_runtime": "NOT RUN",
+  "regression": {
+    "tests": 129,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

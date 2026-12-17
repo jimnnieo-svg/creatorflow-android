@@ -106,3 +106,8 @@ STEP03 main Merge·STEP04는 계속 금지이며 실제 기기 검증 연기는 
 STEP04_REVIEW_SIGNING_APPROVAL_original.txt와 저장소 외부 비공개 백업에 보존했다.
 [공개 요약](prompts/STEP04_REQUEST_SUMMARY.md)은 원문이 아니며 OCR 원문/3800207은 변경하지 않았다.
 작업 결과·기술 결정·실제 Lint 오류·테스트·남은 기기 확인은 STEP04_REPORT.md/STEP04_CODE_AUDIT.md/TEST_REPORT.md 참조.
+
+## STEP04 마무리 승인 — 2026-12-17
+목적: 최종 검토/회귀·충돌·보안 확인 후 feature Push·PR·main Merge·검토 APK 배포.
+원문은 docs/private/STEP04_PUBLICATION_APPROVAL_original.txt 및 별도 비공개 백업에 보존했다.
+공개 기록 prompts/STEP04_PUBLICATION_APPROVAL.md는 요약이다. STEP05 미착수/기존 APK·데이터 보존/실기기 NOT RUN을 유지한다.
