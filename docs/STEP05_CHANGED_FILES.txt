@@ -64,6 +64,7 @@ docs/ROOM_MIGRATION_STEP05.md
 docs/SCREEN_DESIGN.md
 docs/STEP05_CHANGED_FILES.txt
 docs/STEP05_REPORT.md
+docs/STEP06_LOCAL_CODEX_HANDOFF.md
 docs/TEST_REPORT.md
 docs/evidence/step05/apk-badging-final.log
 docs/evidence/step05/apk-badging.log

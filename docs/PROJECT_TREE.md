@@ -209,6 +209,7 @@ docs/STEP04_REPORT.md
 docs/STEP04_SIGNING_POLICY.md
 docs/STEP05_CHANGED_FILES.txt
 docs/STEP05_REPORT.md
+docs/STEP06_LOCAL_CODEX_HANDOFF.md
 docs/TEST_REPORT.md
 docs/branding/creatorflow-icon.svg
 docs/evidence/step01/TEST-com.jimin.creatorflow.NavigationContractTest.xml

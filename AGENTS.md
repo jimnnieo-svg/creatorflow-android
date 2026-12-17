@@ -4,12 +4,13 @@
 docs/PROMPT_HISTORY.md 및 docs/prompts/COMMON_GUIDELINES.md를 먼저 읽는다.
 
 ## 현재 승인 범위
-STEP05 OCR 기능 전체 구현·오류 해결·테스트·빌드·검토 APK·문서·로컬 커밋이 승인됐다.
-최신 main9e1676c 기반 feature/step05-ocr에서 작업한다. 원격 Push·PR·main Merge·STEP06 착수는 별도 승인 전 금지한다.
+STEP05 기능 구현·검증은 완료됐으며, 사용자가 feature Push, main PR, STEP05 검토 APK 배포 및 정상 검증 시 main Merge를 승인했다.
+STEP05 변경은 feature/step05-ocr에 커밋 49583c5 및 후속 인계 문서 커밋으로 보존한다. Merge는 원격 PR 검토 후 오류가 없을 때만 수행한다.
+원격 main Merge 이후 STEP06은 별도 사용자 승인 전 시작하지 않는다. 실제 OCR/캡처 정확도/Android Migration/실기기 QA는 NOT RUN이다.
 STEP04/이전 APK·서명 키·사용자 데이터·기존129개 테스트를 보존한다.
-ML Kit bundled 한국어/Latin 온디바이스 OCR, 이미지 반입/공유·회전/크롭·확인·중복/충돌 보호·명시적 v1 Migration을 구현한다.
+ML Kit bundled 한국어/Latin 온디바이스 OCR, 이미지 반입/공유·회전/크롭·확인·중복/충돌 보호·명시적 v1 Migration을 구현했다.
 엔진·파서·수집 출처·저장을 분리하며 서버·API 인증·다른 편의 기능은 추가하지 않는다.
-실제 실행과 컴파일을 구분하고 미실행 엔진/Android/기기 QA는 NOT RUN으로 기록한다. STEP05 완료 후 중단한다.
+실제 실행과 컴파일을 구분하고 미실행 엔진/Android/기기 QA는 NOT RUN으로 기록한다.
 실기기 종합 QA·디버깅은 사용자 결정으로 STEP06 로컬 Codex에서 진행한다.
 사용자 보고 UI 문제와 정적 감사 잠재 결함을 구분하고 이번 기기 실행/캡처/디자인 최종 승인을 주장하지 않는다.
 6개 주요 Fragment·4개 탭·인디고/바이올렛·콘텐츠 발행 방향을 유지한다.

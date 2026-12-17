@@ -176,3 +176,8 @@ Room v1 원본 보존+명시적1→2+8테이블 export, 수집 출처/키/단위
 Android61개는 컴파일만 했고 실행0. 실제 캡처 세트/실기기/엔진 정확도는 NOT RUN.
 실제 build/test/Lint 실패/수정/성공 원문을 evidence/step05에 보존하고 가상 OCR·가짜 스크린샷 없음.
 세부 결과 STEP05_REPORT.md, OCR_IMPLEMENTATION.md, ROOM_MIGRATION_STEP05.md 참조.
+
+## STEP05 승인 반영 및 로컬 QA 인계 준비 — 2026-12-17
+사용자가 STEP05 검증을 승인하고 feature Push, main PR, 별도 검토 APK 배포 및 이상 없을 시 main Merge를 허가했다. 기존 49583c5 커밋, 이전 APK/키/사용자 데이터는 그대로 유지한다.
+Windows 로컬 Codex 설치·ADB·서명 복원·Room Migration·실제 OCR·전체 기기 QA·Logcat·제출 요구사항을 docs/STEP06_LOCAL_CODEX_HANDOFF.md에 정리했다. 비공개 프롬프트 원문과 키/비밀번호는 저장소에서 제외한다.
+실제 ML Kit 엔진/통계 캡처 정확도/Android Migration/실기기 UI 및 업데이트 설치는 STEP06에서 수행할 예정이며 현 시점에 실행하거나 완료로 기록하지 않는다. STEP06 자체는 별도 승인 전 착수하지 않는다.

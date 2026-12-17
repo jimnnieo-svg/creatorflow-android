@@ -131,3 +131,6 @@ PR #1 병합 커밋은 `10adb36d1891211d7b9e9791074edf046b9c979c`. feature/step0
 실제 설치/Android 실행은 NOT RUN이며 STEP06 검수 대상이다.
 
 사용자 재확인에 따라 개발은 클라우드에서 계속하고, 실제 ADB 종합 QA·디버깅은 STEP06에서 로컬 Codex를 활용한다. 실행하지 않은 검증은 NOT RUN이다.
+## STEP 06 로컬 검증 인계
+
+Windows Android Studio와 실제 스마트폰에서 이어서 검증할 때는 [로컬 Codex 인계 안내](docs/STEP06_LOCAL_CODEX_HANDOFF.md)를 먼저 읽으세요. STEP05의 실제 OCR 엔진 실행, Room Migration, 앱 설치/업데이트 및 기기 UI 검증은 아직 수행하지 않았으며, 사용자 승인 후에만 STEP06을 시작합니다.
