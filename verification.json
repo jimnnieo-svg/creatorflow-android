@@ -1,0 +1,70 @@
+{
+  "pr": {
+    "baseRefName": "main",
+    "headRefName": "feature/step04-fixes",
+    "headRefOid": "3ef43f5fd29ae3a37c5a2f741c8e75072e21a867",
+    "mergeCommit": {
+      "oid": "9e1676c46ecbc20e564db72d311c936aafa0b453"
+    },
+    "mergedAt": "2026-12-17T02:08:31Z",
+    "number": 3,
+    "state": "MERGED",
+    "url": "https://github.com/jimnnieo-svg/creatorflow-android/pull/3"
+  },
+  "pr2_indirect_status": {
+    "mergeCommit": {
+      "oid": "2a2ea518b49e7c9ed55bb5d5c24ae03cbf22b5c9"
+    },
+    "mergedAt": "2026-12-17T02:08:31Z",
+    "number": 2,
+    "state": "MERGED"
+  },
+  "feature_remote_commit": "3ef43f5fd29ae3a37c5a2f741c8e75072e21a867",
+  "main_remote_commit": "9e1676c46ecbc20e564db72d311c936aafa0b453",
+  "merge_parents": [
+    "10adb36d1891211d7b9e9791074edf046b9c979c",
+    "3ef43f5fd29ae3a37c5a2f741c8e75072e21a867"
+  ],
+  "merge_method": "git merge --no-ff reviewed head; ordinary git push origin main; no force/admin bypass",
+  "main_tree_matches_reviewed_head": true,
+  "app_build_inputs_match_992fd11": true,
+  "original_history_and_OCR_3800207_preserved": true,
+  "original_artifact_refs_unchanged": true,
+  "original_step03_sha256": "2d567e2dbdd022d2815eee91eda4f0542bc95116ee21773820a5326c8dae725e",
+  "apk": {
+    "artifact_commit": "0e4a867a7abe29043782fbe7ac1eecfb23ec56c1",
+    "download_url": "https://raw.githubusercontent.com/jimnnieo-svg/creatorflow-android/0e4a867a7abe29043782fbe7ac1eecfb23ec56c1/CreatorFlow-step04-review-debug.apk",
+    "bytes": 12151146,
+    "sha256": "d60c45267720fcfdb4947ea6136849921b68bd4b5979281864a203ac99255305",
+    "download_matches_approved_and_build_bytes": true,
+    "certificate_sha256": "0b3104b7ad80fda56fc22c993d68e43cb98a8c6c534a986246249a9a38fca1be",
+    "signatures_match": true,
+    "original_artifact_refs_unchanged": true,
+    "device_runtime": "NOT RUN",
+    "regression": {
+      "tests": 129,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "unit_tests": {
+    "tests": 129,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "host_sqlite_tests": 10,
+  "lint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "instrumentation_compiled": 43,
+  "instrumentation_executed": 0,
+  "android_runtime_and_device_QA": "NOT RUN",
+  "STEP05": "NOT STARTED",
+  "security_sensitive_findings": 0,
+  "working_branch": "main",
+  "working_tree": "CLEAN",
+  "merge_api_failures": "Two explicit public no-reply author email variants rejected by GitHub GraphQL Invalid email address. No change applied. Resolved using Git merge with public no-reply identity and normal approved main push."
+}
