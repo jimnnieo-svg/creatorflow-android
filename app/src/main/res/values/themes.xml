@@ -1,10 +1,21 @@
 <resources>
   <style name="Theme.CreatorFlow" parent="Theme.Material3.Light.NoActionBar">
     <item name="colorPrimary">@color/cf_primary</item>
-    <item name="colorOnPrimary">@color/cf_surface</item>
+    <item name="colorOnPrimary">@color/cf_text_primary</item>
     <item name="colorPrimaryContainer">@color/cf_primary_soft</item>
-    <item name="colorOnPrimaryContainer">@color/cf_primary</item>
+    <item name="colorOnPrimaryContainer">@color/cf_primary_text</item>
+    <item name="colorSecondary">@color/cf_secondary</item>
+    <item name="colorOnSecondary">@color/cf_surface</item>
+    <item name="colorSecondaryContainer">@color/cf_primary_soft</item>
+    <item name="colorOnSecondaryContainer">@color/cf_secondary</item>
     <item name="colorSurface">@color/cf_surface</item>
+    <item name="colorSurfaceVariant">@color/cf_background</item>
+    <item name="colorSurfaceContainerLowest">@color/cf_background</item>
+    <item name="colorSurfaceContainerLow">@color/cf_background</item>
+    <item name="colorSurfaceContainer">@color/cf_background</item>
+    <item name="colorSurfaceContainerHigh">@color/cf_background</item>
+    <item name="colorSurfaceContainerHighest">@color/cf_background</item>
+    <item name="materialAlertDialogTheme">@style/ThemeOverlay.CreatorFlow.AlertDialog</item>
     <item name="colorOnSurface">@color/cf_text_primary</item>
     <item name="colorOnSurfaceVariant">@color/cf_text_secondary</item>
     <item name="android:windowLightStatusBar">true</item>
@@ -27,4 +38,9 @@
     <item name="textAppearanceDisplaySmall">@style/TextAppearance.CreatorFlow.Statistic</item>
   </style>
   <style name="CreatorFlowSplash" parent="@style/Theme.CreatorFlow" />
+  <style name="ThemeOverlay.CreatorFlow.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+    <item name="colorSurface">@color/cf_background</item>
+    <item name="colorSurfaceContainerHigh">@color/cf_background</item>
+    <item name="android:colorBackground">@color/cf_background</item>
+  </style>
 </resources>

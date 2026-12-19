@@ -17,6 +17,7 @@ Thumbs.db
 captures/
 docs/private/
 submission/
+FINAL_SUBMISSION/
 *.zip
 # Keep Gradle Wrapper JAR and scripts.
 

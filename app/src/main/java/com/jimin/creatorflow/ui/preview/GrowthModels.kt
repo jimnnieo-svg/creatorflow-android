@@ -45,6 +45,40 @@ data class ChartPoint(val date: LocalDate, val value: Long, val estimated: Boole
 data class GrowthSummary(val latest: Long?, val change: Long?, val percent: Double?)
 data class GrowthUiState(val filter: GrowthFilter = GrowthFilter(), val records: List<MetricRecord> = emptyList(),
     val today: LocalDate = LocalDate.now(), val mode: PreviewMode = PreviewMode.READY)
+enum class GrowthComparisonMode { ACTUAL, RATE }
+data class GrowthDashboardFilter(
+    val channel: PreviewChannel? = null,
+    val metric: GrowthMetric = GrowthMetric.VIEWS,
+    val days: Int = 7,
+    val customStart: LocalDate? = null,
+    val customEnd: LocalDate? = null,
+    val comparison: GrowthComparisonMode = GrowthComparisonMode.ACTUAL,
+    val kind: MeasurementKind = Measurement.defaultKind(GrowthMetric.VIEWS),
+    val windowDays: Int? = null,
+) {
+    val isCustom get() = customStart != null && customEnd != null
+    fun range(today: LocalDate): ClosedRange<LocalDate> = if (isCustom) customStart!!..customEnd!! else today.minusDays(days - 1L)..today
+    fun normalized(): GrowthDashboardFilter {
+        val allowed = when (channel) {
+            null -> listOf(GrowthMetric.VIEWS)
+            PreviewChannel.YOUTUBE -> listOf(GrowthMetric.VIEWS,GrowthMetric.SUBSCRIBERS,GrowthMetric.WATCH_TIME)
+            PreviewChannel.INSTAGRAM -> listOf(GrowthMetric.VIEWS,GrowthMetric.REACH,GrowthMetric.FOLLOWERS)
+            PreviewChannel.BLOG -> listOf(GrowthMetric.VIEWS,GrowthMetric.VISITORS,GrowthMetric.NEIGHBORS)
+        }
+        val metric = metric.takeIf { it in allowed } ?: GrowthMetric.VIEWS
+        val defaultKind = Measurement.defaultKind(metric)
+        return copy(metric=metric,days=days.takeIf { it in setOf(7,30,90) } ?: 7,
+            customStart=if (customStart != null && customEnd != null && customStart <= customEnd) customStart else null,
+            customEnd=if (customStart != null && customEnd != null && customStart <= customEnd) customEnd else null,
+            kind=kind.takeIf { it in setOf(MeasurementKind.CUMULATIVE_SNAPSHOT,MeasurementKind.POINT_IN_TIME,MeasurementKind.PERIOD_TOTAL,MeasurementKind.PERIOD_DELTA) } ?: defaultKind)
+    }
+}
+data class GrowthDashboardState(
+    val filter: GrowthDashboardFilter = GrowthDashboardFilter(),
+    val records: List<MetricRecord> = emptyList(),
+    val today: LocalDate = LocalDate.now(),
+    val mode: PreviewMode = PreviewMode.LOADING,
+)
 object GrowthCalculator {
     fun matches(row: MetricRecord, filter: GrowthFilter) = row.kind == filter.resolvedKind &&
         (row.kind !in setOf(MeasurementKind.PERIOD_TOTAL,MeasurementKind.PERIOD_DELTA) ||

@@ -99,3 +99,14 @@ OcrEngine은 실제 Android ML Kit, parser/정책은 JVM 검증. MANUAL/OCR/API 
 measurementKey 충돌 검사와 분리해 중복 집계/무단 overwrite를 막는다. 실제 API 구현은 없음.
 기존 XML/ViewBinding/Material/6주요Fragment/4탭 유지. OCR은 관리형 보조 Dialog 흐름이다.
 Room v2 Migration/개인 이미지/메모리·취소 경계는 OCR_IMPLEMENTATION.md/ROOM_MIGRATION_STEP05.md.
+
+## STEP06-B Growth Dashboard V2
+Growth dashboard screen is XML/ViewBinding and consumes Room metric Flow through the existing WorkspaceViewModel/Repository. GrowthDashboardCalculator is separate from Home's existing aggregation and keeps channel, metric kind, unit, period window, date range, and source semantics intact. It never fills missing dates with zero or sums duplicate observations. Cross-channel view totals require all three records on the same selected date and compatible view basis.
+ComparisonLineChartView draws three channel series on a shared date/value scale, with distinct colors, dashes, and point shapes; legend visibility and selected-date values are stateful UI only. Rate comparison uses each channel's first positive recorded value inside the selected interval. OCR revisions update the original Room row under revision check and preserve source/basis; no migration was required.
+
+## STEP06-C PostCabinet branding
+The public app label and settings wordmark are PostCabinet (포스트캐비닛). Adaptive icon layers use the user-provided folder mark with charcoal `#262822`, orange `#FF612E`, and olive `#4D5925` as the retained design palette. Legacy package/class/resource identifiers, applicationId, Room schema/database and local data ownership remain unchanged. The source logo is retained under `docs/brand`; Android density variants and a monochrome mask are generated from its silhouette.
+
+## STEP06-F 로컬 아키텍처 확인
+
+STEP06-F는 기존 Kotlin + XML/ViewBinding + MVVM + Repository + Room + Navigation 구성을 유지합니다. 성장 대시보드 계산을 `GrowthDashboardCalculator`로 분리하고 `ComparisonLineChartView`가 계산된 시리즈를 표시합니다. 홈 타임라인은 `HomeTimelineAdapter`로 렌더링합니다. 로컬 비교/QA 변경에서 Room 스키마 또는 사용자 데이터 마이그레이션을 추가하지 않았습니다. 상세 테스트 및 제한은 [STEP06-F 보고서](STEP06F_STUDIO_REDESIGN_REPORT.md)를 참조해 주세요.

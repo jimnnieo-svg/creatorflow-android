@@ -2,6 +2,8 @@ package com.jimin.creatorflow.data
 
 import androidx.room.withTransaction
 import com.jimin.creatorflow.media.MediaStore
+import com.jimin.creatorflow.ocr.Measurement
+import com.jimin.creatorflow.ocr.NumberParser
 import com.jimin.creatorflow.ui.preview.*
 import java.time.*
 import kotlinx.coroutines.Dispatchers
@@ -204,6 +206,24 @@ class WorkspaceRepository(val database: AppDatabase, private val mediaStore: Med
             val now = maxOf(System.currentTimeMillis(), (old?.updatedAt ?: 0) + 1)
             val row = MetricEntity(old?.id ?: 0, ch.id, date, type, value, MetricSource.MANUAL, old?.createdAt ?: now, now)
             if (old == null) dao.insertMetric(row) else dao.updateMetric(row)
+            MetricWriteResult.Saved
+        }
+    }
+    suspend fun reviseMetric(record: MetricRecord, text: String): MetricWriteResult = writes.withLock {
+        val number=requireNotNull(NumberParser.parse(text,record.metric==GrowthMetric.WATCH_TIME)) { "수치 형식과 단위를 확인해 주세요." }
+        Measurement.validate(record.channel,record.metric,number.value,record.kind,number.unit,record.date.toString(),record.periodStart,record.periodEnd)
+        database.withTransaction {
+            val current=dao.metricById(record.id) ?: throw IllegalStateException("이미 삭제된 기록입니다.")
+            val expected=MetricRevision(record.id,record.updatedAt,record.value)
+            val actual=MetricRevision(current.id,current.updatedAt,current.metricValue)
+            if(!MetricWritePolicy.mayReplace(actual,expected)) return@withTransaction MetricWriteResult.Conflict(actual)
+            require(current.metricType==record.metric && current.recordedDate==record.date.toString() &&
+                current.measurementKind==record.kind && current.periodStart==record.periodStart && current.periodEnd==record.periodEnd) {
+                "기록 기준이 변경되었습니다. 목록을 새로 고쳐 주세요."
+            }
+            val now=maxOf(System.currentTimeMillis(),current.updatedAt+1)
+            check(dao.updateMetric(current.copy(metricValue=number.value,updatedAt=now,unit=number.unit,
+                isEstimated=number.estimated,rawNumberText=number.raw))==1)
             MetricWriteResult.Saved
         }
     }

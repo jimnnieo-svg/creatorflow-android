@@ -54,14 +54,14 @@ class CoreUiWorkflowTest {
         val title="UI-"+UUID.randomUUID();var id:Long?=null
         try {
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-                onView(withId(R.id.toolbar_add)).perform(click());waitEnabled(scenario,R.id.save)
+                onView(withId(R.id.action_add_tab)).perform(click());waitEnabled(scenario,R.id.save)
                 onView(withId(R.id.title_input)).perform(replaceText(title),closeSoftKeyboard())
                 onView(withId(R.id.reminder_switch)).perform(scrollTo(),object:androidx.test.espresso.ViewAction {
                     override fun getConstraints()=isAssignableFrom(android.widget.CompoundButton::class.java)
                     override fun getDescription()="Disable this test content's reminder without touching global preferences"
                     override fun perform(controller:androidx.test.espresso.UiController,view:View) { (view as android.widget.CompoundButton).isChecked=false }
                 })
-                onView(withId(R.id.save)).perform(scrollTo(),click())
+                onView(withId(R.id.save)).perform(click())
                 id=runBlocking { withTimeout(5000) { app.graph.repository.contents.first { rows -> rows.any { it.title==title } }.single { it.title==title }.id } }
                 // The successful-save Snackbar overlays the bottom navigation until it closes.
                 // Wait for its actual dismissal before tapping the next destination.
@@ -84,7 +84,7 @@ class CoreUiWorkflowTest {
                 scenario.onActivity { val list=it.findViewById<RecyclerView>(R.id.detail_list);list.scrollToPosition(list.adapter!!.itemCount-1) }
                 onView(withId(R.id.edit)).perform(reveal(),click());waitEnabled(scenario,R.id.save)
                 onView(withId(R.id.title_input)).perform(replaceText(title+"-수정"),closeSoftKeyboard())
-                onView(withId(R.id.save)).perform(scrollTo(),click())
+                onView(withId(R.id.save)).perform(click())
                 runBlocking { withTimeout(5000) { app.graph.repository.contents.first { rows -> rows.any { it.id==id && it.title==title+"-수정" } } } }
                 scenario.onActivity { val list=it.findViewById<RecyclerView>(R.id.detail_list);list.scrollToPosition(list.adapter!!.itemCount-1) }
                 onView(withId(R.id.delete)).perform(reveal(),click());onView(withText(R.string.delete_content)).perform(click())
@@ -96,7 +96,7 @@ class CoreUiWorkflowTest {
     @Test fun mediaReminderControlsRetainDraftAcrossRecreation() {
         runBlocking { app.graph.ready.await() }
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            onView(withId(R.id.toolbar_add)).perform(click());waitEnabled(scenario,R.id.save)
+            onView(withId(R.id.action_add_tab)).perform(click());waitEnabled(scenario,R.id.save)
             onView(withId(R.id.add_video)).check(matches(isEnabled()))
             onView(withId(R.id.add_photos)).check(matches(isEnabled()))
             onView(withId(R.id.title_input)).perform(replaceText("회전 전 작성"),closeSoftKeyboard())

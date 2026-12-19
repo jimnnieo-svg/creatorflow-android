@@ -230,3 +230,68 @@ Room은 기존6+OCR2의 v2이며 v1 export/기존 행 보존. 서명/패키지·
 | S06-OCR | 실제 캡처·오프라인 OCR·Migration·정확도 | YouTube 화면 PNG 1장 공유 Intent 및 기기 내 bundled ML Kit 후보4개. 일부 수치 화면 대조, 잘못된 수치 연결 수정 후 재처리. 인터넷 차단 상태, 실제 저장/중복·회전/크롭/복수/Instagram/Naver NOT RUN | IN PROGRESS |
 | S06-SIGN | 기존 검토 서명키 안전 복원 | CREATORFLOW_REVIEW_KEYSTORE/비밀번호 환경변수 없음, 저장소 내 keystore 없음; 배포 APK 인증서는 확인. `.review.step06` 별도 디버그 서명으로 격리 | BLOCKED (개인키 복원) |
 | S06-SUBMIT | 실물 제출 자료/시연 및 제공 원문 대조 | 기기검증/원문 자료 미확보 | NOT RUN |
+
+## STEP06-B — 성장 인사이트 V2 (2026-12-18)
+
+| ID | 요구사항 | 검증 결과 | 상태 |
+|---|---|---|---|
+| S06B-CHANNEL | 채널 구분색/독립 지표 | YouTube·Instagram·Blog signature color, channel metrics 분리 | VERIFIED |
+| S06B-COMPARE | 실제 조회수 멀티채널 비교/범례/선택 날짜/합계 | 동일 x·y 축, 범례 토글, 동일 날짜 세 채널 수치가 모두 있는 경우에만 합계 | VERIFIED |
+| S06B-FILTER | 채널·7/30/90/사용자 기간·actual/rate | V2 unit 및 S25+ UI 필터 테스트 PASS | VERIFIED |
+| S06B-SEMANTICS | 누적/기간/지표 기준 보존, 빈 날짜 0 금지, 성장 기준 명시 | 계산 테스트 및 Room revision 계측 PASS; schema 변경 없음 | VERIFIED |
+| S06B-OCR | OCR 주요 버튼·기록 이력·수정 액션 | UI 유지, source/basis 보존 수정 로직 구현; 실제 캡처 분석/저장은 이번 V2 검증에서 NOT RUN | IMPLEMENTED / NOT RUN |
+| S06B-DEVICE | S25+ UI 계측 | 64 tests PASS, 실패0/오류0/skip0 | VERIFIED (계측 범위; 전체 UX/ANR는 NOT RUN) |
+| S06B-LINT | lintDebug | 34 errors/0 warnings: AGP/라이브러리 최신화 권고만 잔존 | BLOCKED (Lint advisory) |
+
+상세: STEP06B_GROWTH_DASHBOARD_REPORT.md. 외부 플랫폼 API/자동 수집/자동 게시는 향후 범위로 유지.
+
+## STEP06-C PostCabinet 브랜드
+
+| ID | 요구사항 | 검증 결과 | 상태 |
+|---|---|---|---|
+| S06C-NAME | 런처명·워드마크·앱 정보 PostCabinet(포스트캐비닛) | 리소스 및 Debug 표시명 변경, Galaxy S25+ 설정 화면에서 워드마크 확인 | VERIFIED (설정 화면) |
+| S06C-ICON | 제공 시안 기반 launcher/adaptive/monochrome/splash 아이콘 및 팔레트 | 원본 보존, mdpi~xxxhdpi 리소스, aapt2 compile PASS | IMPLEMENTED / VERIFIED (정적) |
+| S06C-MASK | Android 마스크 및 축소 가독성 | 안전 원/축소 크기 정적 검토 및 Galaxy S25+ 앱 서랍에서 PostCabinet 아이콘 표시 확인. 정지 스플래시 캡처는 미확보 | VERIFIED (런처 아이콘) / NOT RUN (스플래시 캡처) |
+| S06C-IDENTITY | 저장소·패키지·DB·사용자 데이터 유지 | Manifest applicationId, Room 구성 및 스키마 변경 없음 | VERIFIED (diff) |
+| S06C-BUILD | APK/JVM 재검증 | 격리 Gradle 홈에서 `assembleDebug`, `assembleStep06`, JVM201 및 계측APK 컴파일 PASS; 최종 STEP06 APK SHA `797C9D6B994C65E8E21F1FB5C777C7B596B6840F00BDFAB451E71BC64E8495DC` | VERIFIED (빌드/단위 범위) |
+
+상세: STEP06C_POSTCABINET_BRAND_REPORT.md.
+
+## STEP06-C 전체 UI/UX 리디자인 승인 후
+
+| ID | 요구사항 | 검증 결과 | 상태 |
+|---|---|---|---|
+| S06C-REDESIGN | 홈·보관함·등록/수정·상세·성장·설정 디자인 통일 | 공통 팔레트/브랜드 헤더/5액션 하단 메뉴 반영; Galaxy S25+ 실제 AFTER 화면 6개 캡처 및 BEFORE 6개와 파일별 대조 가능 | VERIFIED (시각 캡처 범위; 전체 수동 E2E와 앱 아이콘·스플래시 별도) |
+| S06C-LIBRARY | 보관함 복합 필터와 실제 발행일 기록 조회 | `publishedAt` 기준 완료/7·30·90일/사용자 지정, `targetDate`와 분리 구현; 계산 단위 테스트 통과, UI 동작 전체 수동 검수 미완료 | IMPLEMENTED |
+| S06C-BEFORE | 기존 STEP06-B APK 6개 BEFORE 화면 캡처 | S25+에서 6개 화면과 빈 홈 실제 캡처 완료 | VERIFIED |
+| S06C-AFTER | 동일 데이터·상태 6개 AFTER + 기능 과정 증빙 | 같은 QA 샘플 구성에서 `AFTER/01_home_final.png`~`06_settings_final.png` 확보; BEFORE와 중간 캡처 보존. 실제 기능별 흐름 증빙은 별도 확인 필요 | VERIFIED (화면 세트) / IN PROGRESS (기능 흐름 캡처) |
+| S06C-REGRESSION | JVM / Android 계측 회귀 | 현재 201 JVM PASS, S25+ Android17 계측64 PASS; STEP06-B 기준199/64는 이력으로 보존 | VERIFIED (회귀 범위) |
+| S06C-LINT | 잔여 advisory의 도구 호환성 검토 | AGP 9.5.3은 Gradle 9.6 필요, 현재 Wrapper 8.11.1 고정; Core 1.20.0은 compileSdk 36.1 요구. 무조건 업그레이드하지 않음 | IN PROGRESS |
+
+캡처 상태/이름 계획: `SCREENSHOTS/STEP06/CAPTURE_PLAN.md`.
+
+
+## STEP06-D 진행 상태
+
+홈 7열/요약 카드/타임라인: IMPLEMENTED, 실기기 시각 검수 NOT RUN. 등록·상세·성장·설정 밀도 보정: IMPLEMENTED. 기존 Room/OCR/성과 계산 보존. 갤러리/리스트 전환 NOT STARTED.
+
+
+### STEP06-D 최종 재검증 — 2026-12-18
+
+최종 STEP06-D: assembleDebug/assembleStep06/assembleStep06AndroidTest PASS, JVM 201 PASS, Galaxy S25+ 계측 64 PASS (failure/error/skip 0). Lint FAIL 34 errors/0 warnings는 기존 버전 권고 32+2이며 신규 UI Lint 18건은 수정했다. QA APK SHA-256 31F62CB72D8410B7931B3D0A0C17F719C5F5C03482767EDB1A58A21A8C2AA68F. 실기기 정상 실행과 기존 QA 3개 유지, 오늘 일정 저장 후 홈 갱신·7열을 확인했다. 기본 앱/기존 검토 앱/QA 패키지 모두 존재. 수정 상세·캡처·제한은 STEP06D_DESIGN_CORRECTION_REPORT.md 참조. 원격 Push/Merge 없음.
+
+## STEP06-F 요구사항 추적 추가
+
+| 요구사항 | 상태 | 근거/제한 |
+|---|---|---|
+| V3 Studio 화면 및 브랜드 리소스 | IMPLEMENTED / VERIFIED (화면 캡처 범위) | Galaxy S25+ BEFORE/AFTER 홈 및 주요 AFTER 화면 |
+| 홈 7열·타임라인, 보관함 목록/갤러리·보기 유지 | VERIFIED (수동 UI) | 최종 화면 캡처 및 탭 이동 후 상태 확인 |
+| 실제 `publishedAt` 기준 그룹 | VERIFIED (QA 데이터 한정) | 앱에서 발행 완료 처리한 `[샘플]` 블로그 레코드가 날짜 그룹에 표시됨 |
+| 체크리스트 진행률 정확성 | VERIFIED (QA 표본 한정) | 0/4 완료 → 0% 화면 일치 |
+| 성장 필터/실제 데이터 원칙 | VERIFIED (필터/빈 상태 범위) | 기간 가로 스크롤, 빈 데이터; 실성과 비교 시연은 데이터 없어 NOT RUN |
+| Build/JVM/계측 | PASS | assembleDebug/assembleStep06/assembleStep06AndroidTest, JVM202, 실기기64 |
+| Lint 0 errors/warnings | BLOCKED | lintDebug 34 버전 업데이트 권고 errors / 0 warnings |
+| 미디어·수신 알림 | NOT RUN | 실제 미디어 미제공, Android 알림 차단 |
+| 캡션 복사·Android 공유 시트 | VERIFIED (진입 범위) | QA 캡션 복사 완료 토스트와 시스템 공유 시트 호출. 외부 게시 전송은 하지 않음 |
+| 실계정 OCR 저장/중복/차트 갱신 | NOT RUN | YouTube/Instagram/Naver 실제 캡처 사용 불가 |
+| 사용자 데이터·기본 앱·`.review` 보존 | VERIFIED (변경 없음/QA 격리) | 별도 `.review.step06` 패키지 사용, DB 스키마 변경 없음 |

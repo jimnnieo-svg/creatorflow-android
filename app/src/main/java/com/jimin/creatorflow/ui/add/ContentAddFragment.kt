@@ -46,8 +46,16 @@ class ContentAddFragment : BindingFragment<FragmentContentAddBinding>(FragmentCo
         pendingThumbnail = savedInstanceState?.getBoolean("pickerThumbnail") ?: false
         replacingId = savedInstanceState?.getLong("pickerReplacing", -1)?.takeIf { it != -1L }
         binding.heading.setText(if (contentId == null) R.string.add_heading else R.string.edit_heading)
-        binding.channel.setSimpleItems(PreviewChannel.entries.map { getString(it.label) }.toTypedArray())
-        binding.channel.setOnItemClickListener { _, _, position, _ -> editor.update { copy(channel = PreviewChannel.entries[position]) } }
+        binding.channelSelector.addOnButtonCheckedListener { _, checkedId, checked ->
+            if (checked) {
+                val channel = when (checkedId) {
+                    R.id.channel_youtube -> PreviewChannel.YOUTUBE
+                    R.id.channel_blog -> PreviewChannel.BLOG
+                    else -> PreviewChannel.INSTAGRAM
+                }
+                editor.update { copy(channel = channel) }
+            }
+        }
         binding.contentType.setOnItemClickListener { _, _, position, _ -> editor.update { copy(type = PreviewType.forChannel(channel)[position]) } }
         binding.titleInput.doAfterTextChanged { if (!rendering) { editor.update { copy(title = it?.toString().orEmpty()) }; binding.titleInputLayout.error = null } }
         binding.caption.doAfterTextChanged { if (!rendering) editor.update { copy(caption = it?.toString().orEmpty()) } }
@@ -84,7 +92,7 @@ class ContentAddFragment : BindingFragment<FragmentContentAddBinding>(FragmentCo
         collectStarted { combine(editor.loaded, editor.busy, editor.importing) { loaded, busy, importing -> Triple(loaded,busy,importing) }
             .collect { (loaded,busy,importing) ->
                 val editable = loaded && !busy && !importing
-                listOf(binding.channel,binding.contentType,binding.titleInput,binding.caption,binding.description,binding.hashtags,
+                listOf(binding.channelInstagram,binding.channelYoutube,binding.channelBlog,binding.contentType,binding.titleInput,binding.caption,binding.description,binding.hashtags,
                     binding.targetDate,binding.targetTime,binding.reminderSwitch,binding.addVideo,binding.addPhotos,binding.addThumbnail,
                     binding.save,binding.clearSchedule).forEach { it.isEnabled = editable }
                 binding.importProgress.isVisible = importing; binding.importStatus.isVisible = importing; binding.cancelImport.isVisible = importing
@@ -101,7 +109,11 @@ class ContentAddFragment : BindingFragment<FragmentContentAddBinding>(FragmentCo
     private fun renderDraft(draft: EditorDraft) {
         rendering=true
         with(binding) {
-            channel.setText(getString(draft.channel.label),false)
+            channelSelector.check(when(draft.channel) {
+                PreviewChannel.INSTAGRAM -> R.id.channel_instagram
+                PreviewChannel.YOUTUBE -> R.id.channel_youtube
+                PreviewChannel.BLOG -> R.id.channel_blog
+            })
             contentType.setSimpleItems(PreviewType.forChannel(draft.channel).map { getString(it.label) }.toTypedArray())
             contentType.setText(getString(draft.type.label),false)
             if (titleInput.text.toString()!=draft.title) titleInput.setText(draft.title)
@@ -118,6 +130,12 @@ class ContentAddFragment : BindingFragment<FragmentContentAddBinding>(FragmentCo
             targetDateLayout.helperText=if(draft.scheduleSpecified && runCatching { LocalDate.parse(draft.date).atTime(LocalTime.parse(draft.time)).isBefore(LocalDateTime.now(ZoneId.of(draft.timeZoneId))) }.getOrDefault(false)) getString(R.string.schedule_past) else null
             val media=draft.media.firstOrNull { it.isThumbnail } ?: draft.media.firstOrNull()
             mediaImage.loadMedia(media);mediaStageLabel.text=requireContext().mediaLabel(media)
+            mediaStage.layoutParams = mediaStage.layoutParams.apply { height = (resources.displayMetrics.density * if (media == null) 110 else 192).toInt() }
+            mediaImage.setPadding(0, 0, 0, 0)
+            if (media == null) {
+                val inset = (resources.displayMetrics.density * 38).toInt()
+                mediaImage.setPadding(inset, inset, inset, inset)
+            }
         }
         if(renderedMedia!=draft.media) renderAttachments(draft.media)
         rendering=false

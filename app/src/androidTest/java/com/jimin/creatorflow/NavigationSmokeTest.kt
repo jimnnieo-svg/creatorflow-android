@@ -23,7 +23,7 @@ class NavigationSmokeTest {
         val app=androidx.test.core.app.ApplicationProvider.getApplicationContext<CreatorFlowApp>()
         val id=runBlocking { app.graph.repository.save(null,EditorDraft(channel=PreviewChannel.BLOG,type=PreviewType.BLOG_POST,title="QA-"+UUID.randomUUID(),description="테스트 본문")) }
         try { ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            onView(withId(R.id.toolbar_add)).perform(click())
+            onView(withId(R.id.action_add_tab)).perform(click())
             onView(withId(R.id.bottom_navigation)).check(matches(withEffectiveVisibility(Visibility.GONE)))
             androidx.test.espresso.Espresso.pressBack()
             onView(withId(R.id.contentListFragment)).perform(click())
@@ -41,8 +41,8 @@ class NavigationSmokeTest {
     @Test fun blankTitleKeepsEditorOpenAndShowsError() {
         awaitStore()
         ActivityScenario.launch(MainActivity::class.java).use {
-            onView(withId(R.id.toolbar_add)).perform(click())
-            onView(withId(R.id.save)).perform(scrollTo(),click())
+            onView(withId(R.id.action_add_tab)).perform(click())
+            onView(withId(R.id.save)).perform(click())
             onView(withText(R.string.title_error)).check(matches(isDisplayed()))
             onView(withId(R.id.bottom_navigation)).check(matches(withEffectiveVisibility(Visibility.GONE)))
         }

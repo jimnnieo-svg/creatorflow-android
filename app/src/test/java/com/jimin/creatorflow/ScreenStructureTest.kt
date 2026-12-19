@@ -19,10 +19,15 @@ class ScreenStructureTest {
     @Test fun editorHasLabeledMultilineFieldsAndAccessibleDateAction() {
         val doc = parse("fragment_content_add")
         val nodes = doc.getElementsByTagName("com.google.android.material.textfield.TextInputLayout")
-        assertEquals(8, nodes.length)
+        assertEquals(7, nodes.length)
         val fields = (0 until nodes.length).map { nodes.item(it) as org.w3c.dom.Element }
         assertTrue(fields.all { it.getAttribute("android:hint").startsWith("@string/") })
         assertEquals("@string/pick_date", fields.single { it.getAttribute("android:id") == "@+id/target_date_layout" }.getAttribute("app:endIconContentDescription"))
+        val selectors = doc.getElementsByTagName("com.google.android.material.button.MaterialButtonToggleGroup")
+        assertEquals(1, selectors.length)
+        val channelButtons = doc.getElementsByTagName("com.google.android.material.button.MaterialButton")
+        val channelIds = (0 until channelButtons.length).map { (channelButtons.item(it) as org.w3c.dom.Element).getAttribute("android:id") }
+        assertTrue(listOf("channel_instagram", "channel_youtube", "channel_blog").all { "@+id/$it" in channelIds })
     }
     @Test fun newGraphCoversEveryRequiredSourceDestinationPair() {
         val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File("src/main/res/navigation/main_navigation.xml"))

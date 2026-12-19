@@ -1,5 +1,0 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-  <solid android:color="@color/cf_navy" />
-  <corners android:radius="@dimen/card_corner" />
-  <stroke android:width="@dimen/border_width" android:color="@color/cf_border" />
-</shape>

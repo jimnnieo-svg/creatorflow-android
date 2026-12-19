@@ -116,6 +116,11 @@ class ContentDetailFragment : BindingFragment<FragmentContentDetailBinding>(Frag
             val media = item.media.filterNot { it.isThumbnail }
             mediaIndex = mediaIndex.coerceIn(0, (media.size - 1).coerceAtLeast(0))
             val current = media.getOrNull(mediaIndex)
+            h.mediaStage.isVisible = current != null
+            h.mediaPrevious.isVisible = media.size > 1
+            h.mediaNext.isVisible = media.size > 1
+            h.mediaPlay.isVisible = current?.kind == MediaKind.VIDEO
+            h.mediaFullscreen.isVisible = current != null
             h.mediaImage.loadMedia(current)
             h.mediaProgress.isVisible = false
             h.playerView.isVisible = player != null && current?.kind == MediaKind.VIDEO && current.access == MediaAccess.AVAILABLE

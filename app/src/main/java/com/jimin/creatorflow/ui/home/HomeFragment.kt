@@ -15,26 +15,23 @@ import com.jimin.creatorflow.databinding.*
 import com.jimin.creatorflow.ui.adapter.*
 import com.jimin.creatorflow.ui.common.*
 import com.jimin.creatorflow.ui.preview.*
-import com.jimin.creatorflow.ocr.*
 import java.time.LocalDate
-import java.time.DayOfWeek
 import java.time.format.DateTimeFormatter
-import java.time.temporal.TemporalAdjusters
 import java.util.Locale
 import kotlinx.coroutines.flow.combine
 
 class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
     private val model: WorkspaceViewModel by activityViewModels()
     private val header = SingleBindingAdapter(ItemHomeHeaderBinding::inflate)
-    private val content = ContentAdapter(::openDetail)
+    private val content = HomeTimelineAdapter(::openDetail)
     private val empty = StateAdapter(compact = true)
     private val extraTitle = StateAdapter(compact = true)
-    private val extra = ContentAdapter(::openDetail)
+    private val extra = HomeTimelineAdapter(::openDetail)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.homeList.layoutManager = LinearLayoutManager(requireContext())
         binding.homeList.adapter = sections(header, content, empty, extraTitle, extra)
         collectStarted {
-            combine(model.state, model.homeDate) { state, date -> state to date }.collect { (state, date) ->
+            combine(model.state, model.homeDate, model.homeWeekStart) { state, date, weekStart -> Triple(state, date, weekStart) }.collect { (state, date, monday) ->
                 val items = state.shownItems
                 val ready = state.mode == PreviewMode.READY || state.mode == PreviewMode.EMPTY
                 val selected = if (ready) items.filter {
@@ -44,64 +41,66 @@ class HomeFragment : BindingFragment<FragmentHomeBinding>(FragmentHomeBinding::i
                     .sortedBy { it.scheduledDateTime.atZone(java.time.ZoneId.of(it.timeZoneId)).toInstant() }.take(3) else emptyList()
                 header.render { h ->
                     h.today.text = LocalDate.now().format(DateTimeFormatter.ofPattern("M월 d일 EEEE", Locale.KOREAN))
-                    val latestMetric = if(ready) state.metrics.filter { it.metric==GrowthMetric.VIEWS }.maxByOrNull { it.chartDate }
-                        ?:state.metrics.maxByOrNull { it.chartDate } else null
-                    val metricFilter = latestMetric?.let { GrowthFilter(it.channel,it.metric,kind=it.kind,windowDays=Measurement.days(it.periodStart,it.periodEnd)) }?:GrowthFilter()
-                    val summary = GrowthCalculator.summary(if(ready)state.metrics else emptyList(),metricFilter,LocalDate.now())
-                    h.heroLabel.text = if(latestMetric==null)getString(R.string.hero_label)else getString(R.string.hero_recorded_metric,
-                        getString(latestMetric.channel.label),getString(latestMetric.metric.label),getString(latestMetric.kind.label()),latestMetric.chartDate.toString())
-                    h.heroCard.setOnClickListener {
-                        model.setGrowthChannel(latestMetric?.channel); model.setGrowthMetric(latestMetric?.metric?:GrowthMetric.VIEWS)
-                        model.setGrowthSeries(metricFilter.resolvedKind,metricFilter.windowDays)
-                        findNavController().navigate(R.id.action_home_to_growth)
+                    val upcoming = if (ready) items.filter { it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate >= LocalDate.now() }
+                        .sortedBy { it.scheduledDateTime } else emptyList()
+                    val producing = if (ready) items.filter { it.status == PreviewStatus.PRODUCING } else emptyList()
+                    h.heroLabel.setText(R.string.home_upcoming_label)
+                    h.heroViews.text = if (ready) getString(R.string.home_upcoming_count, upcoming.size) else getString(R.string.preview_unknown)
+                    h.heroChange.text = upcoming.firstOrNull()?.let {
+                        val time = it.targetTime.format(DateTimeFormatter.ofPattern("HH:mm"))
+                        if (it.targetDate == LocalDate.now()) getString(R.string.home_next_publish_today, time)
+                        else getString(R.string.home_next_publish, it.targetDate.format(DateTimeFormatter.ofPattern("M/d")), time)
                     }
-                    h.heroViews.text = requireContext().metricNumber(latestMetric?.value?:summary.latest,latestMetric?.unit?:MetricUnit.COUNT)
-                    if(latestMetric?.estimated==true)h.heroViews.text=getString(R.string.ocr_estimated_value,h.heroViews.text)
-                    h.heroChange.text = requireContext().growthChange(summary, 7)
-                    h.heroCounts.text = if (ready) getString(R.string.hero_counts_format, items.size,
-                        items.count { it.status == PreviewStatus.PLANNING }, items.count { it.status == PreviewStatus.PRODUCING },
-                        items.count { it.status == PreviewStatus.READY_TO_PUBLISH }, items.count { it.status == PreviewStatus.PUBLISHED },
-                        items.count { PublishingRules.overdue(it, java.time.ZonedDateTime.now()) }) else getString(R.string.preview_unknown)
-                    val monday = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-                    h.weekSummary.text = getString(R.string.week_summary_format, monday.toString(), monday.plusDays(6).toString())
+                        ?: getString(if (ready) R.string.home_no_upcoming else R.string.loading_body)
+                    h.heroCard.text = if (ready) "${getString(R.string.home_upcoming_label)} ${upcoming.size} · ${h.heroChange.text}" else getString(R.string.loading_body)
+                    h.heroCard.contentDescription = getString(R.string.home_summary_upcoming_a11y, upcoming.size)
+                    h.heroCard.setOnClickListener {
+                        model.clearFilters(); model.setUpcomingOnly(true)
+                        findNavController().navigate(R.id.action_home_to_list)
+                    }
+                    h.producingCount.text = if (ready) getString(R.string.home_producing_count, producing.size) else getString(R.string.preview_unknown)
+                    h.producingDeadline.text = if (ready) getString(R.string.home_today_deadline, producing.count { it.targetDate == LocalDate.now() }) else getString(R.string.loading_body)
+                    h.producingSummary.text = if (ready) "${getString(R.string.home_producing_label)} ${producing.size} · ${h.producingDeadline.text}" else getString(R.string.loading_body)
+                    h.producingSummary.contentDescription = getString(R.string.home_summary_producing_a11y, producing.size)
+                    h.producingSummary.setOnClickListener {
+                        model.clearFilters(); model.setStatus(PreviewStatus.PRODUCING)
+                        findNavController().navigate(R.id.action_home_to_list)
+                    }
+                    h.weekHeading.text = monday.format(DateTimeFormatter.ofPattern("yyyy년 M월", Locale.KOREAN))
+                    h.weekPrevious.setOnClickListener { model.shiftHomeWeek(-1) }
+                    h.weekNext.setOnClickListener { model.shiftHomeWeek(1) }
                     if (h.weekDays.isEmpty()) repeat(7) {
                         h.weekDays.addView(ItemWeekDayBinding.inflate(layoutInflater, h.weekDays, false).root,
                             ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
                     }
                     repeat(7) { index ->
                         val day = monday.plusDays(index.toLong())
-                        val button = ItemWeekDayBinding.bind(h.weekDays.getChildAt(index)).dayButton
+                        val cell = ItemWeekDayBinding.bind(h.weekDays.getChildAt(index))
                         val scheduled = items.count { it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate == day }
                         val published = items.count { it.status == PreviewStatus.PUBLISHED && it.publishedAt?.toLocalDate() == day }
-                        button.text = getString(R.string.day_label_format, day.format(DateTimeFormatter.ofPattern("E", Locale.KOREAN)), day.dayOfMonth, scheduled, published)
-                        button.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), if (day == date) R.color.cf_primary else R.color.cf_surface))
-                        button.setTextColor(ContextCompat.getColor(requireContext(), if (day == date) R.color.cf_surface else R.color.cf_text_primary))
-                        button.strokeWidth = if (day == LocalDate.now()) resources.getDimensionPixelSize(R.dimen.border_width) else 0
-                        button.strokeColor = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.cf_primary))
-                        button.isSelected = day == date
-                        button.contentDescription = getString(R.string.calendar_day_accessibility, requireContext().dateLabel(day), scheduled, published)
-                        button.setOnClickListener { model.homeDate.value = day }
+                        cell.dayWeekday.text = day.format(DateTimeFormatter.ofPattern("E", Locale.KOREAN))
+                        cell.dayNumber.text = getString(R.string.calendar_day_number, day.dayOfMonth)
+                        val selected = day == date
+                        val today = day == LocalDate.now()
+                        cell.dayNumber.setBackgroundResource(when {
+                            today -> R.drawable.bg_calendar_today
+                            selected -> R.drawable.bg_calendar_selected
+                            else -> android.R.color.transparent
+                        })
+                        cell.dayDot.visibility = if (scheduled + published > 0) View.VISIBLE else View.INVISIBLE
+                        cell.dayButton.isSelected = selected
+                        cell.dayButton.contentDescription = getString(R.string.calendar_day_accessibility, requireContext().dateLabel(day), scheduled, published)
+                        cell.dayButton.setOnClickListener { model.homeDate.value = day }
                     }
                     h.timelineHeading.setText(if (date == LocalDate.now()) R.string.timeline_heading else R.string.selected_timeline)
                     h.selectedDay.text = getString(R.string.selected_day_format, requireContext().dateLabel(date), selected.size)
                     h.openLibrary.setOnClickListener { findNavController().navigate(R.id.action_home_to_list) }
-                    listOf(h.instagramSummary to PreviewChannel.INSTAGRAM, h.youtubeSummary to PreviewChannel.YOUTUBE, h.blogSummary to PreviewChannel.BLOG).forEach { (button, channel) ->
-                        button.channelName.setText(channel.label)
-                        button.channelName.setTextColor(ContextCompat.getColor(requireContext(), channel.color))
-                        button.channelCount.text = getString(R.string.channel_count_compact, items.count { it.channel == channel })
-                        button.channelWeek.text = getString(R.string.channel_week_compact, items.count { it.channel == channel && it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate in monday..monday.plusDays(6) })
-                        button.root.contentDescription = listOf(button.channelName.text, button.channelCount.text, button.channelWeek.text).joinToString(", ")
-                        button.root.setOnClickListener {
-                            model.clearFilters(); model.setChannel(channel)
-                            findNavController().navigate(R.id.action_home_to_list)
-                        }
-                    }
                 }
                 content.submitList(selected)
                 extra.submitList(remaining)
                 extraTitle.render(if (remaining.isEmpty()) null else StateSpec(R.string.other_publishing, R.string.additional_publishing))
                 empty.render(previewModeState(state.mode) { model.retry() } ?: if (selected.isEmpty())
-                    StateSpec(R.string.empty_selected_day, R.string.empty_day_hint, R.string.new_content, onAction = if (items.isEmpty()) ({ findNavController().navigate(R.id.action_home_to_add) }) else null) else null)
+                    StateSpec(R.string.empty_selected_day, R.string.empty_day_hint, R.string.new_content, onAction = { findNavController().navigate(R.id.action_home_to_add) }) else null)
             }
         }
     }

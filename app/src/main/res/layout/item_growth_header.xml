@@ -1,42 +1,108 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_margin">
-  <TextView android:id="@+id/growth_intro" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/growth_intro" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_margin">
+
+  <TextView android:visibility="gone" android:id="@+id/growth_intro" style="@style/TextAppearance.CreatorFlow.Caption"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:text="@string/growth_intro" />
+  <TextView style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_12"
+      android:text="@string/all_channels" />
   <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-    <com.google.android.material.chip.ChipGroup android:id="@+id/channel_filters" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+    <com.google.android.material.chip.ChipGroup android:id="@+id/channel_filters" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+  </HorizontalScrollView>
+
+  <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+    <com.google.android.material.chip.ChipGroup android:id="@+id/period_filters" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+  </HorizontalScrollView>
+  <com.google.android.material.button.MaterialButton android:id="@+id/custom_range" style="@style/Widget.CreatorFlow.OutlineButton"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_4" android:text="@string/growth_custom_range" />
+
+  <TextView android:id="@+id/metric_filters_label" style="@style/TextAppearance.CreatorFlow.Micro"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:text="@string/growth_metric_filters" />
+  <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+    <com.google.android.material.chip.ChipGroup android:id="@+id/metric_filters" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
   </HorizontalScrollView>
   <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-    <com.google.android.material.chip.ChipGroup android:id="@+id/metric_filters" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+    <com.google.android.material.chip.ChipGroup android:id="@+id/comparison_filters" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
   </HorizontalScrollView>
+
+  <TextView android:id="@+id/basis_label" style="@style/TextAppearance.CreatorFlow.Micro"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/growth_basis" />
   <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-    <com.google.android.material.chip.ChipGroup android:id="@+id/period_filters" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+    <com.google.android.material.chip.ChipGroup android:id="@+id/basis_filters" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
   </HorizontalScrollView>
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:padding="@dimen/card_padding" android:background="@drawable/bg_navy" android:layout_marginTop="@dimen/space_8">
-    <com.google.android.material.button.MaterialButton android:id="@+id/open_ocr" style="@style/Widget.CreatorFlow.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_open" />
-    <TextView android:id="@+id/ocr_title" style="@style/TextAppearance.CreatorFlow.WorkspaceTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_workspace" />
-    <TextView android:id="@+id/ocr_note" style="@style/TextAppearance.CreatorFlow.WorkspaceBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ocr_local_note" />
+  <LinearLayout android:id="@+id/window_filter_section" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="@string/growth_period_length" />
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+      <com.google.android.material.chip.ChipGroup android:id="@+id/window_filters" android:layout_width="wrap_content"
+          android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+    </HorizontalScrollView>
   </LinearLayout>
-  <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-    <com.google.android.material.chip.ChipGroup android:id="@+id/series_filters" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
-  </HorizontalScrollView>
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/TextAppearance.CreatorFlow.Micro" android:text="@string/ocr_scope_note" />
-  <com.jimin.creatorflow.ui.common.StatPairLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="@dimen/space_8">
-    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false" android:layout_weight="1" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface">
-      <TextView android:id="@+id/primary_label" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-      <TextView android:id="@+id/primary_value" style="@style/TextAppearance.CreatorFlow.Statistic" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/stat_value_height" android:gravity="center_vertical" android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="18sp" app:autoSizeMaxTextSize="32sp" app:autoSizeStepGranularity="1sp" />
-      <TextView android:id="@+id/primary_change" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    </LinearLayout>
-    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false" android:layout_weight="1" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface">
-      <TextView android:id="@+id/secondary_label" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-      <TextView android:id="@+id/secondary_value" style="@style/TextAppearance.CreatorFlow.Statistic" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/stat_value_height" android:gravity="center_vertical" android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="18sp" app:autoSizeMaxTextSize="32sp" app:autoSizeStepGranularity="1sp" />
-      <TextView android:id="@+id/secondary_change" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    </LinearLayout>
-  </com.jimin.creatorflow.ui.common.StatPairLayout>
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:baselineAligned="false" android:padding="@dimen/card_padding" android:background="@drawable/bg_surface" android:layout_marginTop="@dimen/space_8">
-    <TextView android:id="@+id/chart_title" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/chart_title" />
-    <com.jimin.creatorflow.ui.growth.AreaChartView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="@dimen/chart_height" android:importantForAccessibility="yes" />
-    <TextView android:id="@+id/chart_empty" style="@style/TextAppearance.CreatorFlow.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/add_metric" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/metric_editor" />
-  <com.google.android.material.button.MaterialButton android:id="@+id/manage_metrics" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/manage_metrics" />
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false" android:layout_marginTop="8dp">
+    <com.google.android.material.button.MaterialButton android:id="@+id/open_ocr" style="@style/Widget.CreatorFlow.Button" android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:text="@string/growth_ocr_compact" android:contentDescription="@string/ocr_open" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/add_metric" style="@style/Widget.CreatorFlow.TextButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/growth_manual_compact" android:contentDescription="@string/growth_manual_secondary" />
   </LinearLayout>
-  <TextView android:id="@+id/recent_metrics_heading" style="@style/TextAppearance.CreatorFlow.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/recent_metrics_heading" android:layout_marginTop="@dimen/space_20" android:layout_marginBottom="@dimen/space_8" />
-  <TextView android:id="@+id/recent_records" style="@style/TextAppearance.CreatorFlow.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" />
+
+  <TextView android:id="@+id/summary_heading" style="@style/TextAppearance.CreatorFlow.Section"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/space_12" android:text="@string/growth_summary_heading" />
+  <LinearLayout android:id="@+id/channel_summary" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:orientation="vertical" />
+  <TextView android:id="@+id/total_summary" style="@style/TextAppearance.CreatorFlow.Card"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/space_8" android:text="@string/growth_total_unavailable" />
+  <TextView android:id="@+id/total_explanation" style="@style/TextAppearance.CreatorFlow.Micro"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:text="@string/growth_total_explanation" />
+
+  <TextView android:id="@+id/chart_title" style="@style/TextAppearance.CreatorFlow.Section"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/space_12" android:text="@string/chart_title" />
+  <com.google.android.material.chip.ChipGroup android:id="@+id/chart_legend" android:layout_width="match_parent"
+      android:layout_height="wrap_content" app:singleLine="false" app:singleSelection="false" />
+  <com.jimin.creatorflow.ui.growth.ComparisonLineChartView android:id="@+id/comparison_chart"
+      android:layout_width="match_parent" android:layout_height="@dimen/chart_height"
+      android:importantForAccessibility="yes" android:focusable="true" />
+  <TextView android:id="@+id/chart_empty" style="@style/TextAppearance.CreatorFlow.Caption"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" />
+  <TextView android:id="@+id/selected_date" style="@style/TextAppearance.CreatorFlow.Card"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:accessibilityLiveRegion="polite" />
+  <LinearLayout android:id="@+id/selected_values" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:orientation="vertical" />
+
+  <TextView android:id="@+id/comparison_note" style="@style/TextAppearance.CreatorFlow.Micro"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/space_4" android:text="@string/growth_actual_explanation" />
+  <TextView android:id="@+id/metric_compare_note" style="@style/TextAppearance.CreatorFlow.Micro"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:text="@string/growth_metric_compare_note" />
+
+  <TextView android:id="@+id/channel_details_heading" style="@style/TextAppearance.CreatorFlow.Section"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/space_12" android:text="@string/growth_channel_details" />
+  <LinearLayout android:id="@+id/channel_details" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:orientation="vertical" />
+  <TextView android:id="@+id/recent_metrics_heading" style="@style/TextAppearance.CreatorFlow.Section"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/space_12" android:layout_marginBottom="@dimen/space_8"
+      android:text="@string/growth_recent_history" />
+  <TextView android:id="@+id/recent_records" style="@style/TextAppearance.CreatorFlow.Body"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" />
+  <com.google.android.material.button.MaterialButton android:id="@+id/manage_metrics"
+      style="@style/Widget.CreatorFlow.TextButton" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:text="@string/manage_metrics" />
 </LinearLayout>

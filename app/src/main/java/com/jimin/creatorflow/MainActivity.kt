@@ -4,6 +4,8 @@ import android.graphics.Color
 import android.os.Bundle
 import android.content.Intent
 import android.net.Uri
+import android.view.View
+import android.widget.ImageView
 import androidx.core.content.IntentCompat
 import com.jimin.creatorflow.ocr.*
 import androidx.activity.viewModels
@@ -23,8 +25,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
+import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.setupWithNavController
-import com.google.android.material.button.MaterialButton
 import com.jimin.creatorflow.databinding.ActivityMainBinding
 import com.jimin.creatorflow.ui.common.NavigationDestinations
 
@@ -48,16 +50,21 @@ class MainActivity : AppCompatActivity() {
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.bottomNavigation.setBackgroundColor(Color.WHITE)
         val controller = (supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment).navController
         binding.toolbar.setupWithNavController(controller, AppBarConfiguration(NavigationDestinations.topLevel))
         binding.toolbar.subtitle = null
         binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
-        binding.toolbar.inflateMenu(R.menu.toolbar_actions)
-        val action = binding.toolbar.menu.findItem(R.id.action_toolbar_add)
-        action.actionView?.findViewById<MaterialButton>(R.id.toolbar_add)?.setOnClickListener {
-            controller.navigate(if (controller.currentDestination?.id == R.id.homeFragment) R.id.action_home_to_add else R.id.action_list_to_add)
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            if (item.itemId == R.id.action_add_tab) {
+                controller.navigate(R.id.contentAddFragment)
+                binding.bottomNavigation.post(::clearAddIconTint)
+                false
+            } else {
+                NavigationUI.onNavDestinationSelected(item, controller).also { binding.bottomNavigation.post(::clearAddIconTint) }
+            }
         }
-        binding.bottomNavigation.setupWithNavController(controller)
+        binding.bottomNavigation.post(::clearAddIconTint)
         applyInsets()
         if (savedInstanceState == null) binding.root.post { if (!openSharedImages(intent)) openContent(intent) }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -66,8 +73,10 @@ class MainActivity : AppCompatActivity() {
         controller.addOnDestinationChangedListener { _, destination, arguments ->
             if (destination.id == R.id.contentAddFragment && (arguments?.getLong("contentId", -1) ?: -1) > 0)
                 binding.toolbar.setTitle(R.string.edit_heading)
-            action.isVisible = destination.id == R.id.homeFragment || destination.id == R.id.contentListFragment
+            if (destination.id == R.id.homeFragment) binding.toolbar.setTitle(R.string.workspace_symbol)
             isTopLevel = NavigationDestinations.isTopLevel(destination.id)
+            if (isTopLevel) binding.bottomNavigation.menu.findItem(destination.id)?.isChecked = true
+            binding.bottomNavigation.post(::clearAddIconTint)
             binding.bottomNavigation.isVisible = isTopLevel
             WindowCompat.getInsetsController(window, binding.root).hide(WindowInsetsCompat.Type.ime())
             ViewCompat.requestApplyInsets(binding.root)
@@ -109,5 +118,10 @@ class MainActivity : AppCompatActivity() {
             binding.navHost.setPadding(0, 0, 0, 0)
             WindowInsetsCompat.CONSUMED
         }
+    }
+    private fun clearAddIconTint() {
+        val icon = binding.bottomNavigation.findViewById<View>(R.id.action_add_tab)
+            ?.findViewById<ImageView>(com.google.android.material.R.id.navigation_bar_item_icon_view)
+        icon?.imageTintList = null
     }
 }

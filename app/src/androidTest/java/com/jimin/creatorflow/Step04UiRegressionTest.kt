@@ -27,7 +27,8 @@ class Step04UiRegressionTest {
                 val input = ItemHomeHeaderBinding.inflate(LayoutInflater.from(context))
                 repeat(7) { index ->
                     val day = ItemWeekDayBinding.inflate(LayoutInflater.from(context), input.weekDays, false)
-                    day.dayButton.text = context.getString(R.string.day_label_format, "일", index + 1, 12, 3)
+                    day.dayWeekday.text = "일"
+                    day.dayNumber.text = (index + 1).toString()
                     input.weekDays.addView(day.root)
                 }
                 val width = (dp * context.resources.displayMetrics.density).toInt()
@@ -37,21 +38,26 @@ class Step04UiRegressionTest {
                     val child = input.weekDays.getChildAt(index)
                     assertTrue("font=$font width=$dp index=$index", child.left >= 0 && child.right <= input.weekDays.width && child.bottom <= input.weekDays.height)
                     assertTrue(child.width >= 48 * context.resources.displayMetrics.density)
+                    assertTrue(child.height >= 48 * context.resources.displayMetrics.density)
+                    if (dp == 412) assertEquals("Seven days must share a row at phone width", input.weekDays.getChildAt(0).top, child.top)
                 }
             }
         } }
     }
-    @Test fun statCardsHaveEqualHeightsAndAlignedValueSlots() {
+    @Test fun comparisonChartAndFilterRowsFitNarrowWidthsAndLargeFonts() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario -> scenario.onActivity { activity ->
-            val input = ItemGrowthHeaderBinding.inflate(activity.layoutInflater)
-            input.primaryLabel.text = "조회수"; input.secondaryLabel.text = "전체 채널"
-            input.primaryValue.text = "9,999,999,999"; input.secondaryValue.text = "3개"
-            input.primaryChange.text = "비교 기록 없음"; input.secondaryChange.text = "서로 다른 지표를 합산하지 않습니다"
-            val width = (412 * activity.resources.displayMetrics.density).toInt()
-            input.root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
-            input.root.layout(0, 0, width, input.root.measuredHeight)
-            assertEquals((input.primaryValue.parent as View).height, (input.secondaryValue.parent as View).height)
-            assertEquals(input.primaryValue.top, input.secondaryValue.top)
+            for (font in listOf(1f, 1.3f, 2f)) for (dp in listOf(320, 360, 412)) {
+                val config = Configuration(activity.resources.configuration).apply { fontScale = font }
+                val context = ContextThemeWrapper(activity.createConfigurationContext(config), R.style.Theme_CreatorFlow)
+                val input = ItemGrowthHeaderBinding.inflate(LayoutInflater.from(context))
+                val width = (dp * context.resources.displayMetrics.density).toInt()
+                input.root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+                input.root.layout(0, 0, width, input.root.measuredHeight)
+                assertTrue("font=$font width=$dp", input.comparisonChart.measuredWidth > 0)
+                assertTrue("font=$font width=$dp", input.comparisonChart.right <= width)
+                listOf(input.channelFilters, input.periodFilters, input.metricFilters, input.comparisonFilters, input.basisFilters, input.windowFilters)
+                    .forEach { assertTrue("filter outside screen font=$font width=$dp", it.left >= 0 && it.right <= width) }
+            }
         } }
     }
     @Test fun systemAndKeyboardInsetsAreOwnedOnlyByRoot() {

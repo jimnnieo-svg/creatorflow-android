@@ -60,23 +60,7 @@
   </style>
   <style name="TextAppearance.CreatorFlow.Navigation" parent="TextAppearance.Material3.LabelSmall">
     <item name="android:textSize">@dimen/type_navigation</item>
-  </style>
-  <style name="TextAppearance.CreatorFlow.HeroCaption" parent="TextAppearance.Material3.BodySmall">
-    <item name="android:textSize">@dimen/type_micro</item>
-    <item name="android:textColor">@color/cf_surface</item>
-  </style>
-  <style name="TextAppearance.CreatorFlow.HeroNumber" parent="TextAppearance.Material3.HeadlineLarge">
-    <item name="android:textSize">@dimen/type_stat</item>
-    <item name="android:textStyle">bold</item>
-    <item name="android:textColor">@color/cf_surface</item>
-  </style>
-  <style name="TextAppearance.CreatorFlow.WorkspaceTitle" parent="TextAppearance.Material3.TitleMedium">
-    <item name="android:textColor">@color/cf_surface</item>
-    <item name="android:textSize">@dimen/type_card</item>
-  </style>
-  <style name="TextAppearance.CreatorFlow.WorkspaceBody" parent="TextAppearance.Material3.BodySmall">
-    <item name="android:textColor">@color/cf_surface</item>
-    <item name="android:textSize">@dimen/type_micro</item>
+    <item name="android:fontFamily">sans</item>
   </style>
   <style name="TextAppearance.CreatorFlow.Overdue" parent="TextAppearance.Material3.LabelSmall">
     <item name="android:textColor">@color/cf_overdue</item>
@@ -85,16 +69,6 @@
     <item name="android:minHeight">@dimen/touch_min</item>
     <item name="cornerRadius">@dimen/card_corner</item>
     <item name="android:maxLines">2</item>
-  </style>
-  <style name="Widget.CreatorFlow.DayButton" parent="Widget.Material3.Button.TextButton">
-    <item name="android:minWidth">@dimen/touch_min</item>
-    <item name="android:minHeight">@dimen/touch_min</item>
-    <item name="android:textSize">@dimen/type_micro</item>
-    <item name="android:maxLines">8</item>
-    <item name="android:paddingStart">@dimen/space_4</item>
-    <item name="android:paddingEnd">@dimen/space_4</item>
-    <item name="android:insetLeft">0dp</item>
-    <item name="android:insetRight">0dp</item>
   </style>
   <style name="Widget.CreatorFlow.SettingsRow" parent="Widget.Material3.Button.TextButton">
     <item name="android:minHeight">@dimen/touch_min</item>

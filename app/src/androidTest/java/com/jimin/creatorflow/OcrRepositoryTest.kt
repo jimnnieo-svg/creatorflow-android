@@ -68,4 +68,21 @@ class OcrRepositoryTest {
         repo.saveMetric(PreviewChannel.YOUTUBE,"2020-01-30",GrowthMetric.VIEWS,"200");val c=candidate();val old=(store.save(listOf(c)) as OcrSaveResult.Conflicts).rows;val record=repo.metrics.first().single();repo.deleteMetric(record)
         assertTrue(runCatching { store.save(listOf(c),old.mapValues { (_,r)->MetricRevision(r.id,r.updatedAt,r.metricValue) }) }.isFailure);assertEquals(0,count("ocr_imports"))
     }
+    @Test fun reviseOcrPeriodMetricKeepsItsSourceAndMeasurementBasis()=runBlocking {
+        val period=candidate().copy(kind=MeasurementKind.PERIOD_TOTAL,periodStart="2020-01-24",periodEnd="2020-01-30")
+        store.save(listOf(period))
+        val before=repo.metrics.first().single()
+        assertEquals(MetricWriteResult.Saved,repo.reviseMetric(before,"135"))
+        val after=repo.metrics.first().single()
+        assertEquals(135L,after.value);assertEquals(MetricSource.OCR,after.source)
+        assertEquals(MeasurementKind.PERIOD_TOTAL,after.kind);assertEquals("2020-01-24",after.periodStart)
+        assertEquals("2020-01-30",after.periodEnd);assertEquals(before.id,after.id)
+    }
+    @Test fun staleDashboardEditCannotOverwriteNewerMetricRevision()=runBlocking {
+        store.save(listOf(candidate()))
+        val stale=repo.metrics.first().single()
+        assertEquals(MetricWriteResult.Saved,repo.reviseMetric(stale,"125"))
+        assertTrue(repo.reviseMetric(stale,"150") is MetricWriteResult.Conflict)
+        assertEquals(125L,repo.metrics.first().single().value)
+    }
 }

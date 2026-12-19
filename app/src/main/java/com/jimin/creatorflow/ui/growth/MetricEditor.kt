@@ -13,6 +13,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.jimin.creatorflow.R
 import com.jimin.creatorflow.data.MetricRevision
 import com.jimin.creatorflow.data.MetricWriteResult
+import com.jimin.creatorflow.ocr.*
 import com.jimin.creatorflow.databinding.DialogMetricBinding
 import com.jimin.creatorflow.ui.preview.*
 import kotlinx.coroutines.launch
@@ -25,7 +26,10 @@ fun Fragment.editMetric(model: WorkspaceViewModel, record: MetricRecord? = null)
     MetricEditorDialog().apply {
         arguments = bundleOf("channel" to (record?.channel ?: model.growthState.value.filter.channel ?: PreviewChannel.YOUTUBE).name,
             "type" to (record?.metric ?: GrowthMetric.VIEWS).name, "day" to (record?.date ?: LocalDate.now()).toString(),
-            "value" to record?.value?.toString().orEmpty(), "id" to (record?.id ?: 0), "revision" to (record?.updatedAt ?: 0))
+            "value" to (record?.rawNumberText?.ifBlank { record.value.toString() }).orEmpty(), "id" to (record?.id ?: 0), "revision" to (record?.updatedAt ?: 0),
+            "storedValue" to (record?.value ?: 0L), "kind" to (record?.kind ?: Measurement.defaultKind(record?.metric?:GrowthMetric.VIEWS)).name,
+            "unit" to (record?.unit ?: MetricUnit.COUNT).name, "periodStart" to record?.periodStart, "periodEnd" to record?.periodEnd,
+            "estimated" to (record?.estimated ?: false), "rawNumberText" to record?.rawNumberText.orEmpty(),"source" to record?.source?.name)
     }.show(parentFragmentManager, MetricEditorDialog.TAG)
 }
 
@@ -36,6 +40,7 @@ class MetricEditorDialog : DialogFragment() {
     private lateinit var channel: PreviewChannel
     private lateinit var type: GrowthMetric
     private lateinit var day: LocalDate
+    private var editingRecord: MetricRecord? = null
     private var value = ""
     private var pending: MetricRevision? = null
     private var confirmation: androidx.appcompat.app.AlertDialog? = null
@@ -48,21 +53,29 @@ class MetricEditorDialog : DialogFragment() {
         day = LocalDate.parse(state.getString("day"))
         value = state.getString("value").orEmpty()
         val id = requireArguments().getLong("id")
-        if (id > 0) pending = MetricRevision(id, requireArguments().getLong("revision"), requireArguments().getString("value")!!.toLong())
+        if (id > 0) {
+            val args=requireArguments()
+            pending = MetricRevision(id,args.getLong("revision"),args.getLong("storedValue"))
+            editingRecord=MetricRecord(channel,day,type,args.getLong("storedValue"),MetricSource.valueOf(args.getString("source")?:"MANUAL"),false,id,
+                args.getLong("revision"),MeasurementKind.valueOf(args.getString("kind")?:Measurement.defaultKind(type).name),
+                MetricUnit.valueOf(args.getString("unit")?:MetricUnit.COUNT.name),args.getString("periodStart"),args.getString("periodEnd"),
+                args.getBoolean("estimated"),args.getString("rawNumberText").orEmpty())
+        }
     }
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val input = DialogMetricBinding.inflate(layoutInflater)
         binding = input
         input.metricChannel.setSimpleItems(PreviewChannel.entries.map { getString(it.label) }.toTypedArray())
         fun renderType() {
-            if (type !in GrowthMetric.forChannel(channel)) type = GrowthMetric.VIEWS
-            input.metricType.setSimpleItems(GrowthMetric.forChannel(channel).map { getString(it.label) }.toTypedArray())
+            val metrics=GrowthDashboardCalculator.availableMetrics(channel)
+            if (type !in metrics) type = GrowthMetric.VIEWS
+            input.metricType.setSimpleItems(metrics.map { getString(it.label) }.toTypedArray())
             input.metricType.setText(getString(type.label), false)
         }
         input.metricChannel.setText(getString(channel.label), false)
         input.metricChannel.setOnItemClickListener { _, _, position, _ -> channel = PreviewChannel.entries[position]; renderType() }
         renderType()
-        input.metricType.setOnItemClickListener { _, _, position, _ -> type = GrowthMetric.forChannel(channel)[position] }
+        input.metricType.setOnItemClickListener { _, _, position, _ -> type = GrowthDashboardCalculator.availableMetrics(channel)[position] }
         input.metricDate.setText(day.toString())
         fun attachPicker(picker: MaterialDatePicker<Long>) {
             picker.clearOnPositiveButtonClickListeners()
@@ -83,6 +96,11 @@ class MetricEditorDialog : DialogFragment() {
         }
         val editing = requireArguments().getLong("id") > 0
         input.metricChannel.isEnabled = !editing; input.metricType.isEnabled = !editing; input.metricDate.isEnabled = !editing
+        if(editing) {
+            input.metricValueLayout.hint=getString(if(type==GrowthMetric.WATCH_TIME)R.string.metric_value_duration else R.string.metric_value_correct)
+            input.metricValue.inputType=android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            input.metricValue.maxLines=1
+        }
         input.metricValue.setText(value)
         input.metricCancel.setOnClickListener { if (!writing) dismiss() }
         input.metricSave.setOnClickListener { persist(pending) }
@@ -100,11 +118,17 @@ class MetricEditorDialog : DialogFragment() {
         writing = true; isCancelable = false; input.metricSave.isEnabled = false; input.metricCancel.isEnabled = false
         lifecycleScope.launch {
             try {
-                model.write { model.graph.repository.saveMetric(requestedChannel, requestedDate, requestedType, text, expected) }
+                val original=editingRecord
+                model.write {
+                    if(original!=null) model.graph.repository.reviseMetric(original,text)
+                    else model.graph.repository.saveMetric(requestedChannel, requestedDate, requestedType, text, expected)
+                }
                     .onSuccess { result -> when (result) {
                         MetricWriteResult.Saved -> dismiss()
                         is MetricWriteResult.Conflict -> {
-                            confirmation = MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.metric_overwrite)
+                            if(original!=null) confirmation=MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.metric_overwrite)
+                                .setMessage(R.string.metric_stale_edit).setPositiveButton(R.string.confirm,null).show()
+                            else confirmation = MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.metric_overwrite)
                                 .setMessage(getString(R.string.metric_conflict_detail, result.current.value, text))
                                 .setNegativeButton(R.string.cancel, null)
                                 .setPositiveButton(R.string.confirm) { _, _ -> persist(result.current) }.show()

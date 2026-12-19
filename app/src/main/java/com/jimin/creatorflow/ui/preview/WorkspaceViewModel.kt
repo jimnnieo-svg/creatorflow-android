@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.jimin.creatorflow.CreatorFlowApp
 import com.jimin.creatorflow.data.ChannelEntity
+import com.jimin.creatorflow.ocr.Measurement
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -31,15 +32,20 @@ class WorkspaceViewModel(application: Application) : AndroidViewModel(applicatio
     private val tick = MutableStateFlow(0L)
     val error = MutableStateFlow<String?>(null)
     val homeDate = MutableStateFlow(LocalDate.now())
+    val homeWeekStart = MutableStateFlow(LocalDate.now().with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY)))
     val reminderDefaults = MutableStateFlow(ReminderSettings(
         graph.settings.getBoolean("enabled", true), graph.settings.getStringSet("offsets", setOf("60", "0")).orEmpty()
             .mapNotNull { it.toIntOrNull() }.filter { it in PublishingRules.reminderOptions }.toSet()))
     private val growthFilter = MutableStateFlow(GrowthFilter())
+    private val growthDashboardFilter = MutableStateFlow(GrowthDashboardFilter())
     val state = combine(items, filter, mode, metrics, tick) { data, selected, status, records, minute ->
         WorkspaceUiState(data, selected, status, records, minute)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, WorkspaceUiState())
     val growthState = combine(state, growthFilter) { workspace, selected -> GrowthUiState(selected, workspace.metrics, LocalDate.now(), workspace.mode) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, GrowthUiState())
+    val growthDashboardState = combine(state, growthDashboardFilter) { workspace, selected ->
+        GrowthDashboardState(selected.normalized(),workspace.metrics,LocalDate.now(),workspace.mode)
+    }.stateIn(viewModelScope,SharingStarted.Eagerly,GrowthDashboardState())
     private var observer: Job? = null
     private var ticker: Job? = null
     init { retry() }
@@ -96,9 +102,47 @@ class WorkspaceViewModel(application: Application) : AndroidViewModel(applicatio
     fun setQuery(value: String) { filter.update { it.copy(query = value.take(10000)) } }
     fun setChannel(value: PreviewChannel?) { filter.update { it.copy(channel = value) } }
     fun setStatus(value: PreviewStatus?) { filter.update { it.copy(status = value) } }
+    fun setLibrarySection(value: LibrarySection) { filter.update { it.copy(librarySection = value, upcomingOnly = false) } }
+    fun setLibraryFilter(value: PreviewFilter) { filter.update { value.copy(query = it.query) } }
+    fun setPublicationRange(value: PublicationRange) { filter.update { it.copy(publicationRange = value) } }
+    fun setPublicationDates(start: LocalDate, end: LocalDate) {
+        filter.update { it.copy(publicationRange = PublicationRange.CUSTOM, publicationStart = start, publicationEnd = end) }
+    }
     fun clearFilters() { filter.value = PreviewFilter() }
-    fun setGrowthChannel(value: PreviewChannel?) { growthFilter.update { it.copy(channel = value, kind = null, windowDays = null).normalized() } }
-    fun setGrowthMetric(value: GrowthMetric) { growthFilter.update { it.copy(metric = value, kind = null, windowDays = null).normalized() } }
-    fun setGrowthSeries(kind: com.jimin.creatorflow.ocr.MeasurementKind, days: Int?) { growthFilter.update { it.copy(kind=kind,windowDays=days) } }
-    fun setGrowthDays(value: Int) { growthFilter.update { it.copy(days = value).normalized() } }
+    fun setUpcomingOnly(value: Boolean) { filter.update { it.copy(upcomingOnly = value, channel = null, status = null) } }
+    fun shiftHomeWeek(weeks: Long) {
+        val next = homeWeekStart.value.plusWeeks(weeks)
+        homeWeekStart.value = next
+        homeDate.value = next
+    }
+    fun setGrowthChannel(value: PreviewChannel?) {
+        growthFilter.update { it.copy(channel = value, kind = null, windowDays = null).normalized() }
+        growthDashboardFilter.update { it.copy(channel=value,metric=GrowthMetric.VIEWS,kind=Measurement.defaultKind(GrowthMetric.VIEWS),windowDays=null,customStart=null,customEnd=null).normalized() }
+    }
+    fun setGrowthMetric(value: GrowthMetric) {
+        growthFilter.update { it.copy(metric = value, kind = null, windowDays = null).normalized() }
+        growthDashboardFilter.update { it.copy(metric=value,kind=Measurement.defaultKind(value),windowDays=null).normalized() }
+    }
+    fun setGrowthSeries(kind: com.jimin.creatorflow.ocr.MeasurementKind, days: Int?) {
+        growthFilter.update { it.copy(kind=kind,windowDays=days) }
+        growthDashboardFilter.update { it.copy(kind=kind,windowDays=days) }
+    }
+    fun setGrowthDays(value: Int) {
+        growthFilter.update { it.copy(days = value).normalized() }
+        if (value in setOf(7,30,90)) growthDashboardFilter.update { it.copy(days=value,customStart=null,customEnd=null) }
+    }
+    fun setDashboardChannel(value: PreviewChannel?) = growthDashboardFilter.update {
+        it.copy(channel=value,metric=GrowthMetric.VIEWS,kind=Measurement.defaultKind(GrowthMetric.VIEWS),windowDays=null).normalized()
+    }
+    fun setDashboardMetric(value: GrowthMetric) = growthDashboardFilter.update {
+        it.copy(metric=value,kind=Measurement.defaultKind(value),windowDays=null).normalized()
+    }
+    fun setDashboardDays(value: Int) = growthDashboardFilter.update { it.copy(days=value,customStart=null,customEnd=null).normalized() }
+    fun setDashboardRange(start: LocalDate,end: LocalDate) = growthDashboardFilter.update {
+        it.copy(customStart=start,customEnd=end).normalized()
+    }
+    fun setDashboardComparison(value: GrowthComparisonMode) = growthDashboardFilter.update { it.copy(comparison=value) }
+    fun setDashboardBasis(kind: com.jimin.creatorflow.ocr.MeasurementKind,windowDays: Int? = null) = growthDashboardFilter.update {
+        it.copy(kind=kind,windowDays=windowDays)
+    }
 }

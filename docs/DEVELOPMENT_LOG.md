@@ -206,3 +206,67 @@ Galaxy S25+ USB 연결이 유지된 재실행에서 Android 계측61개 PASS/실
 사용자가 제공한 YouTube Studio 캡처 1장을 Android 공유 Intent의 content URI로 QA 앱에 넣고 bundled ML Kit OCR을 실행했다. 실제 후보4개가 생성됐다. 조회수/시청시간 일부는 화면과 대조됐고, 구독자/댓글 수치와 날짜 정보는 확인 필요로 남았다. 최초 파서가 본문 콘텐츠 조회수를 댓글 후보에 잘못 붙여 이를 저장하지 않고 원인을 수정했다. 인접 숫자와 지표 라벨 연결 범위를 축소하고 회귀 검사를 추가했다. 수정 후 같은 이미지에서 오연결이 없어졌고 전체 JVM/기기 계측을 다시 통과했다. 추출 누락 항목은 임의 입력하지 않았고 OCR/Room 저장은 수행하지 않았다.
 
 최종 SHA-256 `458ECAD494BCE7795B7A5B357C8AF5E22F76F7F9EA896DF13D29434D83852B95`, 54,908,974 bytes APK를 별도 `com.jimin.creatorflow.review.step06`로 실기기 설치·실행했다. `.review` 기존 설치와 데이터는 보존했다. S25+ One UI 앱 서랍에서 Adaptive Icon이 표시되고 마스크 안쪽 주요 심벌 잘림이 없는 것을 육안 확인했다. 홈 화면 배치/스플래시 전체 상태는 NOT RUN. 실기기 확인 후 사용자가 제공한 캡처의 QA 복사본과 UI 계층 임시 파일만 제거했다. 전체 기능·ANR 스트레스, OCR 회전/크롭/다중 이미지·저장, Instagram/Naver OCR은 NOT RUN이다.
+
+## STEP06-B 성장 인사이트 V2 — 2026-12-18
+
+사용자의 직접 V2 요청 범위에 따라 STEP06 전용 브랜치에서 작업했다. 기존 성장/Home 집계, Room schema, OCR/알림 데이터는 유지했다.
+XML/ViewBinding 화면에 채널/기간/측정 기준/성장률 필터, 패턴·포인트가 다른 3채널 line chart, 날짜별 수치·완전한 동일 날짜 합계, 최근 기록/수정 액션을 추가했다. 조회수·시청시간/구독자/팔로워/방문자/이웃 등 지표를 채널별로 분리하고 없는 날짜는 0 처리하지 않는다.
+대시보드 계산 테스트와 Room revision stale/source 보호 계측을 추가했다. 오렌지 대비 토큰을 분리하고 adaptive monochrome layer를 추가했다.
+최종 assembleDebug PASS, JVM199 PASS, Galaxy S25+ Android17 계측64 PASS. lintDebug 34 errors/0 warnings는 AGP·라이브러리 최신화 권고만 남으며 suppress/baseline/비활성화하지 않았다.
+전용 QA APK SHA-256 F55EAFFC6655BA90676080BE9E050861C2D12989076C2F8FD7BE533C9C352401; 기존 .review 및 사용자 데이터는 유지. 실제 SNS 캡처 OCR, One UI monochrome icon, 전체 성능/ANR은 NOT RUN. 상세: STEP06B_GROWTH_DASHBOARD_REPORT.md.
+
+## STEP06-C PostCabinet 브랜드 적용 — 2026-12-18
+
+사용자 제공 신규 아이콘을 기반으로 런처/adaptive/monochrome/스플래시 심벌을 적용하고 런처명, 설정 워드마크, 앱 정보 및 공유 레이블을 PostCabinet(포스트캐비닛)으로 바꿨다. 원본 아이콘은 `docs/brand`에 보존했다. 차콜 `#262822`, 오렌지 `#FF612E`, 올리브 `#4D5925`를 사용했으며 패키지·DB·사용자 데이터는 수정하지 않았다.
+Adaptive 안전 원과 density 축소본 정적 검토 PASS, Build Tools 35 `aapt2 compile` PASS. APK/단위 테스트는 Gradle Kotlin DSL 캐시 `metadata.bin` 누락으로 실행 0건, Galaxy S25+는 ADB 서버 시작 실패로 NOT RUN. 상세: STEP06C_POSTCABINET_BRAND_REPORT.md.
+
+## STEP06-C 전체 UI/UX 리디자인 및 증빙 수집 — 진행 중
+
+사용자가 STEP06-B를 승인하고 오렌지·딥 올리브·차콜 시스템을 앱 전체로 확장하도록 승인했다. 리디자인 전 6개 BEFORE 화면을 S25+에서 먼저 캡처하고 같은 데이터/상태의 AFTER 화면을 남기는 조건이 있다. 이전 STEP06-B APK(`F55EAFFC...`)는 로컬에 보존되어 있고 그 APK의 표시명은 CreatorFlow 검토다.
+Galaxy S25+ (SM-S936N, Android 17)가 재연결되어 STEP06-B APK 화면 6개를 UI 소스 수정 전에 캡처했다. 기기 내 설치본/데이터를 삭제하거나 초기화하지 않았다. QA 패키지의 기존 샘플 생성 액션으로 샘플 콘텐츠 3개를 추가해 비교 데이터 상태를 고정했다. 빈 홈도 별도 캡처로 보존했다. 목록은 `docs/SCREENSHOTS/STEP06/CAPTURE_PLAN.md`에 기록한다.
+리디자인에서는 공통 팔레트를 차콜·오렌지·올리브로 조정하고 주요 화면의 브랜드 헤더를 맞춘다. 보관함에 실제 `publishedAt` 기반 발행 완료/최근 기간/사용자 지정 기간 필터, 검색·채널·상태 조합을 추가하고 카드에 실제 발행일을 표시한다. 예정일 `targetDate`는 실제 발행 기록 검색에 사용하지 않는다.
+프로젝트 내부 격리 Gradle 홈을 사용하고 사용자 `.gradle` 캐시는 변경하지 않았다. 복사한 모듈 캐시를 오프라인에서 시도했으나 Android Gradle Plugin marker 메타데이터를 찾지 못해 실패했다. 온라인 메타데이터 보충 시도 중이며, 부분 캐시도 격리 홈에서 백업 이름으로 보존했다.
+기존 199 JVM / 64 Android 계측 PASS는 STEP06-B 완료 기록으로 유지한다. 이번 변경의 JVM 회귀·계측·APK는 현재 검증 중이며 실행 결과를 완료 후 반영한다.
+
+## STEP06-C V2 시안 대조 및 실기기 회귀 갱신 — 2026-12-18
+
+사용자가 제공한 `PostCabinet_V2_디자인_전달자료.zip`의 HTML 프로토타입·정적 시안·개선안을 현재 구현과 비교했다. HTML 예시 수치와 예시 콘텐츠는 디자인 설명으로만 취급했고 제품/테스트 증거로 사용하지 않았다. 세부 대조와 구현 결정을 `STEP06C_POSTCABINET_V2_DESIGN_REVIEW.md`에 기록했다.
+
+시안의 크림 배경/흰색 표면/차콜 텍스트/오렌지 주요 액션/올리브 보조 상태, 작은 카드 곡률, 독립 중앙 등록 메뉴, 로컬 보관함 검색·세 상태 탭·복합 필터, 실제 `publishedAt` 기준을 반영했다. 홈에는 예정/제작 요약과 주간 달력, 성장에는 다채널 비교 및 기록 부재 안내가 있다. DB·Room schema·패키지명은 바꾸지 않았다.
+
+Galaxy S25+ 글자 확대 화면에서 성장 기간 선택 버튼과 동적 채널 요약이 오른쪽에서 잘리는 문제를 발견해 고쳤다. 기간 칩은 가로 스크롤로, 사용자 지정 날짜 버튼은 별도 전체 너비 행으로 배치하고, 동적 채널 요약 행에 가변 너비 줄바꿈을 적용했다. BottomNavigationView의 테마 surface tint를 제거해 전체 바를 흰색으로 표시하고 중앙 등록 심벌의 주황색을 유지했다.
+
+최신 코드 기준 `assembleDebug`, `assembleStep06`, `assembleStep06AndroidTest` PASS; JVM 201개 PASS. Galaxy S25+ Android17 전체 `connectedStep06AndroidTest` 64/64 PASS, 실패0/오류0/skip0. 앞선 전체 실행 중 OCR 대화상자 재생성 UI 1건이 한 차례 실패했으나 해당 클래스 3개 재실행 PASS와 최신 전체 64개 PASS로 재검증했다.
+
+최신 `lintDebug`는 34 errors/0 warnings. 새 소스/XML 진단은 없으며 AGP 2개와 GradleDependency 32개의 버전 권고만 남았다. Wrapper 8.11.1/compileSdk35 조합에서 AGP9.5.3 및 Core1.20.0은 요구 조건이 맞지 않아 무리하게 올리지 않았다. 검사 비활성화·baseline·무분별한 Suppress는 사용하지 않았다.
+
+전체 계측 이후 Android 테스트 러너가 전용 `.review.step06` QA 패키지를 목록에서 제거했다. 실행자가 `adb uninstall` 또는 `pm clear`를 수행하지 않았고 기본 앱/기존 `.review`는 설치 상태다. QA 패키지의 이전 데이터는 보존됐다고 주장하지 않는다. 최종 AFTER 캡처 전에 QA APK를 다시 설치하고 앱 자체 샘플 생성 액션으로 비교용 샘플을 재생성한다. BEFORE 캡처는 덮어쓰지 않는다. 최종 캡처는 USB 재연결 후 마무리한다.
+
+### AFTER 캡처 완료 갱신
+
+Galaxy S25+ USB ADB를 재연결해 QA 앱의 최종 홈·보관함·등록·상세·성장·설정 화면 6개를 `docs/SCREENSHOTS/STEP06/AFTER/*_final.png`로 확보했다. 기존 BEFORE와 중간 AFTER 캡처는 변경하지 않았다. 성장 캡처 중 시스템 업데이트 안내가 덮었던 파일은 증빙으로 쓰지 않고 PostCabinet 화면이 전면에 표시된 상태에서 다시 저장했다. 시스템 안내만 닫았으며 업데이트, 기존 앱, 앱 데이터에는 조작하지 않았다. 홈은 오늘 발행 예정 항목이 없는 실제 화면이다.
+
+
+## STEP06-D 디자인 교정 착수
+
+사용자 재지시에 따라 ZIP 재생성을 종료하고 홈 7열 주간 선택기와 실제 데이터 타임라인부터 Android 소스를 수정했다. 전달 자료 직접 대조 및 화면별 변경은 STEP06D_DESIGN_CORRECTION_REPORT.md 참조.
+
+
+### STEP06-D 최종 재검증 — 2026-12-18
+
+최종 STEP06-D: assembleDebug/assembleStep06/assembleStep06AndroidTest PASS, JVM 201 PASS, Galaxy S25+ 계측 64 PASS (failure/error/skip 0). Lint FAIL 34 errors/0 warnings는 기존 버전 권고 32+2이며 신규 UI Lint 18건은 수정했다. QA APK SHA-256 31F62CB72D8410B7931B3D0A0C17F719C5F5C03482767EDB1A58A21A8C2AA68F. 실기기 정상 실행과 기존 QA 3개 유지, 오늘 일정 저장 후 홈 갱신·7열을 확인했다. 기본 앱/기존 검토 앱/QA 패키지 모두 존재. 수정 상세·캡처·제한은 STEP06D_DESIGN_CORRECTION_REPORT.md 참조. 원격 Push/Merge 없음.
+
+## STEP06-F Studio Edition 최종 재검증 — 2026-12-19
+
+STEP06F V3 전달 시안 기준의 로컬 변경을 이어서 검증했습니다. 홈 7열 일정·발행 준비 타임라인, 보관함 목록/2열 갤러리와 발행일 그룹, 필터 시트, 등록·상세·성장·설정 리소스를 점검했습니다. 앱 내 `[샘플]` 3건 중 블로그 1건을 발행 완료 처리해 실제 `publishedAt` 날짜 그룹으로 조회했고, 앱을 강제 종료 후 재실행해 QA 레코드 유지 상태를 확인했습니다. 사용자 데이터는 삭제/초기화하지 않았습니다.
+
+최종 코드 이후 `assembleDebug`, `assembleStep06`, `assembleStep06AndroidTest`, `testDebugUnitTest` 202개, Galaxy S25+ Android17 `connectedStep06AndroidTest` 64개가 PASS했습니다. `lintDebug`는 34 errors/0 warnings이며 모두 버전 업데이트 권고 중복입니다. 검사 억제와 검증 전 의존성 업그레이드는 하지 않았습니다. APK SHA-256 `5BAAB019BA20468A788A8C1B7D6E7A257398FC6519508E5453179DE76300A695`.
+
+실기기 최종 화면 PNG를 AFTER에 보관하고, BEFORE 홈과 비교 보드를 추가했습니다. 잘못 저장된 성장/설정 캡처는 실제 화면으로 재촬영해 교체했습니다. 큰 글자 설정에서 기간 가로 스크롤과 필터 고정 하단 액션을 확인했습니다. 캡처 상태표시줄 통화 경과시간은 있으나 번호/연락처는 없습니다.
+
+미디어 첨부·재생, 복사·공유, 실제 알림 수신, 실사용 CRUD end-to-end 및 실계정 OCR 캡처 저장은 NOT RUN입니다. 현재 Android 설정에서 QA 앱 알림이 차단되어 실제 알림 전달은 검증할 수 없었습니다. 실계정 통계 자료를 제출 ZIP에 포함하지 않았습니다. 전체 제한·SHA·서명 정보는 `STEP06F_STUDIO_REDESIGN_REPORT.md`에 있습니다.
+
+
+## STEP06-H 로컬 에뮬레이터 재개 — 2026-12-19
+
+API 35 Google APIs 에뮬레이터 환경과 WHPX를 확인하고 전용 AVD를 준비했습니다. 에뮬레이터는 7,372.80MB 여유 공간을 요구했지만 AVD 경로에는 약 4,008.71MB만 있어 부팅하지 못했습니다. 기존 AVD나 사용자 데이터를 삭제하지 않았습니다. USB 진단은 반복하지 않았습니다. JDK 17/Gradle 8.11.1을 확인했으며, Gradle 캐시 metadata 누락으로 첫 검증 실패 후 단일 누락 캐시 디렉터리를 백업 격리했습니다. 재시도는 daemon 시작 후 정지해 중단했고 새 빌드·테스트 결과는 BLOCKED/미확정입니다. 세부 정보는 docs/STEP06H_FINAL_QA_REPORT.md와 docs/SCREENSHOTS/STEP06H/EMULATOR_QA_STATUS.md에 기록했습니다.

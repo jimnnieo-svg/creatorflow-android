@@ -28,15 +28,18 @@ class NavigationContractTest {
         assertEquals("@id/homeFragment", graph.getAttribute("app:startDestination"))
     }
 
-    @Test fun bottomMenuContainsExactlyFourTopLevelDestinations() {
+    @Test fun bottomMenuHasFourDestinationsAndOneIndependentAddAction() {
         val items = elements("menu/bottom_navigation.xml", "item")
         assertEquals(
-            setOf("@id/homeFragment", "@id/contentListFragment", "@id/growthInsightsFragment", "@id/channelSettingsFragment"),
+            setOf("@id/homeFragment", "@id/contentListFragment", "@+id/action_add_tab", "@id/growthInsightsFragment", "@id/channelSettingsFragment"),
             items.map { it.getAttribute("android:id") }.toSet(),
         )
+        assertEquals(5, items.size)
         val destinationIds = elements("navigation/main_navigation.xml", "fragment")
             .map { it.getAttribute("android:id").replace("@+id/", "@id/") }.toSet()
-        assertTrue(items.all { it.getAttribute("android:id") in destinationIds })
+        val destinationItems = items.filter { it.getAttribute("android:id") in destinationIds }
+        assertEquals(4, destinationItems.size)
+        assertEquals("@+id/action_add_tab", items.single { it.getAttribute("android:id").endsWith("action_add_tab") }.getAttribute("android:id"))
     }
 
     @Test fun addAndDetailHaveRealIncomingNavigationActions() {

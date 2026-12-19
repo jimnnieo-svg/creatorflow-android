@@ -64,7 +64,17 @@ data class PreviewFilter(
     val query: String = "",
     val channel: PreviewChannel? = null,
     val status: PreviewStatus? = null,
+    val contentType: PreviewType? = null,
+    val librarySection: LibrarySection = LibrarySection.ALL,
+    val sortOrder: LibrarySort = LibrarySort.DEFAULT,
+    val publicationRange: PublicationRange = PublicationRange.ALL,
+    val publicationStart: LocalDate? = null,
+    val publicationEnd: LocalDate? = null,
+    val upcomingOnly: Boolean = false,
 )
+enum class PublicationRange { ALL, PUBLISHED, DAYS_7, DAYS_30, DAYS_90, CUSTOM }
+enum class LibrarySection { ALL, WORKING, PUBLISHED }
+enum class LibrarySort { DEFAULT, PUBLISHED_NEWEST, TARGET_DATE_OLDEST }
 data class EditorDraft(
     val channel: PreviewChannel = PreviewChannel.INSTAGRAM,
     val type: PreviewType = PreviewType.REELS,
@@ -86,17 +96,50 @@ object PreviewRules {
     const val HASHTAG_LIMIT = 2000
     const val TASK_LIMIT = 80
     const val MAX_VIEWS = 9999999999L
-    fun filter(items: List<PreviewContent>, filter: PreviewFilter): List<PreviewContent> {
+    fun filter(items: List<PreviewContent>, filter: PreviewFilter, today: LocalDate = LocalDate.now()): List<PreviewContent> {
         val query = filter.query.trim().lowercase(Locale.ROOT)
-        return items.filter {
+        val matches = items.filter {
             (filter.channel == null || it.channel == filter.channel) &&
                 (filter.status == null || it.status == filter.status) &&
+                (filter.contentType == null || it.type == filter.contentType) &&
+                when (filter.librarySection) {
+                    LibrarySection.ALL -> true
+                    LibrarySection.WORKING -> it.status != PreviewStatus.PUBLISHED
+                    LibrarySection.PUBLISHED -> it.status == PreviewStatus.PUBLISHED
+                } &&
+                (!filter.upcomingOnly || (it.status != PreviewStatus.PUBLISHED && it.scheduleSpecified && it.targetDate >= today)) &&
+                publicationDateMatches(it, filter, today) &&
                 (query.isEmpty() || listOf(it.title, it.caption, it.description, it.hashtags).any { value ->
                     value.lowercase(Locale.ROOT).contains(query)
                 })
         }
+        return when (if (filter.sortOrder == LibrarySort.DEFAULT && filter.librarySection == LibrarySection.PUBLISHED) LibrarySort.PUBLISHED_NEWEST else filter.sortOrder) {
+            LibrarySort.DEFAULT -> matches
+            LibrarySort.PUBLISHED_NEWEST -> matches.sortedWith(compareBy<PreviewContent> { it.publishedAt == null }
+                .thenByDescending { it.publishedAt }.thenByDescending { it.id })
+            LibrarySort.TARGET_DATE_OLDEST -> matches.sortedWith(compareBy<PreviewContent> { it.targetDate }.thenBy { it.scheduledDateTime })
+        }
+    }
+    private fun publicationDateMatches(item: PreviewContent, filter: PreviewFilter, today: LocalDate): Boolean {
+        val publishedDate = item.publishedAt?.toLocalDate()
+        return when (filter.publicationRange) {
+            PublicationRange.ALL -> true
+            PublicationRange.PUBLISHED -> publishedDate != null
+            PublicationRange.DAYS_7 -> publishedDate?.let { it >= today.minusDays(6) && it <= today } == true
+            PublicationRange.DAYS_30 -> publishedDate?.let { it >= today.minusDays(29) && it <= today } == true
+            PublicationRange.DAYS_90 -> publishedDate?.let { it >= today.minusDays(89) && it <= today } == true
+            PublicationRange.CUSTOM -> publishedDate != null &&
+                (filter.publicationStart == null || publishedDate >= filter.publicationStart) &&
+                (filter.publicationEnd == null || publishedDate <= filter.publicationEnd)
+        }
     }
     fun validTitle(title: String) = title.trim().isNotEmpty() && title.length <= TITLE_LIMIT
+    fun startsPublicationDateGroup(items: List<PreviewContent>, index: Int): Boolean {
+        if (index !in items.indices) return false
+        val currentDate = items[index].publishedAt?.toLocalDate()
+        val previousDate = items.getOrNull(index - 1)?.publishedAt?.toLocalDate()
+        return index == 0 || currentDate != previousDate
+    }
     fun validDate(date: String): Boolean = runCatching {
         LocalDate.parse(date).toString() == date
     }.getOrDefault(false)

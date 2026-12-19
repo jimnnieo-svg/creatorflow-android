@@ -14,7 +14,7 @@ import com.jimin.creatorflow.ui.preview.*
 
 fun copyText(context: Context, value: String) {
     if (value.isBlank()) { Toast.makeText(context, R.string.empty_copy, Toast.LENGTH_SHORT).show(); return }
-    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("CreatorFlow", value))
+    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), value))
     if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
 }
 fun Fragment.sharePublishing(item: PreviewContent) {
@@ -39,7 +39,7 @@ fun Fragment.sharePublishing(item: PreviewContent) {
             if (uris.size == 1) putExtra(Intent.EXTRA_STREAM, uris.single())
             if (uris.size > 1) putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
             if (uris.isNotEmpty()) {
-                clipData = ClipData.newRawUri("CreatorFlow media", uris.first()).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
+                clipData = ClipData.newRawUri("${context.getString(R.string.app_name)} media", uris.first()).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
         }

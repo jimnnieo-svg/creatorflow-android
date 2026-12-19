@@ -52,3 +52,7 @@ flowchart TD
 같은 image Intent를 재실행하지 않도록 extra/clip/action을 소비하고 잘못된 공유는 안전 거절한다.
 저장 성공 시 해당 채널/지표/측정 기준 series를 선택하고 Room Flow로 홈/차트를 갱신한다.
 수동 fallback은 기존 MetricEditor. 실제 이동/공유 진입/회전은 계측 컴파일만, 실행 NOT RUN.
+
+## STEP06-F 실기기 확인
+
+하단 탭 흐름은 홈·보관함·등록·성장·설정으로 유지됩니다. 보관함 목록↔갤러리 보기 전환, 복합 필터 시트, 발행 기록(`publishedAt`) 그룹과 상세 화면을 Galaxy S25+에서 확인했습니다. 보기 방식은 탭 이동 후 돌아왔을 때 유지되는 것을 확인했습니다. 메뉴 및 미실행 경로는 [STEP06F_STUDIO_REDESIGN_REPORT.md](STEP06F_STUDIO_REDESIGN_REPORT.md)에 기록했습니다.

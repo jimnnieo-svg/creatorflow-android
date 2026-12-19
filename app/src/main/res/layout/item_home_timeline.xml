@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/screen_margin" android:paddingEnd="@dimen/screen_margin" android:orientation="horizontal" android:baselineAligned="false" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
+ <LinearLayout android:layout_width="48dp" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp">
+  <TextView android:id="@+id/time" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" />
+  <View android:id="@+id/status_dot" android:layout_width="5dp" android:layout_height="5dp" android:layout_marginTop="6dp" android:layout_marginStart="12dp" android:background="@drawable/bg_calendar_dot" />
+ </LinearLayout>
+ <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp">
+  <TextView android:id="@+id/channel" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="4dp">
+   <ImageView android:id="@+id/thumbnail" android:layout_width="68dp" android:layout_height="68dp" android:scaleType="fitCenter" android:background="@drawable/bg_media" android:importantForAccessibility="no" />
+   <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="12dp">
+    <TextView android:id="@+id/title" style="@style/TextAppearance.CreatorFlow.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" />
+    <TextView android:id="@+id/status" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/progress" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/prepare_action" style="@style/TextAppearance.CreatorFlow.Micro" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_open_prepare" android:textColor="@color/cf_primary_dark" android:textStyle="bold" android:layout_marginTop="@dimen/space_4" android:minHeight="@dimen/touch_min" android:gravity="center_vertical" />
+   </LinearLayout>
+  </LinearLayout>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cf_border" android:layout_marginTop="12dp" />
+ </LinearLayout>
+</LinearLayout>

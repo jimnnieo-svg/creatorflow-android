@@ -135,3 +135,9 @@ PR #1 병합 커밋은 `10adb36d1891211d7b9e9791074edf046b9c979c`. feature/step0
 ## STEP 06 로컬 검증 인계
 
 Windows Android Studio와 실제 스마트폰에서 이어서 검증할 때는 [로컬 Codex 인계 안내](docs/STEP06_LOCAL_CODEX_HANDOFF.md)를 먼저 읽으세요. STEP05의 실제 OCR 엔진 실행, Room Migration, 앱 설치/업데이트 및 기기 UI 검증은 아직 수행하지 않았으며, 사용자 승인 후에만 STEP06을 시작합니다.
+
+## STEP06-F 최종 검증 및 산출물
+
+PostCabinet V3 Studio Edition의 화면 보정 결과, 로컬 테스트, 미실행 기능 목록과 설치 가능한 검토 APK를 [STEP06F_STUDIO_REDESIGN_REPORT.md](docs/STEP06F_STUDIO_REDESIGN_REPORT.md)에 기록했습니다. 실기기 캡처와 비교 보드는 [STEP06F 화면 자료](docs/SCREENSHOTS/STEP06/STEP06F/README.md)에서 확인하실 수 있습니다. 최종 검토용 APK와 증빙 ZIP은 `app/build/PostCabinet_STEP06F_FinalReview.zip`입니다.
+
+최종 상태는 JVM 202개 PASS, Galaxy S25+ 계측 64개 PASS, 빌드 태스크 PASS입니다. lintDebug는 AGP/라이브러리 업데이트 권고 34 errors로 FAIL입니다. 실제 미디어 파일·SNS 통계가 필요한 기능은 완료로 표시하지 않았으며 보고서에서 NOT RUN으로 분리했습니다. 원격 Push/PR/Merge는 수행하지 않았습니다.

@@ -402,3 +402,129 @@ STEP05 클라우드 보고서의 Lint0/0은 해당 시점 결과로 보존한다
 실제 캡처는 기기 QA 전용 임시 경로에만 복사했다가 확인 후 제거했다. PC 원본을 저장소에 넣지 않았으며 계정명·프로필 정보·캡처 본문은 공개 기록에 복사하지 않았다. STEP06 서명은 별도 로컬 Debug 키이며 기존 배포키 개인키를 복원하지 못했다. `.review` 업데이트용 APK가 아니다.
 
 향후 별도 범위로 YouTube Data API/Analytics API, Instagram API, SNS 계정 인증, API 기반 자동 성과 수집, 자동 게시 및 추가 편의 기능을 둔다. STEP06 안정화 완료로 표시하지 않는다.
+
+## STEP06-B 성장 대시보드 V2 재검증 — 2026-12-18
+
+| 검증 | 실제 결과 |
+|---|---|
+| assembleDebug | PASS |
+| JVM 전체 | PASS 199 / 실패0 / 오류0 / skip0. 대시보드 계산 검증 포함 |
+| Galaxy S25+ Android 계측 | PASS 64 / 실패0 / 오류0 / skip0, SM-S936N Android17 |
+| V2 UI | 채널·기간·실제수치/성장률 변경, 범례 토글, 그래프 레이아웃 계측 PASS |
+| Room revision | OCR period metric 수정 시 출처·측정 기준 보존, stale 수정 차단 PASS |
+| lintDebug | FAIL 34 errors / 0 warnings: AGP 최신화 권고2 + GradleDependency 최신화 권고32. V2 소스/리소스 진단 및 monochrome icon 이슈 없음 |
+| DB Migration | schema 변경 없음, 신규 Migration 불필요 |
+| 실제 SNS 캡처 OCR | V2 재검증에서 NOT RUN |
+| APK | com.jimin.creatorflow.review.step06, code4 / 0.5.0-step06-qa, 56,429,887 bytes, SHA-256 F55EAFFC6655BA90676080BE9E050861C2D12989076C2F8FD7BE533C9C352401 |
+
+상세 구현/범위/보호 조건: STEP06B_GROWTH_DASHBOARD_REPORT.md.
+
+## STEP06-C PostCabinet 브랜드 적용 — 2026-12-18
+
+| 검증 | 결과 |
+|---|---|
+| Android Build Tools 35 `aapt2 compile --dir app/src/main/res` | PASS |
+| Adaptive icon 안전 원/밀도별 작은 심벌 미리보기 | PASS (정적 검사) |
+| assembleDebug / testDebugUnitTest | BLOCKED: Gradle 8.11.1 캐시의 Kotlin DSL accessors `metadata.bin`이 없어 설정 단계에서 종료. 테스트 0개 실행. |
+| Galaxy S25+ ADB/런처 검증 | NOT RUN: ADB 서버 시작 실패, 새 APK 미생성. |
+
+실기기 One UI 아이콘, 스플래시, APK 설치 검수는 후속으로 남는다. 세부 로그: STEP06C_POSTCABINET_BRAND_REPORT.md.
+
+## STEP06-C 전체 UI/UX 리디자인 착수 상태 — 2026-12-18
+
+STEP06-B의 JVM199 / Android 계측64 PASS는 완료 기준 기록으로 보존한다. 현재 소스 변경 후 재검증은 아직 시작하지 않았다. 이전 STEP06-B APK는 로컬 존재/SHA 기록을 확인했으나 `adb devices -l`에서 기기 0대라 BEFORE 캡처, 앱 설치, 실기기 regression은 실행하지 않았다.
+
+기존 lint report의 34개 오류는 0 source/layout 진단이 아니라 2 AGP 버전 권고와 16 dependency 버전 권고가 두 번씩 집계된 advisory다. 고정 Wrapper 8.11.1은 AGP 9.5.3 최소 Gradle 9.6과 호환되지 않고, compileSdk 35는 Core 1.20.0의 요구 compileSdk 36.1보다 낮다. 나머지 라이브러리 권고는 실제 호환/회귀 검증 없이 올리지 않는다. 공식 호환표: https://developer.android.com/build/releases/about-agp, https://developer.android.com/jetpack/androidx/releases/core.
+
+계측 완료 후 패키지 조회에서 .review.step06이 보이지 않아 최종 APK를 다시 설치하고 런처로 실행했다. 실행자가 uninstall/pm clear를 호출하지 않았다. 전용 QA 패키지의 이전 앱 데이터 유지 여부는 확인 불가/NOT RUN이며, 기본 앱과 원래 .review 패키지는 전후 확인에서 남아 있었다.
+
+## STEP06-C PostCabinet V2 디자인 대조 — 최종 코드 회귀 갱신 (2026-12-18)
+
+| 검증 | 결과 |
+|---|---|
+| `assembleDebug` / `assembleStep06` | PASS |
+| `assembleStep06AndroidTest` | PASS (계측 APK 컴파일/패키징) |
+| JVM 단위 테스트 | PASS 201 / 실패0 / 오류0 / skip0 |
+| Galaxy S25+ `connectedStep06AndroidTest` | PASS 64 / 실패0 / 오류0 / skip0, SM-S936N Android17 |
+| 재생성 UI 단독 검사 | 전체 실행에서 OCR 대화상자 재생성 UI 1회 실패 후 동일 클래스 3개 재실행 PASS, 이어 최신 전체 64개 PASS |
+| `lintDebug` | FAIL 34 errors / 0 warnings. 새 소스/XML 오류가 아닌 AGP 2 + GradleDependency 32 버전 권고. 호환성 미확인 업데이트 및 검사 억제는 하지 않음 |
+| Room schema/Migration | STEP06-C에서 schema 변경 없음. 기존 Android 계측 Room v1→v2 검증 흐름 유지 |
+| 기존 사용자 앱 패키지 | 기본 및 `.review` 설치는 계측 후에도 확인. QA `.review.step06`은 계측 러너 후 목록에서 사라져 데이터 보존을 주장하지 않음 |
+| AFTER 캡처 | Galaxy S25+ 실제 화면 6개 확보: `AFTER/01_home_final.png`~`06_settings_final.png`. 성장 최종본은 QA 앱 정상 표시 확인 후 캡처. 상세 파일과 기기 조건은 `SCREENSHOTS/STEP06/CAPTURE_PLAN.md` |
+| 최종 APK | `app/build/outputs/apk/step06/app-step06.apk`; 최신 SHA-256 `797C9D6B994C65E8E21F1FB5C777C7B596B6840F00BDFAB451E71BC64E8495DC` |
+
+Gradle Kotlin DSL cache metadata 문제는 프로젝트 안의 격리 Gradle user home으로 우회했다. 사용자 전역 `.gradle` cache는 삭제하거나 수정하지 않았다. Lint 상세와 시안 비교 기준은 `ERROR_LOG.md`, `STEP06C_POSTCABINET_V2_DESIGN_REVIEW.md`를 참조한다.
+
+최종 비교 캡처는 QA 패키지의 같은 세 개 샘플 데이터 구성을 사용했다. 선택된 오늘 날짜에 발행 예정 항목이 없어 홈은 빈 일정 상태를 보인다. 화면 비교 캡처는 전체 흐름의 실기기 end-to-end 완료를 뜻하지 않는다.
+
+
+## STEP06-D 현재 검증
+
+수정 APK 빌드·설치 성공. JVM 201개 PASS. 계측 APK 컴파일 PASS. 실기기 64개 실행은 인증 잠금 해제 대기이며 이전 PASS와 구분한다. Lint 실행 중.
+
+
+### STEP06-D 최종 재검증 — 2026-12-18
+
+최종 STEP06-D: assembleDebug/assembleStep06/assembleStep06AndroidTest PASS, JVM 201 PASS, Galaxy S25+ 계측 64 PASS (failure/error/skip 0). Lint FAIL 34 errors/0 warnings는 기존 버전 권고 32+2이며 신규 UI Lint 18건은 수정했다. QA APK SHA-256 31F62CB72D8410B7931B3D0A0C17F719C5F5C03482767EDB1A58A21A8C2AA68F. 실기기 정상 실행과 기존 QA 3개 유지, 오늘 일정 저장 후 홈 갱신·7열을 확인했다. 기본 앱/기존 검토 앱/QA 패키지 모두 존재. 수정 상세·캡처·제한은 STEP06D_DESIGN_CORRECTION_REPORT.md 참조. 원격 Push/Merge 없음.
+
+## STEP06-F 최종 실행 기록 — 2026-12-19
+
+| 태스크 | 상태 | 실제 결과 |
+|---|---|---|
+| assembleDebug | PASS | 디버그 변형 빌드 완료 |
+| testDebugUnitTest | PASS | 202개, 실패 0 / 오류 0 / skip 0 |
+| lintDebug | FAIL | 34 errors / 0 warnings. AGP·GradleDependency 업데이트 권고만 남음 |
+| assembleStep06 | PASS | `com.jimin.creatorflow.review.step06`, 0.5.0-step06-qa APK 생성 |
+| assembleStep06AndroidTest | PASS | 계측 APK 빌드 완료 |
+| connectedStep06AndroidTest | PASS | SM-S936N Android 17, 64개, 실패 0 / 오류 0 / skip 0 |
+| Galaxy S25+ 수동 UI 캡처 | PASS (화면 범위) | 홈·목록·갤러리·필터·발행일 그룹·등록·상세·성장·설정·앱 아이콘 화면 확인 |
+| 앱 재시작 데이터 유지 | PASS (QA 표본 한정) | `[샘플]` QA 3건이 강제 종료/재실행 후 보임 |
+| 미디어 첨부/재생·저장 | NOT RUN | 실사용 미디어 자료를 이번 검증에 제공받지 못함 |
+| 캡션 복사·Android 공유 시트 호출 | PASS (진입 범위) | QA 캡션 복사 완료 피드백, 공유 안내 및 Android 시트 열림 확인. 어떤 앱에도 전송하지 않음 |
+| 제목/해시태그 개별 복사·외부 게시·수동 CRUD 전체 흐름 | NOT RUN | 이 실행에서 미확인 |
+| 실제 발행 알림 전달 | NOT RUN | Android 앱 정보에서 알림 차단 확인; 권한 설정을 바꾸지 않음 |
+| 실계정 OCR 저장·중복·차트 갱신 | NOT RUN | 세 플랫폼의 비식별 통계 캡처 미확보 |
+| 장시간 crash/ANR 스트레스 | NOT RUN | 장시간 세션 미실행 |
+
+최종 APK SHA-256 `5BAAB019BA20468A788A8C1B7D6E7A257398FC6519508E5453179DE76300A695`; 서명 인증서 Android Debug SHA-256 `a84bf80dff502b0c0ee303ebaff86ab3404e211b7da787336c26cd19a372b8fb`. 이전 실행의 실패/재시도 기록은 삭제하지 않았으며 위 표는 STEP06-F 최종 소스의 최신 성공 실행을 구분합니다. 실기기 사용 흐름과 제한은 `STEP06F_STUDIO_REDESIGN_REPORT.md` 참조.
+
+## STEP06-H 집중 최종 QA — 2026-12-19
+
+| 항목 | 상태 | 결과 |
+|---|---|---|
+| QA 사진 단일 첨부·미리보기 | PASS | `qa_media_photo_1.jpg` 파일 정보와 미리보기가 Galaxy S25+ 등록 화면에 표시됨. |
+| QA 사진 복수 선택 | BLOCKED | 선택기에는 2개 선택이 보였으나 앱 복귀 화면에서 한 장만 확인 가능. 두 장 첨부를 확정하지 않음. |
+| 미디어 교체·삭제 및 영속성 | NOT RUN | 전체 편집/저장/재실행 흐름 미완료. |
+| QA 영상 MediaStore 인식 | PASS (파일 한정) | 생성 테스트 영상이 `video/mp4`, 6,852ms로 확인됨. 앱 첨부·재생 PASS를 뜻하지 않음. |
+| 앱 내 영상 첨부·재생·탐색 | NOT RUN | 실기기에서 완료하지 못함. |
+| 이번 실행의 CRUD, 복사, 공유, 발행 기록 | NOT RUN | 완료된 end-to-end 흐름 없음. |
+| 발행 알림과 상세 이동 | BLOCKED | 앞선 ADB 권한 조회에서 `POST_NOTIFICATION: ignore`; 이번 실행에서 수신 불가 확인/권한 변경은 하지 않음. |
+| 합성 OCR 엔진/저장 | NOT RUN | QA 표기 합성 이미지 준비만 완료, 앱 OCR end-to-end는 실행하지 않음. |
+| 실제 플랫폼 통계 OCR | NOT RUN | 실제 계정 캡처 처리 미실행. |
+| 충돌·ANR 장시간 검사 | NOT RUN | 미실행. |
+| 확보한 실기기 캡처 개인정보 확인 | PASS | `SCREENSHOTS/STEP06H/01_photos_after_selection.png`에서 전화번호·연락처 이름·계정 정보 없음 확인. |
+| ADB 최종 연결 상태 | BLOCKED | Samsung 드라이버 설치와 파일 전송 모드 확인 후에도 격리 서버 5038의 기기 목록은 비어 있고 Windows PnP가 휴대폰을 열거하지 않음. |
+
+세부 방법, 개별 상태 근거 및 남은 제한은 `STEP06H_FINAL_QA_REPORT.md`를 참조합니다. 이번 QA에서는 코드 및 APK를 수정하지 않아 기존 STEP06-F JVM 202 / 계측 64 PASS 결과를 반복 실행하지 않았습니다. 기존 Lint FAIL 34건 / warning 0건도 재실행하지 않았습니다.
+
+### STEP06-H 재개 시도 — 2026-12-19 09:02 KST
+
+기본 ADB 서버의 `devices -l`은 7초 안에 응답하지 않았습니다. 다른 ADB 클라이언트 연결을 중단하지 않도록 TCP 5038 격리 서버를 시작했고 시작은 성공했으나 기기 목록은 비어 있었습니다. 이 재확인에서는 실기기 테스트를 실행하지 않았고 사용자 데이터나 권한은 변경하지 않았습니다. USB 재연결/RSA 허용을 사용자에게 요청한 뒤 기기 인식 여부를 다시 확인합니다.
+
+### STEP06-H USB 재연결 후 호스트 재확인 — 2026-12-19 09:10 KST
+
+사용자는 USB 재연결/RSA 허용을 완료했다고 응답했습니다. 이후 격리 ADB 서버 5038의 기기 목록은 계속 비어 있었고 기본 서버의 `devices -l`은 8초 timeout이었습니다. Windows에서 Present 상태인 Samsung/Android/ADB PnP 장치도 조회되지 않았습니다. USB 파일 전송 모드, USB 디버깅 설정, 재연결을 확인하도록 안내했으며, 이번 시도에서도 실기기 테스트는 0개입니다.
+
+### Samsung USB 드라이버 진단 — 2026-12-19 09:26 KST
+
+삼성 공식 개발자 배포본 v1.9.5.0을 다운로드했습니다. 크기 37,216,544 bytes, Authenticode `Valid`, signer `Samsung Electronics`. 설치 후 Windows DriverStore에서 `ssudadb`, `ssudbus`, `ssudmdm` 패키지와 카탈로그 서명을 확인했습니다. 설치 프로그램 종료 코드는 1107296256이므로 종료 성공으로 간주하지 않았습니다. 설치 후 사용자가 USB 재연결/RSA 허용 및 파일 전송 모드 확인을 마쳤다고 응답했으나 ADB 5038과 Windows 현재 연결 장치 목록 모두 비어 있었습니다. `pnputil /scan-devices`는 권한 거부로 실패했습니다. 따라서 USB 인식은 아직 해결되지 않았고 실기기 검증은 시작하지 못했습니다.
+
+
+### STEP06-H 최종 재점검 — 2026-12-19
+
+- 에뮬레이터: Android Emulator 36.4.9.0 / API 35 Google APIs x86_64 / WHPX를 확인했습니다. AVD 부팅은 userdata 7,372.80MB 요구, 경로 여유 약 4,008.71MB로 실패했습니다. 에뮬레이터 기능 QA는 NOT RUN입니다.
+- assembleDebug: PASS (UP-TO-DATE). 새 APK 재생성은 없었습니다.
+- testDebugUnitTest: PASS (UP-TO-DATE), XML 18 suites / 202 tests / 0 failures / 0 errors / 0 skipped.
+- lintDebug: FAIL, 34 errors / 0 warnings. AGP 1개와 GradleDependency 33개 버전 업데이트 권고입니다. 업데이트·억제는 하지 않았습니다.
+- connectedStep06AndroidTest: BLOCKED. 마지막 ADB 5038 조회의 devices 목록은 비었습니다. USB 복구 진단은 반복하지 않았습니다.
+- 검토 APK: package com.jimin.creatorflow.review.step06, version 0.5.0-step06-qa (versionCode 4), SHA-256 5BAAB019BA20468A788A8C1B7D6E7A257398FC6519508E5453179DE76300A695. apksigner v2 PASS.

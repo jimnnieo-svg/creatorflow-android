@@ -13,7 +13,7 @@ class WeekCalendarLayout @JvmOverloads constructor(context: Context, attrs: Attr
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
         val available = (width - paddingLeft - paddingRight).coerceAtLeast(0)
-        columns = CalendarLayoutPolicy.columns(available / resources.displayMetrics.density, resources.configuration.fontScale)
+        columns = CalendarLayoutPolicy.columns(available / resources.displayMetrics.density, if (resources.configuration.fontScale > 2f) resources.configuration.fontScale else 1f)
         cellHeight = 0
         for (index in 0 until childCount) {
             val cellWidth = (index % columns + 1) * available / columns - (index % columns) * available / columns

@@ -294,3 +294,113 @@ STEP04 최종 문서 대조에서 `AssertionError: docs/PROJECT_TREE.md` 발생.
 - 수정: 다른 줄에서 값을 찾을 때 허용 세로 거리를 `max(100, 이미지 높이/24)`로 축소. 화면 근거가 없는 먼 수치는 자동 연결하지 않고 확인 필요로 남긴다. 기존 인접 좌표 연결 테스트는 유지하고 원거리 오연결 회귀 테스트를 추가했다.
 - 재검증: `testDebugUnitTest --tests com.jimin.creatorflow.OcrStatisticsParserTest` PASS; 전체 JVM190 PASS; 동일 캡처를 실기기에서 재처리해 해당 지표 오연결이 제거된 것을 확인; Android 계측61 PASS. 대조하지 못한 누락 값은 성공/정확도로 집계하지 않았다.
 - 한계: 댓글·구독자 수치와 날짜 확인/수정·실제 Room 저장은 수행하지 않았다. 더 다양한 한국어/영어 계정 캡처가 필요하다.
+
+### STEP06B-UI-01: 성장 차트/필터 계측 선택자와 스크롤
+- 새 그래프가 긴 스크롤 헤더 아래 있어 Espresso의 즉시 표시 검사에서 off-screen으로 실패했다. 동적 chip label은 범례/상세 항목과 중복되어 텍스트만으로 선택하면 ambiguous view가 발생했다.
+- 검증 코드를 실제 ViewBinding 헤더와 ChipGroup tag 기준으로 바꾸어 중복 선택을 피했다. 제품 동작 수정이나 사용자 데이터 변경은 없었다.
+- Galaxy S25+의 단독 V2 UI 테스트 PASS 후 전체 계측 64개 PASS.
+
+### STEP06B-LINT-01: 대비 토큰 및 draw allocation
+- 최초 V2 palette에서 밝은 오렌지 글자와 연한 surface 조합의 작은 텍스트 대비가 WCAG 4.5:1에 못 미쳤다. 브랜드 오렌지는 유지하고 작은 텍스트 전용 cf_primary_text를 분리했으며 대조 테스트 PASS.
+- 채널 dash path는 매 draw 때 만들지 않고 View 생성 시 재사용했다. 새 문자열을 resource placeholder로 옮기고 미사용 리소스를 정리했다.
+- adaptive icon에 monochrome layer를 추가해 해당 진단을 해결했다.
+- 최종 lintDebug 34 errors/0 warnings는 AndroidGradlePluginVersion2 및 GradleDependency32 최신화 권고만 남는다. Lint 비활성화/baseline/Suppress는 사용하지 않았다.
+
+### STEP06B-DEVICE-01: 계측 후 전용 QA 패키지 미검출
+- 최종 64개 connected 계측 완료 직후 package 목록에서 기본 앱과 .review는 보였으나 .review.step06은 보이지 않았다. 실행자가 adb uninstall 또는 pm clear를 수행하지 않았다.
+- 데이터 보존 여부를 확인할 수 없어 해당 QA 패키지의 이전 앱 데이터를 보존했다고 주장하지 않는다. 승인된 최종 app-step06.apk를 별도 패키지로 다시 설치하고 런처 실행했다. 기본 앱 및 원래 .review 패키지는 그대로 남아 있다.
+- 설치 이후 version/실행은 재확인한다. 원래 QA 패키지 데이터 복원은 NOT RUN.
+
+### STEP06C-BUILD-01: 로컬 Gradle Kotlin DSL 캐시 메타데이터 누락
+- 재현: JDK 17(`17.0.12`), Gradle Wrapper `8.11.1`에서 `assembleDebug testDebugUnitTest` 실행.
+- 관측: 프로젝트 컴파일 전 `C:\Users\USER\.gradle\caches\8.11.1\kotlin-dsl\accessors\6e47efd2d05473a7a0e153180c3d67e9\metadata.bin`을 찾지 못해 설정 단계에서 종료된다. 접근자 캐시 이름 변경 및 복구 후 재생성을 시도했으나 동일 오류가 재현됐다. 캐시 파일은 삭제하지 않았다. 코드 컴파일/테스트 실패가 아니다.
+- 확인: Android Build Tools 35.0.0 `aapt2 compile --dir app/src/main/res`는 PASS. 현재 ADB는 `could not read ok from ADB Server`로 서버 시작에 실패한다.
+- 영향: APK 빌드 및 JVM 테스트 실행 0개, 새 아이콘의 S25+ One UI 설치/육안 확인 NOT RUN.
+- 다음 조치: Gradle 캐시 접근자/Wrapper 실행 환경 복구 후 APK·JVM 테스트 및 연결 기기 검증을 재실행한다.
+
+### STEP06C-UI-01: 보관함 실제 발행일 필터 컴파일 오류
+- 재현: 격리된 Gradle 홈/SDK 환경에서 `assembleDebug testDebugUnitTest` 수행.
+- 관측: `ContentListFragment.kt`에서 publication filter 칩 값의 nullable generic과 `MaterialDatePicker`의 Pair 타입이 Kotlin 컴파일 오류로 보고됐다.
+- 수정: 선택 값은 null일 때 무시하도록 처리하고 사용자 지정 기간 선택을 `androidx.core.util.Pair`로 전달했다. 실제 날짜 비교는 `publishedAt.toLocalDate()`만 사용한다.
+- 재검증: 수정 뒤 전체 APK/JVM 회귀를 다시 실행 중이며 완료 결과를 아래 갱신한다.
+
+### STEP06C-UI-02: 디자인 토큰 XML 속성 값 오류
+- 재현: 시안의 중간 굵기를 navigation text style에 추가한 뒤 `processDebugResources` 실행.
+- 관측: Android resource linker에서 `android:textStyle=medium`은 유효한 flag가 아니라고 실패했다.
+- 수정: 플랫폼이 허용하는 `textStyle` flag만 사용하고 500 weight 문자열을 제거했다.
+- 재검증: 수정 후 assemble/JVM 회귀를 다시 실행한다.
+
+### STEP06C-UI-03: 대비 단위 테스트가 제거된 palette alias 참조
+- 재현: 팔레트의 미사용 `cf_violet` alias 제거 뒤 `testDebugUnitTest` 실행.
+- 관측: `DesignContrastTest`에서 alias를 찾지 못해 `NoSuchElementException`이 발생했다.
+- 수정: 테스트를 현재 실제로 쓰는 charcoal/olive 토큰 `cf_primary_dark` 및 `cf_secondary`에 맞추었다. 대비 계산과 임계치는 그대로 유지했다.
+- 재검증: 최신 JVM 전체 테스트를 재실행한다.
+
+### STEP06C-DEVICE-01: 계측 이후 STEP06 QA 패키지 미검출
+- 실행: `connectedStep06AndroidTest` Galaxy S25+ 실행 결과 PASS 64/64, skip0.
+- 관측: 테스트 명령 직후 `pm list packages com.jimin.creatorflow`에서 기본 패키지와 `.review`만 보이고 `.review.step06`은 보이지 않았다. 실행자가 uninstall/pm clear를 호출하지 않았고, 기본 앱과 `.review`는 계속 설치 상태다.
+- 영향: QA 앱의 비교용 샘플 데이터는 현재 읽을 수 없다. BEFORE PNG는 유지되어 있다. 실제 사용자 앱 패키지/데이터 삭제는 관측되지 않았으나 QA 앱 사용자 데이터 보존 여부는 주장하지 않는다.
+- 조치: 최종 회귀 뒤 QA APK만 별도 설치하고 샘플 생성 액션으로 같은 내용/상태의 비교 데이터를 복원한다. 이후 추가 계측을 수행하지 않고 AFTER 캡처를 마무리한다.
+
+### STEP06C-UI-04: 성장 기간 선택 필터가 화면 밖으로 잘림
+- 재현: Galaxy S25+ / Android17, 앱 글자 확대 상태에서 성장 인사이트 상단 필터 확인.
+- 관측: 7/30/90일 chip과 사용자 지정 기간 버튼을 같은 행에 두어 사용자 지정 버튼 라벨이 화면 경계에서 잘렸다.
+- 수정: 기간 chip은 가로 스크롤에 두고 사용자 지정 기간 액션은 아래 전체 너비 행으로 분리했다.
+- 재검증: 실제 화면에서 가로 스크롤 chip을 확인했다. 최종 화면은 `AFTER/05_growth_final.png`에 저장할 예정이며 전체 계측 64/64 PASS.
+
+### STEP06C-UI-05: 동적 성장 채널 요약 텍스트 너비 초과
+- 재현: 같은 기기 확대 글자 설정, 저장 기록이 없을 때 각 채널 설명 문구 표시.
+- 관측: 코드에서 생성한 TextView에 부모 폭이 지정되지 않아 intrinsic width가 화면 밖으로 넘었다.
+- 수정: 동적으로 추가하는 요약/기준/빈 상태 TextView에 match-parent 폭과 wrap-content 높이를 지정해 줄바꿈한다.
+- 재검증: 최신 전체 JVM201 PASS, Galaxy 계측64 PASS. 최종 growth 캡처는 수정 화면으로 교체하지 않고 새 파일로 추가한다.
+
+### STEP06C-UI-06: 하단 메뉴 배경이 시안보다 착색됨
+- 재현: Galaxy S25+에서 신규 하단 메뉴 확인.
+- 관측: Material3 기본 surface tint가 메뉴 전체를 연한 오렌지로 보여 시안의 흰 바/선택 항목만 활성 색 표시와 달랐다.
+- 수정: BottomNavigationView 배경을 흰색으로 고정하고 활성 indicator 색은 선택 항목에만 남겼다. 가운데 추가 아이콘은 전체 icon tint를 제거해 주황색 더하기 심벌을 보존했다.
+- 재검증: 실제 캡처 `AFTER/workflows/latest_home_nav_white_final.png`, 최신 전체 계측64 PASS.
+
+### STEP06C-TEST-01: OCR 대화상자 Activity 재생성 UI 테스트의 일시 실패
+- 재현: Galaxy 전체 계측에서 `emptyOcrDialogSurvivesActivityRecreation` 1회가 `ocr_status` view를 찾지 못했다. 해당 실행 전체64 중63 PASS/1 FAIL.
+- 확인: 이 테스트 클래스 3개만 다시 실행했을 때 3/3 PASS. 최종 UI 변경 후 전체 계측64/64 PASS, 실패0/오류0/skip0.
+- 조치: 제품 오류가 반복 확인되지 않아 테스트를 삭제/비활성화하거나 동작을 임의 변경하지 않았다. 첫 실패와 재검증을 함께 기록한다.
+
+### STEP06C-LINT-01: 기존 의존성 advisory 잔존
+- 재현: 최종 `lintDebug` 실행.
+- 결과: 34 errors / 0 warnings. `AndroidGradlePluginVersion` 2건, `GradleDependency` 32건; 신규 Kotlin/XML/리소스 진단 없음.
+- 원인/결정: AGP9.5.3은 고정 Gradle Wrapper8.11.1과 맞지 않고 Core1.20.0은 compileSdk36.1을 요구한다. 호환성 확인 없는 업그레이드는 보류한다.
+- 정책: Lint 비활성화, baseline, 무분별한 Suppress 미사용.
+
+
+## STEP06-D 실제 발생 오류
+
+샌드박스에서 Gradle 데몬 연결 실패 후 승인된 로컬 빌드 실행으로 해결. 달력 버튼 구조 변경 후 기존 계측 코드의 dayButton.text 참조가 컴파일 실패해 dayWeekday/dayNumber 검증으로 수정했고 계측 APK 컴파일 성공. 첫 캡처는 잠금 화면이므로 정상 홈 증빙 아님.
+
+
+### STEP06-D 홈 진입 충돌 — 원인 확인 및 수정
+
+16:19 이후 QA 패키지 main 충돌 로그에서 IllegalArgumentException: All sub adapters must have stable ids를 확인했다. 신규 HomeTimelineAdapter가 ISOLATED_STABLE_IDS ConcatAdapter에 연결되는데 stable ID를 선언하지 않은 구현 결함이다. 사용자 캐시 삭제가 원인이라고 판단할 근거는 없다. adapter에 setHasStableIds(true), 실제 콘텐츠 id 기반 getItemId, 빈 목록 복원 정책을 구현했다. 재빌드·실기기 재검증 진행 중이다.
+
+첫 D Lint 실행 52 errors/0 warnings: 기존 버전 권고 34 + UI 교체 후 미사용 리소스 16 + root ripple Overdraw 1 + 숫자 지역화 1. 새 미사용 리소스는 실제 정리·토큰 재사용, ripple은 foreground, 날짜 숫자는 형식 리소스로 수정했다. 버전 업데이트·Lint Suppress·비활성화는 하지 않았다. 후속 결과 확인 대기.
+
+
+### STEP06-D 최종 재검증 — 2026-12-18
+
+최종 STEP06-D: assembleDebug/assembleStep06/assembleStep06AndroidTest PASS, JVM 201 PASS, Galaxy S25+ 계측 64 PASS (failure/error/skip 0). Lint FAIL 34 errors/0 warnings는 기존 버전 권고 32+2이며 신규 UI Lint 18건은 수정했다. QA APK SHA-256 31F62CB72D8410B7931B3D0A0C17F719C5F5C03482767EDB1A58A21A8C2AA68F. 실기기 정상 실행과 기존 QA 3개 유지, 오늘 일정 저장 후 홈 갱신·7열을 확인했다. 기본 앱/기존 검토 앱/QA 패키지 모두 존재. 수정 상세·캡처·제한은 STEP06D_DESIGN_CORRECTION_REPORT.md 참조. 원격 Push/Merge 없음.
+
+## STEP06-F 최종 검증 이슈 — 2026-12-19
+
+- 최종 캡처 검수에서 성장/설정 이름의 PNG 두 장에 등록 폼이 들어간 것을 발견했습니다. 실기기 앱을 다시 시작해 성장 및 설정 탭을 각각 열고 캡처를 교체했습니다. 잘못된 이미지 버전은 제출 자료에 포함하지 않았습니다.
+- 접근성 큰 글자 상태에서 성장 기간 필터 마지막 항목이 처음에는 화면 밖으로 보였습니다. 실제 가로 스와이프로 `기간 선택`에 접근 가능함을 확인하고 중간 캡처에 남겼습니다. 채널별 안내 문구는 글자가 큰 경우 한 줄이 화면 끝에서 길게 보일 수 있으므로 보조적으로 확인할 필요가 있습니다.
+- 알림 수신 검증에서 Android 앱 정보에 PostCabinet QA 알림이 차단 상태임을 확인했습니다. 시스템 권한을 변경하지 않고 실제 알림 수신은 NOT RUN 처리했습니다.
+- `lintDebug` 34 errors / 0 warnings. 2건의 AGP 권고와 32건의 GradleDependency 권고가 동일한 버전 선언에 대해 중복 보고되었습니다. 프로젝트는 Gradle Wrapper 8.11.1, compile/target SDK 35와 결합되어 있으므로 검증하지 않은 AGP/라이브러리 버전 변경이나 lint 억제를 하지 않았습니다. 자세한 진단은 빌드 리포트에 보존했습니다.
+- 실계정 OCR, 미디어 및 외부 공유는 해당 파일 또는 권한/조건이 없어서 미실행입니다. 임의의 데이터로 대체하지 않았습니다.
+
+
+## 2026-12-19 — STEP06-H 재개 환경 제한 및 최종 재검증
+
+- 에뮬레이터: Android Emulator 36.4.9.0 / API 35 / WHPX는 사용 가능했지만, 전용 AVD가 userdata 7,372.80MB를 요구했습니다. 경로 여유 약 4,008.71MB로 부팅에 실패했습니다. 기존 AVD나 사용자 파일은 삭제하지 않았습니다.
+- Gradle 캐시: Kotlin DSL accessors metadata.bin 누락. 폴더를 삭제하지 않고 .bak-step06h-20261219로 격리했습니다.
+- JDK 17.0.12, Gradle 8.11.1, Android SDK 경로를 확인했습니다. 첫 태스크는 cache metadata 문제, 오프라인 재실행은 SDK 환경변수 누락, 이후 온라인 재실행에서 assembleDebug 및 testDebugUnitTest는 UP-TO-DATE, JVM XML 기준 202 PASS, lintDebug는 34 errors / 0 warnings로 종료했습니다.
+- Lint 34건은 AGP 버전 권고 1건, GradleDependency 업데이트 권고 33건입니다. 버전 호환성 검증 없이 올리거나 lint를 억제하지 않았습니다.
+- 마지막 격리 ADB 5038 조회는 기기 없음. 사용자 지침대로 USB 환경 복구를 반복하지 않았습니다.

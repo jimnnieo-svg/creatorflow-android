@@ -26,7 +26,7 @@ android {
     buildTypes.getByName("debug") {
         applicationIdSuffix = ".review"
         versionNameSuffix = "-review"
-        resValue("string", "app_name", "CreatorFlow 검토")
+        resValue("string", "app_name", "PostCabinet 검토")
         if (reviewStore != null) signingConfig = signingConfigs.getByName("review")
     }
     // A separate package lets local STEP06 QA run without replacing a cloud-signed .review install.

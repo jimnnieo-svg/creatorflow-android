@@ -459,3 +459,7 @@ scripts/verify_ocr_migration.py
 scripts/verify_room_schema.py
 settings.gradle.kts
 ```
+
+## STEP06-F 변경 경로
+
+STEP06-F의 실제 구현 파일과 신규 리소스는 기존 `app/src/main` 구조 안에 있습니다. 로컬 테스트 추가 파일은 `app/src/test` 및 `app/src/androidTest`이며 단계 보고서는 `docs/STEP06F_STUDIO_REDESIGN_REPORT.md`, 실기기 캡처는 `docs/SCREENSHOTS/STEP06/STEP06F/`에 있습니다. APK와 최종 ZIP은 빌드 출력인 `app/build/` 아래에 있으며 Git 소스 트리 산출물에 포함되지 않습니다.
